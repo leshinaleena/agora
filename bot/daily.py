@@ -257,10 +257,12 @@ def render(data: dict) -> list[str]:
     day = dt.date.fromisoformat(data["date"])
     hh, mm = map(int, POST_TIME.split(":"))
     now_a = dt.datetime.combine(day, dt.time(hh, mm), ATHENS)
-    head = [
-        "<b>АГОРА · УТРЕННЯЯ СВОДКА</b>",
-        f"{ru_date(day)} · Афины {now_a:%-H:%M} · Москва {now_a.astimezone(MOSCOW):%-H:%M}",
-    ]
+    # Заголовок и время можно переопределить в архиве (например, для позднего выпуска)
+    title = data.get("header_title", "АГОРА · УТРЕННЯЯ СВОДКА")
+    when = f"{ru_date(day)} · Афины {now_a:%-H:%M} · Москва {now_a.astimezone(MOSCOW):%-H:%M}"
+    if data.get("header_no_time"):
+        when = ru_date(day)
+    head = [f"<b>{e(title)}</b>", when]
     if data.get("weather"):
         head.append(data["weather"])
 

@@ -27,6 +27,10 @@ on:
         description: "Во сколько по Афинам опубликовать (например 07:30). Пусто — сразу после сборки"
         default: ""
         required: false
+      edit_sent:
+        description: "Исправить уже опубликованную сводку на месте (yes / no), вместе с from_archive"
+        default: "no"
+        required: false
       from_archive:
         description: "Взять готовую сводку из архива за дату (например 2026-11-25), без запросов к Claude"
         default: ""
@@ -61,6 +65,7 @@ jobs:
           POST_AT: ${{ github.event_name == 'schedule' && '07:30' || inputs.post_at || '00:00' }}
           FROM_ARCHIVE: ${{ inputs.from_archive }}
           REPLACE: ${{ inputs.replace }}
+          EDIT_SENT: ${{ inputs.edit_sent }}
           SKIP_IF_SENT: ${{ inputs.replace == 'yes' && 'no' || 'yes' }}
         run: set -o pipefail; python -m bot.daily 2>&1 | tee run.log
       - name: Черновик на страницу запуска
