@@ -1,0 +1,26 @@
+name: Будильник сводки
+on:
+  workflow_dispatch:
+  schedule:
+    # Расписание GitHub опаздывает на часы, поэтому оно здесь только для того,
+    # чтобы перезапустить эстафету, если она когда-нибудь оборвётся.
+    # Лишние запуски не страшны: в группе ниже одновременно работает один будильник.
+    - cron: "17 9 * * *"
+    - cron: "17 15 * * *"
+    - cron: "17 21 * * *"
+concurrency:
+  group: agora-timer
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: write
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ждать до нужного времени и нажать «запустить»
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m bot.timer
