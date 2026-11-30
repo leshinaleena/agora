@@ -352,8 +352,9 @@ def main() -> None:
         end = start + dt.timedelta(days=6)
         today = end + dt.timedelta(days=1)  # дата выхода — понедельник после недели
     saved_issue = ARCHIVE / f"weekly-{start}.json"
-    if os.environ.get("FROM_ARCHIVE") == "yes" and saved_issue.exists():
-        # уже проверенный выпуск: только свёрстать и отправить, без новых запросов к Claude
+    if saved_issue.exists() and (os.environ.get("FROM_ARCHIVE") == "yes" or os.environ.get("REBUILD") != "yes"):
+        # выпуск уже собран (ботом или вручную в редакции): только свёрстать и отправить, без новых запросов к Claude.
+        # Собрать заново за деньги можно только с REBUILD=yes.
         d = json.loads(saved_issue.read_text("utf-8"))
         publish(Issue.model_validate(d["issue"]), d["links"], start, end, today)
         return
