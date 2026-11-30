@@ -45,13 +45,21 @@ jobs:
     timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
-      - name: Взять свежий архив (запуск мог ждать в очереди, пока другой публиковал)
-        run: git pull --ff-only origin "${{ github.ref_name }}" || true
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Взять свежий архив (запуск мог ждать в очереди, пока другой публиковал)
+        # Без свежего архива нельзя знать, вышла ли уже сводка: три попытки, потом остановка
+        # и сообщение Лене (лучше не выйти, чем выйти дважды; контроль в 7:47 запустит снова).
+        run: |
+          for i in 1 2 3; do
+            git pull --ff-only origin "${{ github.ref_name }}" && exit 0
+            sleep 15
+          done
+          echo "Не удалось взять свежий архив из GitHub" | tee run.log
+          exit 1
       - name: Взять заметки, собранные днём
         uses: actions/cache/restore@v4
         with:
