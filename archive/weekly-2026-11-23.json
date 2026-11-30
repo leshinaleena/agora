@@ -1,0 +1,2019 @@
+{
+ "issue": {
+  "main": {
+   "kicker": "Главная тема",
+   "headline": "Лиакос ушёл, Куртакис арестован: неделя скандалов",
+   "paragraphs": [
+    "29 ноября замминистра внутренних дел Вангелис Лиакос подал в отставку. Двенадцать дней он отказывался уходить, хотя фирмы его сестёр получили от муниципалитетов прямые контракты примерно на 1,7 млн евро.",
+    "Европейская прокуратура арестовала издателя «Параполитики» Янниса Куртакиса и владельцев компании TEXAN по делу о «домиках для переработки» на деньги ЕС. TEXAN получила 87,8 млн евро, активы обвиняемых заморожены.",
+    "Под ударом и оппозиция: секретарь ЭЛАС Хатзигианнакис выиграл подряд у мэра, своего делового партнёра. Самарас подвёл итог: «Коррупция стала повседневностью»."
+   ],
+   "source_ids": [
+    "n183",
+    "n184",
+    "n144",
+    "n145",
+    "n146",
+    "n53",
+    "n206"
+   ]
+  },
+  "analysis": {
+   "headline": "До выборов полгода, и каждый скандал теперь работает на кампанию",
+   "paragraphs": [
+    "Лиакоса назначили только 13 ноября, на место Лазароса Цавдаридиса, который ушёл из-за скандала с льготой дочери при поступлении в вуз. Это второй уход из правительства за три недели. Отставка Лиакоса далась Максимосу дорого. Ещё 26 ноября правительство пыталось обойтись полумерой: у замминистра забрали местное самоуправление, а Маринакис говорил, что «семейной ответственности» не бывает. Efsyn писала, что отставку сочли слишком дорогой политически. Решили всё голоса внутри ND: депутат Сиригос сказал, что ушёл бы на месте Лиакоса, депутат Фортомас прямо потребовал отставки.",
+    "Дело о «домиках для переработки» тяжелее для власти. Документо и Efsyn связывают TEXAN с «системой Мицотакиса», Kathimerini держится материалов следствия. По версии Европрокуратуры, «Параполитика» публиковала статьи против сотрудников ведомства, которое проверяло проект. 30 ноября четверых обвиняемых допрашивает европейский следователь.",
+    "ND отвечает делом Хатзигианнакиса. По данным Protothema, в тендере в Стилиде две из трёх заявок подали его же компании с разницей в 22 минуты, а гарантии к ним выдала одна страховая с номерами подряд. ЭЛАС называет это «операцией грязи», ПАСОК бьёт по обеим партиям сразу.",
+    "Фон тяжёлый и без скандалов. По опросу MRB, половина греков называет себя «взбешёнными» ценами. Саммит ЕС о бюджете 2028–2034 разошёлся без решения, и Мицотакис поставил красную линию по деньгам фермерам. Protothema English пишет, что премьер рассчитывает на выборы в середине июня, депутат ND Пецас просит назначить их раньше."
+   ],
+   "source_ids": [
+    "x8",
+    "n144",
+    "n51",
+    "n143",
+    "n188",
+    "n187",
+    "n186",
+    "n53",
+    "n3",
+    "n79",
+    "n94",
+    "x5",
+    "x4"
+   ]
+  },
+  "number_value": "1,7",
+  "number_text": "Миллиона евро, по данным Efsyn и eKathimerini, получили от муниципалитетов по прямым контрактам фирмы сестёр Лиакоса. ПАСОК называет точную сумму: 1 659 554 евро. После двенадцати дней отказов замминистр ушёл.",
+  "open_question": "Будут ли выборы раньше лета?",
+  "open_question_text": "Protothema English пишет, что Мицотакис целится в середину июня. «Ники» и часть оппозиции требуют выборов немедленно, депутат ND Пецас просит премьера назначить дату.",
+  "quote": "Коррупция стала повседневностью",
+  "quote_attribution": "Антонис Самарас, бывший премьер, после отставки Лиакоса, 29 ноября",
+  "three_views": {
+   "headline": "Турецко-ливийский меморандум: кто что сказал за неделю",
+   "intro": "Меморандум 2019 года делит море между Турцией и Ливией так, будто Крита нет. На этой неделе свою позицию заявили сразу три стороны.",
+   "views": [
+    {
+     "label": "Страсбург",
+     "headline": "Европарламент: меморандум недействителен",
+     "text": "Резолюция 26 ноября признала меморандум ничтожным для третьих стран и осудила «Голубую Родину». Депутаты просят Совет ЕС рассмотреть санкции и в течение трёх месяцев отчитаться о дипломатических шагах.",
+     "source_ids": [
+      "n102",
+      "n100"
+     ]
+    },
+    {
+     "label": "Анкара",
+     "headline": "МИД Турции: решение предвзятое",
+     "text": "Турецкий МИД назвал резолюцию основанной на «необоснованных утверждениях» и заявил, что у ЕС нет полномочий делить морские пространства. Анкара зовёт к диалогу.",
+     "source_ids": [
+      "n101",
+      "n100"
+     ]
+    },
+    {
+     "label": "Бенгази",
+     "headline": "Восток Ливии опубликовал меморандум",
+     "text": "Парламент восточной Ливии ратифицировал документ 20 октября, а 26 ноября его напечатали в официальном вестнике. Тогда же Эрдоган принял в Анкаре маршала Хафтара с сыновьями.",
+     "source_ids": [
+      "n102",
+      "n101",
+      "n124"
+     ]
+    }
+   ]
+  },
+  "inside": [
+   {
+    "kicker": "Оппозиция",
+    "headline": "Секретарь ЭЛАС и подряд в Стилиде",
+    "paragraphs": [
+     "Милтос Хатзигианнакис, секретарь партии Ципраса, в 2025 году получил от муниципалитета Стилиды подряд на 368 000 евро без открытого конкурса. Мэр Яннис Апостолу владеет с ним пополам другой строительной фирмой. Всего, по данным To Vima и Kathimerini, его компании получили там около 752 000 евро.",
+     "Правительство спрашивает, знал ли Ципрас, что офис ЭЛАС на улице Филеллинон бесплатно предоставила фирма секретаря. Хатзигианнакис говорит, что Ципрас в курсе, а цель атаки — сам Ципрас."
+    ],
+    "source_ids": [
+     "n53",
+     "n52",
+     "n1",
+     "n2",
+     "n3"
+    ]
+   },
+   {
+    "kicker": "Европрокуратура",
+    "headline": "«Домики для переработки»: 19 млн евро на счетах фирм издателя",
+    "paragraphs": [
+     "Следствие считает, что тендеры на мультицентры переработки в Аттике, на Пелопоннесе и Крите писали под оборудование TEXAN, а цены были намного выше рыночных. С 2022 по 2025 год с её счетов на счета фирм Куртакиса ушло 16,3 млн евро, а с 2021 года всего около 19 млн.",
+     "Куртакис называет обвинения необоснованными. ПАСОК требует ответов от министра иностранных дел Герапетритиса: по данным Protothema, его адвокатское бюро получило от TEXAN 259 904 евро за заключение."
+    ],
+    "source_ids": [
+     "n145",
+     "n146",
+     "n186",
+     "x6",
+     "x7"
+    ]
+   },
+   {
+    "kicker": "Парламент",
+    "headline": "Комиссия по «красным кредитам» собрана при воздержании ND",
+    "paragraphs": [
+     "Парламент поддержал предложение СИРИЗА о следственной комиссии по частным долгам: 137 голосов «за», «Новая демократия» голосовала «присутствую». В комиссии 29 депутатов, срок работы три месяца.",
+     "Она будет разбирать решения государства с 2015 года: продажу плохих кредитов фондам, работу сервисеров, аукционы и защиту первого жилья. Первое заседание ждут до Рождества."
+    ],
+    "source_ids": [
+     "n176",
+     "n175",
+     "n177"
+    ]
+   }
+  ],
+  "inside_brief": [
+   {
+    "label": "Фальшивые квитанции",
+    "text": "Внутренняя безопасность полиции раскрыла две сети, продававшие силовикам поддельные квитанции за жильё в командировках, ущерб 12,65 млн евро. Арестованы 22 человека, в том числе трое полицейских и офицер ВМС.",
+    "source_ids": [
+     "n4",
+     "n5",
+     "n6"
+    ]
+   },
+   {
+    "label": "ОПЕКЕПЕ",
+    "text": "Суд вывел государство из процесса по делу депутата ND Костаса Скрекаса: по мнению европейского прокурора, ущерб нанесён интересам ЕС.",
+    "source_ids": [
+     "n31",
+     "n32",
+     "n33"
+    ]
+   },
+   {
+    "label": "Карагеоргопулу",
+    "text": "Независимый депутат Элени Карагеоргопулу сложила мандат, по неофициальным данным ради перехода в ЭЛАС.",
+    "source_ids": [
+     "n28",
+     "n29",
+     "n30"
+    ]
+   },
+   {
+    "label": "Чёрное море",
+    "text": "Capital.gr со ссылкой на Naftemporiki пишет, что российские удары 29 ноября пришлись на два грузовых судна греческих владельцев.",
+    "source_ids": [
+     "n194"
+    ]
+   },
+   {
+    "label": "Визы россиянам",
+    "text": "ЕС обсуждает сокращение туристических поездок россиян. Греция в 2025 году выдала в России 59 020 шенгенских виз, четвёртое место в ЕС; в последней переписке её не называют главным препятствием.",
+    "source_ids": [
+     "n87"
+    ]
+   },
+   {
+    "label": "Бюджет",
+    "text": "Среднесрочный план на 2027–2030 годы обещает новые постоянные меры поддержки на 3,6 млрд евро, госдолг к 2030 году должен снизиться до 110% ВВП. Это цифры правительства.",
+    "source_ids": [
+     "n195",
+     "n196",
+     "n10",
+     "n11"
+    ]
+   }
+  ],
+  "mood": [
+   {
+    "kicker": "Забастовка",
+    "headline": "25 ноября страна остановилась: паромы у причалов, рейсы отменены",
+    "paragraphs": [
+     "Профсоюз госслужащих ADEDY провёл 24-часовую всеобщую забастовку, митинги прошли более чем в 60 городах. В Афинах, по данным Greek City Times, вышли около 15 тысяч человек. Требования: рост зарплат, возврат 13-й и 14-й зарплат, деньги на больницы и школы, дешевле энергия.",
+     "Паромы стояли, в 15 региональных аэропортах не было регулярных рейсов. Конфедерация ГСЭЭ участвовать отказалась. «Наши школы разваливаются», сказала учительница Евангелия Сурла."
+    ],
+    "source_ids": [
+     "n7",
+     "n8",
+     "n9",
+     "n108"
+    ]
+   },
+   {
+    "kicker": "Крит",
+    "headline": "Крит не дал Касидиарису трибуну",
+    "paragraphs": [
+     "Выступление осуждённого лидера «Золотой зари» 29 ноября в отеле в Херсонисосе сорвалось: накануне отель опечатали, а прокуратура запретила сходку, у отеля встал полицейский кордон. Против выступили, по данным Avgi, около 137 организаций острова, в Ираклионе прошла антифашистская демонстрация.",
+     "Касидиарис собрал сторонников у таверны во Врахаси, куда запрет не распространялся."
+    ],
+    "source_ids": [
+     "n227",
+     "n226",
+     "x3",
+     "x1",
+     "x2"
+    ]
+   }
+  ],
+  "polls": {
+   "headline": "MRB: половина греков «взбешена»",
+   "intro": "Партийных замеров на неделе не публиковали. Данные MRB о настроении привёл её гендиректор Димитрис Маврос на встрече с бизнесом о ценах.",
+   "parties": [
+    "Доля"
+   ],
+   "rows": [
+    {
+     "pollster": "Называют себя «взбешёнными»",
+     "note": "MRB, 26 ноября",
+     "values": [
+      "50%"
+     ]
+    },
+    {
+     "pollster": "Продержатся три недели без жертв",
+     "note": "доля домохозяйств",
+     "values": [
+      "66%"
+     ]
+    },
+    {
+     "pollster": "«Привилегированные» потребители",
+     "note": "оценка MRB",
+     "values": [
+      "30%"
+     ]
+    }
+   ],
+   "after": [
+    "Правительство, по данным eKathimerini, не хочет идти на выборы при высокой инфляции и не исключает новых мер против роста цен. Торговцы считают их лишним вмешательством."
+   ],
+   "source_ids": [
+    "n79",
+    "n78"
+   ]
+  },
+  "world": [
+   {
+    "kicker": "Греция и Россия",
+    "headline": "Касидиарис в Москве: Малофеев, Бородай и слова у МИД",
+    "paragraphs": [
+     "25 ноября осуждённый за руководство преступной организацией бывший депутат «Золотой зари» Илиас Касидиарис встретился в Москве с основателем «Царьграда» Константином Малофеевым. По данным Athens News, затем он говорил с депутатом Госдумы Александром Бородаем, бывшим премьером самопровозглашённой ДНР. Малофеев под санкциями США и ЕС с 2014 года.",
+     "У здания МИД России Касидиарис назвал Москву «самой красивой европейской столицей», а Афины «полностью исламизированными». Мария Захарова сказала, что ничего не знает о его контактах."
+    ],
+    "source_ids": [
+     "w1",
+     "w2",
+     "w4",
+     "w5",
+     "n151"
+    ]
+   },
+   {
+    "kicker": "Турция",
+    "headline": "Тасулас и Эрдоган: первая встреча за время президентства",
+    "paragraphs": [
+     "28 ноября президент Греции Константинос Тасулас встретился с Эрдоганом во дворце Долмабахче, около 40 минут, по инициативе турецкой стороны. Это первая их формальная встреча с марта 2025 года.",
+     "Афины говорят о диалоге и мирном решении споров. Эрдоган поднял тему меньшинств и сказал, что ждёт ответа на «конструктивный подход» Турции. Заявлений для прессы не было."
+    ],
+    "source_ids": [
+     "n189",
+     "n190",
+     "n191"
+    ]
+   },
+   {
+    "kicker": "Ливия",
+    "headline": "После удара в Бенгази лодки идут на Крит",
+    "paragraphs": [
+     "22 ноября украинские морские дроны поразили российский корвет «Меркурий» в порту Бенгази. Рим возмутился: министр обороны Крозетто сказал, что Зеленский «лгал» о координации. По данным Reuters, российский конвой с техникой для Ливии в тот же день повернул назад.",
+     "Министр миграции Плеврис назвал 28–29 ноября самыми тяжёлыми сутками года для Крита: прибыло больше 2000 человек. По его словам, ливийская береговая охрана почти не мешает выходу лодок."
+    ],
+    "source_ids": [
+     "n149",
+     "n148",
+     "n163",
+     "n198",
+     "n199"
+    ]
+   }
+  ],
+  "statements": [
+   {
+    "who_when": "Вангелис Лиакос, 29 ноября",
+    "text": "Ухожу «в надежде, что эта предвыборная людоедская кампания прекратится».",
+    "source_ids": [
+     "n183",
+     "n184"
+    ]
+   },
+   {
+    "who_when": "Павлос Маринакис, 25 ноября",
+    "text": "Будь такие данные о функционере ND, «сгорел бы весь космос».",
+    "source_ids": [
+     "n2"
+    ]
+   },
+   {
+    "who_when": "Ангелос Сиригос, депутат ND, в эфире Mega",
+    "text": "На месте Лиакоса я бы ушёл: такие случаи создают впечатление, что всё коррумпировано.",
+    "source_ids": [
+     "n91",
+     "n143"
+    ]
+   },
+   {
+    "who_when": "Кириакос Мицотакис, 26 ноября",
+    "text": "Новые сокращения бюджета ЕС превратят доклад Драги в макулатуру.",
+    "source_ids": [
+     "n96"
+    ]
+   },
+   {
+    "who_when": "Гвидо Крозетто, министр обороны Италии",
+    "text": "Зеленский лгал, что согласовал удар в Бенгази с партнёрами.",
+    "source_ids": [
+     "n149"
+    ]
+   }
+  ],
+  "watch": [
+   {
+    "label": "Дело «домиков»",
+    "text": "Допрос четверых обвиняемых у европейского следователя и решение о мере пресечения.",
+    "source_ids": []
+   },
+   {
+    "label": "F-35",
+    "text": "Министр обороны Турции Гюлер в Пентагоне добивается шести оплаченных истребителей.",
+    "source_ids": []
+   },
+   {
+    "label": "2 декабря",
+    "text": "Сессия НАТО: Афины могут поднять вопрос об украинских безэкипажных катерах в Средиземном море.",
+    "source_ids": []
+   },
+   {
+    "label": "7–13 декабря",
+    "text": "Вероятное окно для встречи Гутерреша с лидерами Кипра Христодулидисом и Эрхюрманом.",
+    "source_ids": []
+   },
+   {
+    "label": "17 декабря",
+    "text": "Флаг на фрегате «Формион» в Лорьяне. FDI — французский многоцелевой фрегат Naval Group, класс Belharra; «Несарх», второй такой корабль, пришёл в Фалиро 30 ноября.",
+    "source_ids": []
+   },
+   {
+    "label": "17–18 декабря",
+    "text": "Саммит ЕС о бюджете 2028–2034: Мицотакис против сокращения денег фермерам и регионам.",
+    "source_ids": []
+   }
+  ]
+ },
+ "links": {
+  "n1": {
+   "id": "n26",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/politics/564612571/kyvernisi-kai-pasok-zitoyn-apantiseis-apo-tsipra-gia-chatzigiannaki/",
+   "title": "Κυβέρνηση και ΠΑΣΟΚ ζητούν απαντήσεις από Τσίπρα για Χατζηγιαννάκη",
+   "home": ""
+  },
+  "n2": {
+   "id": "n126",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/25/politics/pyra-nd-pasok-kata-tsipra-gia-ton-xatzigiannaki-ti-leei-o-grammateas-tis-el-a-s/",
+   "title": "Πυρά ΝΔ, ΠαΣοΚ κατά Τσίπρα για τον Χατζηγιαννάκη – «Επιχείρηση λάσπης», λέει η ΕΛ.Α.Σ",
+   "home": ""
+  },
+  "n3": {
+   "id": "n243",
+   "name": "in.gr",
+   "url": "https://www.in.gr/2026/11/25/politics/politiki-grammateia/elas-gia-xatzigiannaki-dolofonia-xaraktira-apo-ton-arxierea-tis-diafthoras/",
+   "title": "ΕΛΑΣ για Χατζηγιαννάκη: Δολοφονία χαρακτήρα από τον «Αρχιερέα» της διαφθοράς",
+   "home": ""
+  },
+  "n4": {
+   "id": "n7",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/society/564612826/i-markella-kai-to-grafeio-me-ti-roz-tzamaria-eos-kai-3-000-eyro-gia-eikonikes-diamones/",
+   "title": "Η «Μαρκέλλα» και το γραφείο με τη ροζ τζαμαρία – Εως και 3.000 ευρώ για εικονικές διαμονές",
+   "home": ""
+  },
+  "n5": {
+   "id": "n86",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/news/1322400/two-fraud-rings-supplied-fake-accommodation-receipts-to-uniformed-personnel-22-arrested/",
+   "title": "Two fraud rings supplied fake accommodation receipts to uniformed personnel; 22 arrested",
+   "home": ""
+  },
+  "n6": {
+   "id": "n165",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/25/society/famprika-me-pseytikes-apodeikseis-pos-1-291-enstoloi-anoiksan-trypa-12-65-ekat-e/",
+   "title": "Φάμπρικα με ψεύτικες αποδείξεις: Πώς 1.291 ένστολοι άνοιξαν τρύπα 12.65 εκατ.€",
+   "home": ""
+  },
+  "n7": {
+   "id": "n94",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/economy/1322385/nationwide-strike-disrupts-transport-across-greece/",
+   "title": "Nationwide strike disrupts transport across Greece",
+   "home": ""
+  },
+  "n8": {
+   "id": "n143",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/25/society/apergia-o-misthos-mou-teleionei-stis-15-tou-mina-ta-sxoleia-mas-katarreoun-ti-lene-diadilotes/",
+   "title": "Απεργία: «Ο μισθός μου τελειώνει στις 15 του μήνα», «τα σχολεία μας καταρρέουν» – Τι λένε διαδηλωτές",
+   "home": ""
+  },
+  "n9": {
+   "id": "n178",
+   "name": "To Vima English",
+   "url": "https://www.tovima.com/society/protests-sweep-greece-what-is-driving-todays-strike-photos/",
+   "title": "Protests Sweep Greece: What Is Driving Today’s Strike? (Photos)",
+   "home": ""
+  },
+  "n10": {
+   "id": "n99",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/economy/1322341/pierrakakis-greeces-public-debt-to-reach-110-of-gdp-by-2030/",
+   "title": "Pierrakakis: Greece’s public debt to reach 110% of GDP by 2030",
+   "home": ""
+  },
+  "n11": {
+   "id": "n150",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/25/politics/mitsotakis-ypourgiko-vlepei-nea-fasi-stin-oikonomia-skliri-epithesi-stin-antipoliteysi/",
+   "title": "Μητσοτάκης – Υπουργικό: Βλέπει νέα φάση στην οικονομία – Το μήνυμα στους υπουργούς",
+   "home": ""
+  },
+  "n12": {
+   "id": "n181",
+   "name": "To Vima English",
+   "url": "https://www.tovima.com/politics/pm-mitsotakis-touts-growth-as-liakos-affair-roils-new-democracy/",
+   "title": "PM Mitsotakis Touts Growth as Liakos Affair Roils New Democracy",
+   "home": ""
+  },
+  "n13": {
+   "id": "n50",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/politics/564612376/liakos-den-paraitoymai-otan-i-aderfi-moy-ascholithike-me-to-dimosio-ego-imoyn-sto-panepistimio/",
+   "title": "Λιάκος: «Δεν παραιτούμαι – Οταν η αδερφή μου ασχολήθηκε με το Δημόσιο, εγώ ήμουν φοιτητής»",
+   "home": ""
+  },
+  "n14": {
+   "id": "n141",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/25/politics/vaggelis-liakos-den-paraitoumai-den-aniko-se-kamia-etaireia/",
+   "title": "Βαγγέλης Λιάκος: Δεν παραιτούμαι – Δεν ανήκω σε καμία εταιρεία",
+   "home": ""
+  },
+  "n15": {
+   "id": "n239",
+   "name": "Ta Nea",
+   "url": "https://www.tanea.gr/2026/11/25/politics/vaggelis-liakos-den-protithemai-na-paraititho-i-adelfi-mou-den-eixe-symvasi-stin-eklogiki-mou-perifereia/",
+   "title": "Βαγγέλης Λιάκος: «Δεν παραιτούμαι» – Κάνει λόγο για «επαγγελματική επιτυχία» της αδελφής του",
+   "home": ""
+  },
+  "n16": {
+   "id": "n97",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/politics/foreign-policy/1322337/erdogans-planned-libya-visit-signals-ambition/",
+   "title": "Erdogan’s planned Libya visit signals ambition",
+   "home": ""
+  },
+  "n17": {
+   "id": "n132",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/25/world/o-erntogan-se-rolo-eirinopoiou-sti-livyi-to-paraskinio-me-ton-xaftar-kai-o-logariasmos-gia-tin-ellada/",
+   "title": "Ο Ερντογάν σε ρόλο «ειρηνοποιού» στη Λιβύη – Το παρασκήνιο με τον Χαφτάρ και ο λογαριασμός για την Ελλάδα",
+   "home": ""
+  },
+  "n18": {
+   "id": "n329",
+   "name": "ERT News",
+   "url": "https://www.ertnews.gr/ert3/check-in-gia-2-mia-synarpastiki-komodia-egkleismou-gia-dyo-sto-art-box-fargani/",
+   "title": "«Check in για 2»- Μια συναρπαστική κωμωδία εγκλεισμού για δύο στο Art Box Fargani",
+   "home": ""
+  },
+  "n19": {
+   "id": "n23",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/world/564612592/fon-nter-laien-i-sovarotita-tis-stasis-tis-rosias-tha-krithei-apo-tis-praxeis-kai-ochi-apo-tis-diloseis-tis/",
+   "title": "Φον ντερ Λάιεν: Η σοβαρότητα της στάσης της Ρωσίας θα κριθεί από τις πράξεις και όχι από τις δηλώσεις της",
+   "home": ""
+  },
+  "n20": {
+   "id": "n123",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/25/world/oi-epitheseis-tou-kievou-kai-oi-vlepseis-tou-poutin-anisyxoun-tis-eyropaikes-proteyouses/",
+   "title": "Οι επιθέσεις του Κιέβου και οι βλέψεις του Πούτιν ανησυχούν τις ευρωπαϊκές πρωτεύουσες",
+   "home": ""
+  },
+  "n21": {
+   "id": "n182",
+   "name": "To Vima English",
+   "url": "https://www.tovima.com/opinions/waiting-for-the-heirs/",
+   "title": "Waiting for the Heirs",
+   "home": ""
+  },
+  "n22": {
+   "id": "n96",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/economy/1322318/a-new-push-for-the-defense-industry/",
+   "title": "A new push for the defense industry",
+   "home": ""
+  },
+  "n23": {
+   "id": "n131",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/25/diplomatia/kleidonei-to-25-sta-eksoplistika-eksagogeas-amyntikou-ylikou-i-ellada/",
+   "title": "Κλειδώνει το 25% στα εξοπλιστικά: Εξαγωγέας αμυντικού υλικού η Ελλάδα",
+   "home": ""
+  },
+  "n24": {
+   "id": "n172",
+   "name": "To Vima English",
+   "url": "https://www.tovima.com/politics/greece-to-mandate-25-local-share-in-new-defense-programs/",
+   "title": "Greece to Mandate 25% Local Share in New Defense Programs",
+   "home": ""
+  },
+  "n25": {
+   "id": "n113",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/news/1322334/man-held-over-wifes-death-is-placed-under-house-arrest/",
+   "title": "Man held over wife’s death is placed under house arrest",
+   "home": ""
+  },
+  "n26": {
+   "id": "n124",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/25/society/thessaloniki-enoxoi-oi-goneis-pou-egkateleipsan-ta-dyo-paidia-tous-se-diamerisma/",
+   "title": "Θεσσαλονίκη: Ένοχοι οι γονείς που εγκατέλειψαν τα δύο παιδιά τους σε διαμέρισμα",
+   "home": ""
+  },
+  "n27": {
+   "id": "n173",
+   "name": "To Vima English",
+   "url": "https://www.tovima.com/society/greece-records-more-than-18000-domestic-violence-cases-in-2026/",
+   "title": "Greece Records More Than 18,000 Domestic Violence Cases in 2026",
+   "home": ""
+  },
+  "n28": {
+   "id": "n43",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/politics/564612484/paraitithike-i-anexartiti-voyleytis-anatolikis-attikis-eleni-karageorgopoyloy/",
+   "title": "Παραιτήθηκε η ανεξάρτητη βουλευτής Ανατολικής Αττικής, Ελένη Καραγεωργοπούλου",
+   "home": ""
+  },
+  "n29": {
+   "id": "n136",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/25/politics/paraitithike-i-eleni-karageorgopoulou-odeyei-pros-tsipra/",
+   "title": "Παραιτήθηκε η Ελένη Ελένη Καραγεωργοπούλου από βουλευτής, οδεύει προς Τσίπρα – Τι θα γίνει η έδρα της",
+   "home": ""
+  },
+  "n30": {
+   "id": "n227",
+   "name": "Ta Nea",
+   "url": "https://www.tanea.gr/2026/11/25/politics/paraitithike-apo-vouleytis-i-eleni-karageorgopoulou-odeyei-pros-tin-el-a-s/",
+   "title": "Παραιτήθηκε από βουλευτής η Ελένη Καραγεωργοπούλου – Οδεύει προς την ΕΛ.Α.Σ",
+   "home": ""
+  },
+  "n31": {
+   "id": "n62",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/society/564612328/opekepe-apovlithike-to-dimosio-apo-ti-diki-toy-kosta-skreka-prosfygi-apo-to-nsk-kata-tis-apofasis/",
+   "title": "ΟΠΕΚΕΠΕ: Αποβλήθηκε το Δημόσιο από τη δίκη του Κώστα Σκρέκα – Προσφυγή από το ΝΣΚ κατά της απόφασης",
+   "home": ""
+  },
+  "n32": {
+   "id": "n130",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/25/society/opekepe-apovlithike-to-dimosio-apo-ti-diki-nea-enstasi-apo-tin-yperaspisi/",
+   "title": "ΟΠΕΚΕΠΕ: Αποβλήθηκε το Δημόσιο από τη δίκη Σκρέκα – Νέα ένσταση από την υπεράσπιση",
+   "home": ""
+  },
+  "n33": {
+   "id": "n419",
+   "name": "Protothema",
+   "url": "https://www.protothema.gr/greece/article/1916675/upothesi-opekepe-apovlithike-diki-skreka-to-elliniko-dimosio-den-tha-parastathei-gia-tin-upostirixi-tis-katigorias/?utm_source=rss",
+   "title": "Υπόθεση ΟΠΕΚΕΠΕ: Αποβλήθηκε από τη δίκη Σκρέκα το Ελληνικό Δημόσιο, δεν θα παρασταθεί για την υποστήριξη της κατηγορίας",
+   "home": ""
+  },
+  "n34": {
+   "id": "n152",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/25/society/kairos-erxetai-4imeri-kakokairia-pote-tha-xtypisei-tin-attiki-sos-gia-plimmyres/",
+   "title": "Καιρός: Έρχεται 4ήμερη κακοκαιρία – Πότε θα χτυπήσει την Αττική – SOS για πλημμύρες",
+   "home": ""
+  },
+  "n35": {
+   "id": "n183",
+   "name": "To Vima English",
+   "url": "https://www.tovima.com/society/greece-braces-for-four-days-of-heavy-rain-and-flooding/",
+   "title": "Greece Braces for Four Days of Heavy Rain and Flooding",
+   "home": ""
+  },
+  "n36": {
+   "id": "n194",
+   "name": "Ta Nea",
+   "url": "https://www.tanea.gr/2026/11/25/greece/kairos-entoni-metavoli-sto-telos-tis-evdomadas-me-kataigides-xionia-thyellodeis-anemous-kai-aisthito-kryo/",
+   "title": "Καιρός: Έντονη μεταβολή στο τέλος της εβδομάδας με καταιγίδες, χιόνια, θυελλώδεις ανέμους και αισθητό κρύο",
+   "home": ""
+  },
+  "n37": {
+   "id": "n71",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/world/564612091/choythi-pligmata-se-diylistirio-kai-stin-oikonomiki-kardia-sto-riant/",
+   "title": "Χούθι: Πλήγματα σε σαουδαραβικό διυλιστήριο και στην οικονομική καρδιά του Ριάντ",
+   "home": ""
+  },
+  "n38": {
+   "id": "n278",
+   "name": "in.gr",
+   "url": "https://www.in.gr/2026/11/25/world/saoudiki-aravia-epithesi-ton-xouthi-se-diylistirio-petrelaiou-kai-sto-xrimatopistotiko-kentro-tou-riant/",
+   "title": "Σαουδική Αραβία: Επίθεση των Χούθι σε διυλιστήριο πετρελαίου και στο χρηματοπιστωτικό κέντρο του Ριάντ",
+   "home": ""
+  },
+  "n39": {
+   "id": "n797",
+   "name": "enikos",
+   "url": "https://www.enikos.gr/international/nea-epithesi-ton-chouthi-sti-saoudiki-aravia-sto-stochastro-to-diylistirio-tis-ras-tanoura-kai-to-chrimatooikonomiko-kentro-tou-riant/2682364/",
+   "title": "Νέα επίθεση των Χούθι στη Σαουδική Αραβία: Στο στόχαστρο το διυλιστήριο της Ρας Τανούρα και το χρηματοοικονομικό κέντρο του Ριάντ",
+   "home": ""
+  },
+  "n40": {
+   "id": "n1096",
+   "name": "Stratejik Düşünce Enstitüsü",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOOFJTUm9pTmlEQndDNEdQSEp5Yk1CVHdtY3lqUjA3M2F0MUNIYjNUSGpXZE1EQ0g0c1JVX2ZNcnJMT3FBZWNGb1MxSjlldk1weGI2Y1Y0Q081QTJUVWVkMlNHZFdrdTlvZ2VnYnM2Nm10UjM4dU95ajREcmJ5Y0NjVUg2VXk5dG96ZGFmZWE0c2pTTkdlLWlFVTdodk5hR0N0YmVmM0dMOUNpNG5wUVJrUnA4bHU5eHdhdUE?oc=5",
+   "title": "Rus Gemisini Vuran Ukrayna Saldırı Üssü Olarak Yunan Adalarını mı Kullanıyor?",
+   "home": "https://www.sde.org.tr"
+  },
+  "n41": {
+   "id": "n1009",
+   "name": "NikVesti",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNeWplUGMzbnoweHpleHc5aEZsSURHRWlCZUh6SmhwV2pZTGxzdFh4RXA2ZDVteXVsWlpuTnBwaUMtaERLa09qVmJpdkZPRWNmR0Y3aTlIaUtacmVmQXZoNkpBNmtoc0xqZnRMVUxqcWpCdDhKX2xjbENyUXMxOUM1Tk1Jd3JqaWhheWZuMEJuNGhTR01ETW9ueUJoVjRhQ0k0VGN5UUlOUdIBrAFBVV95cUxPWkZCbHJfaFU3eFV3VjNUUFg4TGV1eGMxRm1lM2lGcGszR1dpQlRvVFFDS2hudWppSFVzZDk5bGlPUW5mMkg1N05MS3JLV0xJemVrZnRGTElVUWs3RERtcnp3Q1Z4bGJEeEVCdzVrWnphNUU1ZDdFd3o4Qk1GeVppeldsN01QMXNHLWhaSVBOU19JX2tKR2c2Mlk3VWpRbFJsR1BpcGRtbGxVQXlq?oc=5",
+   "title": "Греция готовит тестовый железнодорожный маршрут для экспорта украинского зерна через порт Александруполис",
+   "home": "https://nikvesti.com"
+  },
+  "n42": {
+   "id": "n1016",
+   "name": "logos-pres.md",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQdWRvU3RLMlQ1LWVESXRvX3ZrdVBITWJ2SG9mbWJrTHZhNTlaX3VoN2tINU9zeDNsaDl0MkU4Zy05MU5EaWlMN2t1YW45T3ctTGRUd2xvNHMxUk5GRVY0RnZzX1FrVHJSWWU1ams0UlNNZGpBMDhIeEI1QmJSeTc5VkNNZ05TNFNMYWRRUURUc2p4MmgxbWExMnJaajBQSmQzSG5teVV0NXhBTU0ycjFZ?oc=5",
+   "title": "Греция и Украина готовят маршрут поставок товаров в обход Черного моря",
+   "home": "https://logos-pres.md"
+  },
+  "n43": {
+   "id": "n9",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/world/564612835/netaniachoy-israilino-dikastirio-eisigithike-tin-aposyrsi-ton-katigorion-se-varos-toy/",
+   "title": "Νετανιάχου: Ισραηλινό δικαστήριο εισηγήθηκε την απόσυρση των κατηγοριών σε βάρος του",
+   "home": ""
+  },
+  "n44": {
+   "id": "n354",
+   "name": "Protothema",
+   "url": "https://www.protothema.gr/world/article/1916801/simadiki-exelixi-sti-diki-netaniahou-dikastes-zitoun-na-epanexetastoun-oi-katigories-anoihto-to-endehomeno-sumfonias/?utm_source=rss",
+   "title": "Σημαντική εξέλιξη στη δίκη Νετανιάχου: Δικαστές ζητούν να επανεξεταστούν οι κατηγορίες, ανοιχτό το ενδεχόμενο συμφωνίας",
+   "home": ""
+  },
+  "n45": {
+   "id": "n621",
+   "name": "Skai",
+   "url": "https://www.skai.gr/news/world/israil-to-dikastirio-eisigeitai-tin-aposyrsi-tis-varyteris-katigorias-kata-tou-netaniaxou",
+   "title": "Δικαστική «ανάσα» για τον Νετανιάχου: Εισήγηση για απόρριψη της βασικής υπόθεσης διαφθοράς εις βάρος του",
+   "home": ""
+  },
+  "n46": {
+   "id": "n15",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/society/564612781/ntrafi-nekros-78chronos-kynigos-se-charadra-vathoys-200-metron/",
+   "title": "Ντράφι: Νεκρός 78χρονος κυνηγός σε χαράδρα βάθους 200 μέτρων",
+   "home": ""
+  },
+  "n47": {
+   "id": "n256",
+   "name": "in.gr",
+   "url": "https://www.in.gr/2026/11/25/greece/synagermos-stin-pyrosvestiki-epixeirisi-anasyrsis-ilikiomenou-sto-ntrafi-attikis/",
+   "title": "Νεκρός εντοπίστηκε ο αγνοούμενος στο Ντράφι Αττικής – Είχε πέσει σε χαράδρα ύψους 200 μέτρων",
+   "home": ""
+  },
+  "n48": {
+   "id": "n305",
+   "name": "Naftemporiki",
+   "url": "https://www.naftemporiki.gr/society/2193975/ntrafi-epicheirisi-anasyrsis-ilikiomenoy-apo-dysvato-simeio/?utm_source=rss&utm_medium=rss&utm_campaign=ntrafi-epicheirisi-anasyrsis-ilikiomenoy-apo-dysvato-simeio",
+   "title": "Ντράφι: Απεγκλωβίστηκαν 78χρονος και ο σκύλος του που έπεσαν με όχημα σε χαράδρα – Ολονύχτια η επιχείρηση",
+   "home": ""
+  },
+  "n49": {
+   "id": "n456",
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/politiki/1517827/liakos-den-paraiteitai-para-tis-apokalypseis-gia-tis-anatheseis-stis-adelfes-toy-pliris-kalypsi-apo-tin-kyvernisi/",
+   "title": "Λιάκος: Δεν παραιτείται παρά τις αποκαλύψεις για τις αναθέσεις στις αδερφές του – Πλήρης κάλυψη από την κυβέρνηση",
+   "home": ""
+  },
+  "n50": {
+   "id": "n128",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/26/stiles/vimatodotis/oi-apeytheias-anatheseis-vazoun-dyskola-se-mitsotaki-tsipra/",
+   "title": "Οι απευθείας αναθέσεις βάζουν δύσκολα σε Μητσοτάκη-Τσίπρα",
+   "home": ""
+  },
+  "n51": {
+   "id": "n354",
+   "name": "Protothema",
+   "url": "https://www.protothema.gr/politics/article/1917171/hatzidakis-o-liakos-os-ufupourgos-den-tha-analavei-armodiotites-shetika-me-tin-autodioikisi/?utm_source=rss",
+   "title": "Χατζηδάκης: Ο Λιάκος ως υφυπουργός δεν θα αναλάβει αρμοδιότητες σχετικά με την αυτοδιοίκηση - Δεν ταιριάζει στον Τσίπρα ο ρόλος του κήνσορα",
+   "home": ""
+  },
+  "n52": {
+   "id": "n540",
+   "name": "Iefimerida",
+   "url": "https://www.iefimerida.gr/politiki/i-nd-zita-apantiseis-giati-o-hatzigiannakis-pire-dimosia-erga-sto-kadro-kai-o-tsipras-poy?utm_source=rss",
+   "title": "Η ΝΔ ζητά απαντήσεις γιατί ο Χατζηγιαννάκης πήρε δημόσια έργα -Στο κάδρο και ο Τσίπρας που ήταν «ενήμερος για όλα»",
+   "home": ""
+  },
+  "n53": {
+   "id": "n424",
+   "name": "Protothema",
+   "url": "https://www.protothema.gr/politics/article/1917043/upothesi-hatzigiannaki-oi-duo-etaireies-tou-emfanizodai-os-monadikoi-adagonistes-gia-dimosio-ergo-368000-euro/?utm_source=rss",
+   "title": "Με δύο δικές του εταιρείες και τον δήμαρχο συνέταιρό του σε άλλη πήρε ο Χατζηγιαννάκης δημόσιο έργο 368.000 ευρώ από τον Δήμο Στυλίδας",
+   "home": ""
+  },
+  "n54": {
+   "id": "n513",
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/politiki/1517545/apantisi-pasok-se-elas-gia-tin-ypothesi-hatzigiannaki-pera-apo-neyra-den-yparhoyn-apantiseis/",
+   "title": "Απάντηση ΠΑΣΟΚ σε ΕΛΑΣ για την υπόθεση Χατζηγιαννάκη: «Πέρα από νεύρα, δεν υπάρχουν απαντήσεις»",
+   "home": ""
+  },
+  "n55": {
+   "id": "n448",
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/ellada/1517861/maziki-apergia-sti-thessaloniki-lefta-gia-misthoys-ygeia-kai-paideia-kai-ohi-gia-toy-polemoy-ta-sfageia/",
+   "title": "Μαζική απεργία στη Θεσσαλονίκη: «Λεφτά για μισθούς, Υγεία και Παιδεία και όχι για του πολέμου τα σφαγεία»",
+   "home": ""
+  },
+  "n56": {
+   "id": "n816",
+   "name": "The Press Project",
+   "url": "https://thepressproject.gr/psomi-paideia-katoikia-chiliades-kosmou-sto-apergiako-syllalitirio-tis-athinas/",
+   "title": "«Ψωμί – Παιδεία – Κατοικία»: Χιλιάδες κόσμου στο απεργιακό συλλαλητήριο της Αθήνας",
+   "home": ""
+  },
+  "n57": {
+   "id": "n106",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/economy/1322428/thousands-march-across-greece-as-unions-strike-over-wages-public-services/",
+   "title": "Thousands march across Greece as unions strike over wages, public services",
+   "home": ""
+  },
+  "n58": {
+   "id": "n108",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/news/1322420/22-arrested-over-fake-lodging-receipts-for-uniformed-personnel/",
+   "title": "22 arrested over fake lodging receipts for uniformed personnel",
+   "home": ""
+  },
+  "n59": {
+   "id": "n160",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/25/society/eikonikes-apodeikseis-ston-anakriti-oi-16-apo-tous-20-syllifthentes-gia-apati-125-ekat-eyro-se-varos-tou-dimosiou/",
+   "title": "Εικονικές αποδείξεις: Στον ανακριτή οι 16 από τους 20 συλληφθέντες για απάτη 12,5 εκατ. ευρώ σε βάρος του Δημοσίου",
+   "home": ""
+  },
+  "n60": {
+   "id": "n459",
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/ellada/1517820/kykloma-me-eikonikes-apodeixeis-me-enstoloys-o-astynomikos-i-markella-kai-o-giorgos-pos-stithike-i-apati-126-ekat-eyro/",
+   "title": "Εικονικές αποδείξεις σε ενστόλους: Ο αστυνομικός, η «Μαρκέλλα» και ο «Γιώργος» – Πώς στήθηκε η απάτη 12,6 εκατ. ευρώ",
+   "home": ""
+  },
+  "n61": {
+   "id": "n86",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/economy/1322457/primary-surplus-of-e8-12-bln-in-jan-oct/",
+   "title": "Primary surplus of €8.12 bln in Jan-Oct",
+   "home": ""
+  },
+  "n62": {
+   "id": "n198",
+   "name": "Ta Nea",
+   "url": "https://www.tanea.gr/2026/11/26/economy/foroelafrynseis-me-alma-forologikon-esodon-11-65-dis-eyro-eos-to-2030/",
+   "title": "Φοροελαφρύνσεις με άλμα φορολογικών εσόδων 11,65 δισ. ευρώ έως το 2030",
+   "home": ""
+  },
+  "n63": {
+   "id": "n311",
+   "name": "Naftemporiki",
+   "url": "https://www.naftemporiki.gr/finance/economy/2194262/dimosio-chreos-pos-i-ellada-tha-svisei-ta-daneia-toy-protoy-mnimonioy-10-chronia-noritera-o-odikos-chartis-eos-to-2030/?utm_source=rss&utm_medium=rss&utm_campaign=dimosio-chreos-pos-i-ellada-tha-svisei-ta-daneia-toy-protoy-mnimonioy-10-chronia-noritera-o-odikos-chartis-eos-to-2030",
+   "title": "Δημόσιο χρέος: Πώς η Ελλάδα θα σβήσει τα δάνεια του πρώτου μνημονίου 10 χρόνια νωρίτερα – Ο οδικός χάρτης έως το 2030",
+   "home": ""
+  },
+  "n64": {
+   "id": "n12",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/world/564614419/synodos-koryfis-ta-pente-metopa-gia-ton-neo-proypologismo-tis-e-e/",
+   "title": "Σύνοδος Κορυφής: Τα πέντε «μέτωπα» για τον νέο προϋπολογισμό της Ε.Ε.",
+   "home": ""
+  },
+  "n65": {
+   "id": "n197",
+   "name": "Ta Nea",
+   "url": "https://www.tanea.gr/2026/11/26/politics/vrykselles-rantevou-mitsotaki-me-15-filous-tis-synoxis-prin-arxisei-i-synodos-koryfis-oi-epifylakseis-tis-athinas/",
+   "title": "Βρυξέλλες: Ραντεβού Μητσοτάκη με 15 «φίλους της Συνοχής» πριν αρχίσει η σύνοδος κορυφής – Οι επιφυλάξεις της Αθήνας",
+   "home": ""
+  },
+  "n66": {
+   "id": "n264",
+   "name": "in.gr",
+   "url": "https://www.in.gr/2026/11/26/world/eyropaikos-proypologismos-askiseis-isorropias-se-eythraysto-sxoini-i-athina-ksorkizei-tis-perikopes/",
+   "title": "Ευρωπαϊκός προϋπολογισμός: Ασκήσεις ισορροπίας σε εύθραυστο σχοινί – Η Αθήνα ξορκίζει τις περικοπές",
+   "home": ""
+  },
+  "n67": {
+   "id": "n512",
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/kosmos/1517562/livyi-to-toyrkolivyko-mnimonio-epikyrothike-kai-dimosieytike-stin-efimerida-tis-voylis/",
+   "title": "Λιβύη: Δημοσιεύθηκε στην Εφημερίδα της Βουλής η επικύρωση του τουρκολιβυκού μνημονίου",
+   "home": ""
+  },
+  "n68": {
+   "id": "n139",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/25/diplomatia/livyi-dimosieythike-stin-efimerida-tou-kratous-to-tourkolivyko-mnimonio/",
+   "title": "Λιβύη: Δημοσιεύθηκε στην εφημερίδα του κράτους το Τουρκολιβυκό μνημόνιο",
+   "home": ""
+  },
+  "n69": {
+   "id": "n182",
+   "name": "To Vima English",
+   "url": "https://www.tovima.com/politics/libya-maritime/",
+   "title": "Libya Unveils Ratification of Maritime Deal with Turkey Despite Int’l Backlash",
+   "home": ""
+  },
+  "n70": {
+   "id": "n835",
+   "name": "Hellas Journal",
+   "url": "https://hellasjournal.com/2026/11/kleidonei-gia-ti-defteri-evdomada-tou-dekemvriou-i-trimeris-gkouteres-me-ton-proedro-christodoulidi-kai-ton-erchiourman-apomakrynetai-i-sygklisi-tis-pentamerous/",
+   "title": "«Κλειδώνει» για τη δεύτερη εβδομάδα του Δεκεμβρίου η τριμερής Γκουτέρες με τον Πρόεδρο Χριστοδουλίδη και τον Έρχιουρμαν: Απομακρύνεται η σύγκληση της πενταμερούς",
+   "home": ""
+  },
+  "n71": {
+   "id": "n868",
+   "name": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/11/26/our-view-leaders-left-standing-as-un-process-stalls",
+   "title": "Our View: Leaders left standing as UN process stalls",
+   "home": ""
+  },
+  "n72": {
+   "id": "n68",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/world/564613465/iran-tria-dexamenoploia-prosekroysan-se-narkes-sta-stena-toy-ormoyz/",
+   "title": "Ιράν: «Τρία δεξαμενόπλοια προσέκρουσαν σε νάρκες στα Στενά του Ορμούζ»",
+   "home": ""
+  },
+  "n73": {
+   "id": "n184",
+   "name": "To Vima English",
+   "url": "https://www.tovima.com/world/tanker-hits-mine-catches-fire-in-irans-hormuz-restricted-zone/",
+   "title": "Tanker Hits Mine, Catches Fire In Iran’s Hormuz Restricted Zone",
+   "home": ""
+  },
+  "n74": {
+   "id": "n349",
+   "name": "ERT News",
+   "url": "https://www.ertnews.gr/eidiseis/diethni/ukmto-ekriksi-apo-agnosto-vlima-konta-se-deksamenoploio-dytika-tou-ntoumpai/",
+   "title": "UKMTO: Έκρηξη από άγνωστο βλήμα κοντά σε δεξαμενόπλοιο δυτικά του Ντουμπάι",
+   "home": ""
+  },
+  "n75": {
+   "id": "n292",
+   "name": "Naftemporiki",
+   "url": "https://www.naftemporiki.gr/english/2194348/defence-min-dendias-greece-shifts-from-defence-buyer-to-exporter/?utm_source=rss&utm_medium=rss&utm_campaign=defence-min-dendias-greece-shifts-from-defence-buyer-to-exporter",
+   "title": "Defence Min Dendias: Greece shifts from defence buyer to exporter",
+   "home": ""
+  },
+  "n76": {
+   "id": "n859",
+   "name": "Hellas Journal",
+   "url": "https://hellasjournal.com/2026/11/defmin-dendias-presents-bill-boosting-greek-defence-industry/",
+   "title": "DefMin Dendias presents bill boosting Greek defence industry",
+   "home": ""
+  },
+  "n77": {
+   "id": "n768",
+   "name": "enikos",
+   "url": "https://www.enikos.gr/politics/schedio-nomou-enoplon-dynameon-eos-30-symmetochi-tis-amyntikis-viomichanias-to-arthro-346-tis-e-e/2682877/",
+   "title": "Σχέδιο νόμου Ενόπλων Δυνάμεων: Έως 30% συμμετοχή της αμυντικής βιομηχανίας – Το άρθρο 346 της Ε.Ε.",
+   "home": ""
+  },
+  "n78": {
+   "id": "n81",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/economy/1322474/inflation-causes-friction-between-government-retailers/",
+   "title": "Inflation causes friction between government, retailers",
+   "home": ""
+  },
+  "n79": {
+   "id": "n304",
+   "name": "Naftemporiki",
+   "url": "https://www.naftemporiki.gr/business/2194254/akriveia-o-exallos-katanalotis-to-oikonomiko-maxilari-ton-3-evdomadon-kai-ta-minymata-tis-agoras/?utm_source=rss&utm_medium=rss&utm_campaign=akriveia-o-exallos-katanalotis-to-oikonomiko-maxilari-ton-3-evdomadon-kai-ta-minymata-tis-agoras",
+   "title": "Ακρίβεια: Ο «έξαλλος» καταναλωτής, το οικονομικό «μαξιλάρι» των 3 εβδομάδων και τα μηνύματα της αγοράς",
+   "home": ""
+  },
+  "n80": {
+   "id": "n1161",
+   "name": "Η Εφημερίδα των Συντακτών",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPbk1iODZkblNISG0xay1BaHdOeEdUXzF5WmwxcTZpVGN2cmhUZ044Q09FOTJsYWdCU2dKRUlGdFdJd2RBS3E0Um5naTRNcm9JUEs4cVREeTFFNFA3amdIdGhOazJJMmVGMER2U3VBRVVkZm1BX3EteUR6aFFmZ3ZlOEQxbTZpb2JsUHliSnJzVGI5NXlvSGNjY1ZadWhtZjhZd1pRTHhnOVJCSzV1MFRwWmlsVDFBWE91NE92MzU0Q2RDWmNQbmxLV1I0SUIySGhGNTdhMGdB?oc=5",
+   "title": "Δριμεία κριτική Θεοδωρόπουλου - Μασούτη στην κυβέρνηση για την ακρίβεια και τον «οργισμένο» καταναλωτή",
+   "home": "https://www.efsyn.gr"
+  },
+  "n81": {
+   "id": "n457",
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/politiki/1517832/paraitithike-apo-voyleytria-i-eleni-karageorgopoyloy-odeyei-pros-tin-elas/",
+   "title": "Παραιτήθηκε από βουλεύτρια η Ελένη Καραγεωργοπούλου – Οδεύει προς την ΕΛΑΣ",
+   "home": ""
+  },
+  "n82": {
+   "id": "n75",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/politics/564613402/pleysi-eleytherias-stin-epizisasa-apo-to-mati-a-chatzianastasiadi-i-edra-tis-e-karageorgopoyloy/",
+   "title": "Πλεύση Ελευθερίας: Στην επιζήσασα από το Μάτι Α. Χατζηαναστασιάδη η έδρα της Ε. Καραγεωργοπούλου",
+   "home": ""
+  },
+  "n83": {
+   "id": "n603",
+   "name": "Iefimerida",
+   "url": "https://www.iefimerida.gr/politiki/pleysi-eleytherias-hatzianastasiadi-edra-mati?utm_source=rss",
+   "title": "Πλεύση Ελευθερίας: Στην Αφροδίτη Χατζηαναστασιάδη, επιζήσασα από την τραγωδία στο Μάτι, η έδρα της Ελένης Καραγεωργοπούλου",
+   "home": ""
+  },
+  "n84": {
+   "id": "n1081",
+   "name": "7deniz Haber",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQdzJOYkFBbzBpNUV6aUZHYVY0dG1kNEVIdVBUNXYwbXJjYVEyU1FlVzVmbUNRMDluMVhSNmVxZWtuV2lpczZKNXllUlpDZ0JOUEllMW5IRTduWlBEdU5DVm45dXFkQ3M3SUdRcTlIZzNPb3R3RFdDM1B5UDI0aElsSTZFZ2JKdw?oc=5",
+   "title": "Yunanistan'da 24 saatlik grev feribot seferlerini aksattı",
+   "home": "https://www.7deniz.net"
+  },
+  "n85": {
+   "id": "n1004",
+   "name": "Report.az",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPYXNORFVKLU1ldEhWcG91dGRNVmZYRVRNYV94OWVvZExRcU9rN1ZuakRwTkk1eGtibHcxbUl3eXphMEtKQk12TmpjWVM2M0NUSC1NVTdkRXlnREpIV1lRR3BFV25Oc3puRHB0RUpaTlRENmE2MTNFQ3E3ZGlMYkJVam1WRGdzUnozdHZqaVJhVzU4VE1pM0c2LURGMzdvdkJTbHJKX2ctMzV4SDFyXzZ1aE5qelVZMEJfYkh6QnBB?oc=5",
+   "title": "В Греции началась общенациональная забастовка, отменены авиарейсы и паромные переправы",
+   "home": "https://report.az"
+  },
+  "n86": {
+   "id": "n671",
+   "name": "Greek Reporter",
+   "url": "https://greekreporter.com/2026/11/25/greece-strike-living-cost-athens/",
+   "title": "Greece Strike Disrupts Transport as Workers Demand Higher Pay",
+   "home": ""
+  },
+  "n87": {
+   "id": "n829",
+   "name": "Greek City Times",
+   "url": "https://greekcitytimes.com/2026/11/26/eu-russia-schengen-visas-greece/",
+   "title": "EU Pushes to Cut Russian Schengen Visas as Greece Remains a Major Issuer",
+   "home": ""
+  },
+  "n88": {
+   "id": "n476",
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/ellada/1517743/oyte-mia-ligoteri-poreia-ton-feministikon-syllogikotiton-gia-tin-imera-enantia-sti-via-kata-ton-gynaikon-eikones/",
+   "title": "«Ούτε μία λιγότερη»: Πορεία των φεμινιστικών συλλογικοτήτων για την Ημέρα ενάντια στη Βία Κατά των Γυναικών [εικόνες]",
+   "home": ""
+  },
+  "n89": {
+   "id": "n584",
+   "name": "Iefimerida",
+   "url": "https://www.iefimerida.gr/ellada/porfylenia-kanellopoyloy-gynaikoktonies-anthropines?utm_source=rss",
+   "title": "Πορφυλένια Κανελλοπούλου για τις γυναικοκτονίες: «18 ανθρώπινες ζωές που χάθηκαν -Δεν είναι απλώς στατιστική»",
+   "home": ""
+  },
+  "n90": {
+   "id": "n825",
+   "name": "Greek City Times",
+   "url": "https://greekcitytimes.com/2026/11/26/police-hold-public-awareness-campaign-on-domestic-violence/",
+   "title": "Police Hold Public Awareness Campaign On Domestic Violence",
+   "home": ""
+  },
+  "n91": {
+   "id": "n12",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/politics/564616258/oi-anataraxeis-logo-liakoy-epimenoyn-sti-n-d/",
+   "title": "Οι αναταράξεις λόγω Λιάκου συνεχίζονται στη Ν.Δ.",
+   "home": ""
+  },
+  "n92": {
+   "id": "n166",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/26/politics/androulakis-prepei-na-paraitithoun-o-k-liakos-kai-o-k-xatzigiannakis/",
+   "title": "Ανδρουλάκης: «Πρέπει να παραιτηθούν ο κ. Λιάκος και ο κ. Χατζηγιαννάκης»",
+   "home": ""
+  },
+  "n93": {
+   "id": "n1205",
+   "name": "ΤΟ ΒΗΜΑ",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPS1MydkVDRFhsMGhRZURLWDNQcDZUaUltQU5vQmdYR0NpcXZFdnBrblU4M216bFFyTTRTa2V2NXhiQVZMbjRpelV5OFdBcEtJSGxDdFR2ZlhYWDU2ZEV5a3I1aTlMeUFUZkRDV1g0QzROVGZocjh4YnFRdzZUZXgyY25yNHN4SUJmaVZ1LUphSno1bWhlaXlMWXhkYjEzZERsVFlHVW5yRW1Rdw?oc=5",
+   "title": "Γιατί παρενέβη το ΠαΣοΚ στη διαμάχη για τον Μίλτο Χατζηγιαννάκη",
+   "home": "https://www.tovima.gr"
+  },
+  "n94": {
+   "id": "n14",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/economy/international/564616801/synodos-koryfis-to-adiexodo-oi-taktikismoi-kai-i-machi-gia-ton-eyropaiko-proypologismo/",
+   "title": "Σύνοδος Κορυφής: Το αδιέξοδο, οι τακτικισμοί και η μάχη για τον ευρωπαϊκό προϋπολογισμό",
+   "home": ""
+  },
+  "n95": {
+   "id": "n171",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/26/world/magiar-midenikes-oi-pithanotites-symfonias-gia-ton-eyropaiko-proypologismo-ston-aera-kai-i-oukrania/",
+   "title": "Μάγιαρ: Μηδενικές οι πιθανότητες συμφωνίας για τον ευρωπαϊκό προϋπολογισμό – Στον αέρα και η Ουκρανία",
+   "home": ""
+  },
+  "n96": {
+   "id": "n267",
+   "name": "in.gr",
+   "url": "https://www.in.gr/2026/11/27/world/proypologismos-ee-xoris-symfonia-elikse-i-synodos-koryfis-xasma-metaksy-ton-feidolon-kai-ton-xoron-synoxis/",
+   "title": "Προϋπολογισμός ΕΕ: Χωρίς συμφωνία έληξε η Σύνοδος Κορυφής – Χάσμα μεταξύ των «φειδωλών» και των χωρών Συνοχής",
+   "home": ""
+  },
+  "n97": {
+   "id": "n45",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/society/564615985/g-koyrtakis-i-anakoinosi-toy-gia-ta-spitakia-tis-anakyklosis/",
+   "title": "Γ. Κουρτάκης: «Δεν έχω τελέσει καμία παράνομη πράξη» – Η ανακοίνωσή του για τα «σπιτάκια της ανακύκλωσης»",
+   "home": ""
+  },
+  "n98": {
+   "id": "n112",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/news/1322631/publisher-denies-wrongdoing-following-arrest-in-recycling-funds-case/",
+   "title": "Publisher denies wrongdoing following arrest in recycling funds case",
+   "home": ""
+  },
+  "n99": {
+   "id": "n186",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/26/dikaiosyni/ektetameni-epixeirisi-gia-ta-spitakia-anakyklosis-ereynes-kat%ce%84oikon-kai-syllipseis/",
+   "title": "Εκτεταμένη επιχείρηση για τα σπιτάκια ανακύκλωσης – Ερευνες κατ΄οίκον και συλλήψεις",
+   "home": ""
+  },
+  "n100": {
+   "id": "n62",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/world/564615763/toyrkia-aporriptei-to-psifisma-toy-eyrokoinovoylioy-gia-to-toyrkolivyko-mnimonio/",
+   "title": "Τουρκία: Απορρίπτει το ψήφισμα του Ευρωκοινοβουλίου για το τουρκολιβυκό μνημόνιο",
+   "home": ""
+  },
+  "n101": {
+   "id": "n118",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/politics/foreign-policy/1322604/turkey-rejects-eu-parliament-resolution-against-maritime-deal-with-libya/",
+   "title": "Turkey rejects EU Parliament resolution against maritime deal with Libya",
+   "home": ""
+  },
+  "n102": {
+   "id": "n180",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/26/diplomatia/eyrokoinovoulio-akyro-to-tourkolivyko-mnimonio-ti-anaferei-to-psifisma-gia-galazia-patrida/",
+   "title": "Ευρωκοινοβούλιο: Άκυρο το τουρκολιβυκό μνημόνιο – Τι αναφέρει το ψήφισμα για «Γαλάζια Πατρίδα»",
+   "home": ""
+  },
+  "n103": {
+   "id": "n1250",
+   "name": "Capital.gr",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQdFVKSm1OazZzaXQ5eDZ0ME1QMG91bDhFR1VqYldvUjd3d2tuUjNVQVMtSmxURVEtUWVTYzhvVWdjVUF6aC1MbU8wWkE5X09NTGdObUNOSlNLODlfU2Y0QnQ2UWNiU1FMWUNUWVVTOGJLbkp1dGdOVUVUMHhIN3hDZ3NKVFZPZ2FndE5aSG9HNkZIdWV0UXpseHJpVlBNaW9KZW1tV2RnYnJTSUF00gG4AUFVX3lxTE9ETnVYVWlwY2xQTlZBZGxiTjc0eFBXQjVQWHZqWkRFWlV4Q2lBQTJMNTNvWkdqWjdGSGNKLUpmeV9yQXFrWk5jeElDaUw2TVB6WUw3SHZwTGhNWlRGaFRGeC1RYjRUam1WbXRWTEpkcnVEbnpWaXFXdEVYdFJOTTZjZ0QxUHlhdlRUcWhNdGtZUE5FUkV4OTh2c1J5TlZ4WXl4bmlHSnAzWkFtSWFIczQ4QzBYQ1lVeFo?oc=5",
+   "title": "Στη Μόσχα ο Η. Κασιδιάρης για συναντήσεις με ανθρώπους του Πούτιν",
+   "home": "https://www.capital.gr"
+  },
+  "n104": {
+   "id": "n1275",
+   "name": "Protagon.gr",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNcTdIeWZaalhzd2tSbXlqWndJRXlWekx6YUo1OTZfYWhHUjRCNzFvQWJDaC1iRTE2Yi1zTDU2dHVyZ2xZZDJVbERmOGxRNjJSVnkxeGQwYXBaMkFGQmU5dzVnazNCMExyV0lKLUhHeWhHdURUVjVRVDFKWHRTYUdOdWMxekU0Q3lyYjFwdy00bmIzcXVEdE5FOHZiQXFUZ2s?oc=5",
+   "title": "Ο Κασιδιάρης χτυπάει την πόρτα του Πούτιν – Τι έκπληξη!",
+   "home": "https://www.protagon.gr"
+  },
+  "n105": {
+   "id": "n1276",
+   "name": "Reporter.gr",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxORDNpNnEwby00aWVlZ1JFN3dUb3F6YjB3eE9kTnVPU1Q5cE1aeWpMdW1VV01WNWZ1TWZaYXRYZzBRUjJrd1lxc0NXa2ZuUkxRemtzU2NEUV9BWlRLSV80bDFqNU9CWnBwUXNKS0ZvY08ySzR1XzI0WWNuWFoyQXNsQXVIOXdEUVIxZ1lDZUZJNTNzWFcxZnRFem5WZnRqWmFsclhr?oc=5",
+   "title": "Ποιον Ρώσο ολιγάρχη συνάντησε ο Κασιδιάρης στη Μόσχα",
+   "home": "https://www.reporter.gr"
+  },
+  "n106": {
+   "id": "n1047",
+   "name": "Всеобщая конфедерация профсоюзов",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNU3BuUDc5VjRWTVRkWEswWG95MzdyaFlUS2FfU1NFaFlNWThIU2xWSmVqQ0VkUTdraXVtUUtHS0dLb0hxRkhaMHpFNEdPZmdKUWxIR3NvY0xmcC14SnBCM05pekd1UlBieVdOc0lyTUJhMkROTDRta0dBSzV4YVdJSUg0YkEwUDhPMHhqV2tZT0RUelVuVUYwV3ZGckktZGVydlNvQWpaclJ3TXdlRGRSX0s3TXVESEFZall6bVRhMFJvY2M1V0FxRXZvaTBMTk9ncFM4ZA?oc=5",
+   "title": "В Греции около 15 тысяч человек вышли на митинг с требованием повышения зарплат",
+   "home": "https://gctu-cgs.org"
+  },
+  "n107": {
+   "id": "n2118",
+   "name": "Xinhua",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE4zZHY1ZHFQcmJJZzhBRTRwUV9RUWtLWTNudG5oSnFaNlBxY0t3QzVMSzZ0R3lnQWdzU1o1bVl0U3N0NW9fTWJGSnlXUTd2bVF5eFE0LTBOTkZydUdoZ29RTW1KZzVjaGtmaVUxN1YzbEZ3QzhoTl84NEVDdms?oc=5",
+   "title": "Nationwide strike disrupts transport, public services across Greece",
+   "home": "https://english.news.cn"
+  },
+  "n108": {
+   "id": "n3057",
+   "name": "Greek City Times",
+   "url": "https://greekcitytimes.com/2026/11/27/greece-nationwide-cost-of-living-strike-november-25/",
+   "title": "Greece Nationwide Strike: 15,000 March in Athens Over Living Costs",
+   "home": ""
+  },
+  "n109": {
+   "id": "n1862",
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/ellada/1517853/panelladiki-apergia-se-dimosio-kai-idiotiko-tomea-agonas-gia-zoi-ohi-apla-gia-epiviosi/",
+   "title": "Πανελλαδική απεργία σε δημόσιο και ιδιωτικό τομέα: «Αγώνας για ζωή, όχι απλά για επιβίωση»",
+   "home": ""
+  },
+  "n110": {
+   "id": "n1047",
+   "name": "Всеобщая конфедерация профсоюзов",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNU3BuUDc5VjRWTVRkWEswWG95MzdyaFlUS2FfU1NFaFlNWThIU2xWSmVqQ0VkUTdraXVtUUtHS0dLb0hxRkhaMHpFNEdPZmdKUWxIR3NvY0xmcC14SnBCM05pekd1UlBieVdOc0lyTUJhMkROTDRta0dBSzV4YVdJSUg0YkEwUDhPMHhqV2tZT0RUelVuVUYwV3ZGckktZGVydlNvQWpaclJ3TXdlRGRSX0s3TXVESEFZall6bVRhMFJvY2M1V0FxRXZvaTBMTk9ncFM4ZA?oc=5",
+   "title": "В Греции около 15 тысяч человек вышли на митинг с требованием повышения зарплат",
+   "home": "https://gctu-cgs.org"
+  },
+  "n111": {
+   "id": "n3057",
+   "name": "Greek City Times",
+   "url": "https://greekcitytimes.com/2026/11/27/greece-nationwide-cost-of-living-strike-november-25/",
+   "title": "Greece Nationwide Strike: 15,000 March in Athens Over Living Costs",
+   "home": ""
+  },
+  "n112": {
+   "id": "n1870",
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/ellada/1517820/kykloma-me-eikonikes-apodeixeis-me-enstoloys-o-astynomikos-i-markella-kai-o-giorgos-pos-stithike-i-apati-126-ekat-eyro/",
+   "title": "Εικονικές αποδείξεις σε ενστόλους: Ο αστυνομικός, η «Μαρκέλλα» και ο «Γιώργος» – Πώς στήθηκε η απάτη 12,6 εκατ. ευρώ",
+   "home": ""
+  },
+  "n113": {
+   "id": "n1902",
+   "name": "Iefimerida",
+   "url": "https://www.iefimerida.gr/ellada/kykloma-me-eikonikes-apodeixeis?utm_source=rss",
+   "title": "Κύκλωμα με εικονικές αποδείξεις: Είχαν στήσει δίκτυο μέχρι την Ανκόνα για να εξυπηρετούν ένστολους -Οι αποκαλύψεις της έρευνας",
+   "home": ""
+  },
+  "n114": {
+   "id": "n1603",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/society/564614359/den-einai-dika-toys-ta-lefta-exypiretisi-toys-kano-oi-dialogoi-toy-kyklomatos-enstolon/",
+   "title": "«Δεν είναι δικά τους τα λεφτά, εξυπηρέτηση τους κάνω» – Οι διάλογοι του κυκλώματος ενστόλων",
+   "home": ""
+  },
+  "n115": {
+   "id": "n98",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/society/astynomiko/564615358/panaitolio-agrinioy-synelifthi-zeygari-poy-katigoreitai-pos-exedide-tin-15-chroni-kori-toy/",
+   "title": "Παναιτώλιο Αγρινίου: Συνελήφθη ζευγάρι που κατηγορείται πως εξέδιδε τη 15χρονη κόρη του",
+   "home": ""
+  },
+  "n116": {
+   "id": "n133",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/news/1322575/parents-arrested-for-sexual-exploitation-of-15-year-old-girl/",
+   "title": "Couple arrested on suspicion of sexually exploiting 15-year-old daughter",
+   "home": ""
+  },
+  "n117": {
+   "id": "n159",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/26/society/agrinio-parte-me-apo-ayto-to-spiti-o-efialtis-tis-15xronis-pou-tin-eksedide-i-mitera-tis/",
+   "title": "Αγρίνιο – «Πάρτε με από αυτό το σπίτι»: Ο εφιάλτης της 15χρονης που την εξέδιδε η μητέρα της",
+   "home": ""
+  },
+  "n118": {
+   "id": "n5",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/society/564616861/thesprotia-sovara-provlimata-apo-tin-kakokairia-150-kliseis-stin-pyrosvestiki/",
+   "title": "Θεσπρωτία: Σοβαρά προβλήματα από την κακοκαιρία – 150 κλήσεις στην Πυροσβεστική",
+   "home": ""
+  },
+  "n119": {
+   "id": "n173",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/26/society/kairos-synagermos-gia-plimmyres-apo-apopse-varys-xeimonas-to-savvatokyriako/",
+   "title": "Καιρός: Συναγερμός για πλημμύρες από απόψε – Βαρύς χειμώνας το Σαββατοκύριακο",
+   "home": ""
+  },
+  "n120": {
+   "id": "n212",
+   "name": "Ta Nea",
+   "url": "https://www.tanea.gr/2026/11/27/greece/kakokairia-sti-thesprotia-plimmyres-se-syvota-kai-igoumenitsa-150-kliseis-stin-pyrosvestiki-kai-apegklovismoi/",
+   "title": "Κακοκαιρία στη Θεσπρωτία: Πλημμύρες σε Σύβοτα και Ηγουμενίτσα – 150 κλήσεις στην Πυροσβεστική και απεγκλωβισμοί",
+   "home": ""
+  },
+  "n121": {
+   "id": "n32",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/world/564616081/doae-diavoyleyseis-me-rosia-kai-oykrania-gia-katapaysi-toy-pyros-sti-zaporizia/",
+   "title": "ΔΟΑΕ: Διαβουλεύσεις με Ρωσία και Ουκρανία για κατάπαυση του πυρός στη Ζαπορίζια",
+   "home": ""
+  },
+  "n122": {
+   "id": "n245",
+   "name": "Ta Nea",
+   "url": "https://www.tanea.gr/2026/11/26/world/zaporizia-diavouleyseis-doae-me-mosxa-kai-kievo-gia-katapaysi-tou-pyros-gyro-apo-ton-pyriniko-stathmo/",
+   "title": "Ζαπορίζια: Διαβουλεύσεις ΔΟΑΕ με Μόσχα και Κίεβο για κατάπαυση του πυρός γύρω από τον πυρηνικό σταθμό",
+   "home": ""
+  },
+  "n123": {
+   "id": "n2842",
+   "name": "RochesterFirst",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNRkU4RTA2ZWRFWlBWdXljbm1leW9XUXFoeU5yLUJZbVdtVDhORlJsVGl6MEdrcUtLTEZSUzQ3cHBFZWJWeEs2OVZrVlBNZkNxVWRaZlhIUGtKS1FFSHBsZDgyLUI2eHFBMUthYlVKczk5MG9YZnh3QTdSOWUtRTRHbWZpVFpIMUJFczdHTVpQZW85TjhfNU5naE5IM3dQLTV50gGmAUFVX3lxTE1sOS1BQ2RfWXd6cm0wZE9JeVJnUDRhVlhkWkhMeWluVzljRHc3N0FTbm5QYXNJT1pXWEpqOVp5dVRXclZKTlRPbWhiYXBYVnpJSm9zOUZncTBJUEIzbE1DR0VFa0lNYzA1VENUdUdfX2VyZFk5bmtfODVRMlJ5YmJLZmo0bUEyMWRtRVM3M0s5QTZQOXJpWE1OdllVOHd2OHFpNEZiZHc?oc=5",
+   "title": "Greece Olympia senior named NFL Latino Youth Honors finalist",
+   "home": "https://www.rochesterfirst.com"
+  },
+  "n124": {
+   "id": "n91",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/politics/foreign-policy/564613828/teleytaio-charti-tis-agkyras-gia-ta-f-35/",
+   "title": "Τελευταίο «χαρτί» της Αγκυρας για τα F-35",
+   "home": ""
+  },
+  "n125": {
+   "id": "n129",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/politics/foreign-policy/1322485/turkey-makes-last-push-for-f-35s/",
+   "title": "Turkey makes last push for F-35s",
+   "home": ""
+  },
+  "n126": {
+   "id": "n1166",
+   "name": "Türkiye Gazetesi",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNTzg1WkpQSGpxVFRQREZDRkdoX3NSYzdpdTFlc004THd4ZHRpczNFQUMyMFE4Y2otT1djbTBoTnRkU05reTZic3ZnMHljQms5UEJFMER4MkgxZWJiWTNIa2hRYUFmRFVLNWZtSnduUl93NzJRRGsyRWw2SEgzc3FDX3ZwWnhDVk41WHZxQ3RaVERtaFJYbjFVQWNtU2NTZzQxeTlxN1JmWUZ3Z0hfLWt5Szl1VTljTmNPSjRGMVJjcloyQmhfQ05qSUpUaTRFb28?oc=5",
+   "title": "Yunanistan pazartesiye kilitlendi! \"Türkiye F-35'leri almak için yeni bir yol buldu\"",
+   "home": "https://www.turkiyegazetesi.com.tr"
+  },
+  "n127": {
+   "id": "n59",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/society/564615796/kriti-treis-epicheiriseis-diasosis-metanaston-tis-teleytaies-ores/",
+   "title": "Κρήτη: Τρεις επιχειρήσεις διάσωσης μεταναστών τις τελευταίες ώρες",
+   "home": ""
+  },
+  "n128": {
+   "id": "n117",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/news/1322614/some-200-migrants-reach-crete-from-eastern-libya-in-small-boats/",
+   "title": "More than 370 migrants reach Crete from eastern Libya in small boats",
+   "home": ""
+  },
+  "n129": {
+   "id": "n524",
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/ellada/1518393/diasoseis-187-prosfygon-kai-metanaston-se-kriti-kai-gaydo/",
+   "title": "Διασώσεις 187 προσφύγων και μεταναστών σε Κρήτη και Γαύδο",
+   "home": ""
+  },
+  "n130": {
+   "id": "n1992",
+   "name": "Newsit",
+   "url": "https://www.newsit.gr/kosmos/aystralia-enoxos-o-astynomikos-pou-dolofonise-ton-proin-syntrofo-tou-kai-ton-neo-tou-filo-epeidi-zileye/4831963/",
+   "title": "Αυστραλία: Ένοχος ο αστυνομικός που δολοφόνησε τον πρώην σύντροφό του και τον νέο του φίλο επειδή ζήλευε",
+   "home": ""
+  },
+  "n131": {
+   "id": "n3035",
+   "name": "Skai",
+   "url": "https://www.skai.gr/news/world/makron-gia-proypologismo-ee-i-eyropi-diaprattei-stratigiko-lathos",
+   "title": "Οργισμένος ο Μακρόν για τον προϋπολογισμό της ΕΕ: «Η Ευρώπη διαπράττει στρατηγικό λάθος»",
+   "home": ""
+  },
+  "n132": {
+   "id": "n2117",
+   "name": "eKathimerini.com",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOdk00YlloZDBjVmZhTFl1ckh1QU43c0MtM1M1ajlKcW1TS2pDSDBfSnlOTFAzN1ZXTXAzdkphb09pbGJ0ZXBCaFVMOWV3SGNSSnpoQTZ4RzRyQm9XR2x1NmFWelIyOC0xWmdzbkU3QXMxWjJiUi1RbWZlU05oVm00V1ZXeEpDSEkwRVE0bWh1R0twbllMc2FCRV9HY1k0dWhxejVIWUpJWEVzUUU?oc=5",
+   "title": "Greece opposes cohesion funding cuts as EU budget talks begin",
+   "home": "https://www.ekathimerini.com"
+  },
+  "n133": {
+   "id": "n2064",
+   "name": "Hellas Journal",
+   "url": "https://hellasjournal.com/2026/11/kleidonei-gia-ti-defteri-evdomada-tou-dekemvriou-i-trimeris-gkouteres-me-ton-proedro-christodoulidi-kai-ton-erchiourman-apomakrynetai-i-sygklisi-tis-pentamerous/",
+   "title": "«Κλειδώνει» για τη δεύτερη εβδομάδα του Δεκεμβρίου η τριμερής Γκουτέρες με τον Πρόεδρο Χριστοδουλίδη και τον Έρχιουρμαν: Απομακρύνεται η σύγκληση της πενταμερούς",
+   "home": ""
+  },
+  "n134": {
+   "id": "n2191",
+   "name": "Philenews",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWUdZT3JSQnNaTENlM3p1c2RVclJ2WEtpZGtMdllycUk1b3JvWFRhV1c3dFg1ZnRkVms1WnM1ajgxN1d0UFFKYkdYNzQ1WDR4Tk1QcWdtb3FsRGY1VWNYNlVXR0lVUTd1TjI0R2hvMU9TUXIzRm5Ibm9SdWJzbmZCR0o5NnJyLW1NNzgxM1lNQW5oRlg0?oc=5",
+   "title": "Τριμερής για το Κυπριακό τη δεύτερη εβδομάδα Δεκεμβρίου",
+   "home": "https://www.philenews.com"
+  },
+  "n135": {
+   "id": "n2081",
+   "name": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/11/26/our-view-leaders-left-standing-as-un-process-stalls",
+   "title": "Our View: Leaders left standing as UN process stalls",
+   "home": ""
+  },
+  "n136": {
+   "id": "n1250",
+   "name": "Capital.gr",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQdFVKSm1OazZzaXQ5eDZ0ME1QMG91bDhFR1VqYldvUjd3d2tuUjNVQVMtSmxURVEtUWVTYzhvVWdjVUF6aC1MbU8wWkE5X09NTGdObUNOSlNLODlfU2Y0QnQ2UWNiU1FMWUNUWVVTOGJLbkp1dGdOVUVUMHhIN3hDZ3NKVFZPZ2FndE5aSG9HNkZIdWV0UXpseHJpVlBNaW9KZW1tV2RnYnJTSUF00gG4AUFVX3lxTE9ETnVYVWlwY2xQTlZBZGxiTjc0eFBXQjVQWHZqWkRFWlV4Q2lBQTJMNTNvWkdqWjdGSGNKLUpmeV9yQXFrWk5jeElDaUw2TVB6WUw3SHZwTGhNWlRGaFRGeC1RYjRUam1WbXRWTEpkcnVEbnpWaXFXdEVYdFJOTTZjZ0QxUHlhdlRUcWhNdGtZUE5FUkV4OTh2c1J5TlZ4WXl4bmlHSnAzWkFtSWFIczQ4QzBYQ1lVeFo?oc=5",
+   "title": "Στη Μόσχα ο Η. Κασιδιάρης για συναντήσεις με ανθρώπους του Πούτιν",
+   "home": "https://www.capital.gr"
+  },
+  "n137": {
+   "id": "n2182",
+   "name": "HuffPost Greece",
+   "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQeWNBU3hhYjBNdzJoNnBIZUNEajFLeXpZZGRPZF9uTFRLRzlKTjg1bG5NSEhIcmc5OWhLY0dXR1ItSzNuWG9Oc0x5UlI4WUZWaUYxZ1kzU0w0YWJ2LTdNN0NjOXJHVThBRm5BVEFiRnVrX3JtMEdocmhPSC1xdml2UHNYb0tUUVZDeEJRX3g0bWViQWt5Nmk4VndhZUNPZnpYem9xYjIyZTdxWmc5R2tSUk1KeDloWmF1cy01cDUydEZWcGliZ1AzazFNc0RlWGp5SHBwN2hFSDRGclNzLWFseUNxSmw5QkZGamJ6bENMa0VQWVdweDRWbjVVVQ?oc=5",
+   "title": "Στη Μόσχα ο Κασιδιάρης μετά την αποφυλάκισή του – Οι επαφές με αμφιλεγόμενους Ρώσους ολιγάρχες και η σχέση τους με την Ελλάδα",
+   "home": "https://www.huffingtonpost.gr"
+  },
+  "n138": {
+   "id": "n2912",
+   "name": "Άρδην - Ρήξη",
+   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9sNFEzUWhQSm51N0pabjB1djNuY2g4WlZRNFhIbWZsRmljbzNoa1FYS25sNllyS2lQMUVxM0dPVG9RX3NmdmN6dW9RYWdaUQ?oc=5",
+   "title": "Ο Πούτιν στηρίζει Κασιδιάρη -",
+   "home": "https://ardin-rixi.gr"
+  },
+  "n139": {
+   "id": "n193",
+   "name": "To Vima English",
+   "url": "https://www.tovima.com/society/greece-has-1236-tax-breaks-costing-nearly-e23-billion/",
+   "title": "Greece Has 1,236 Tax Breaks Costing Nearly €23 Billion",
+   "home": ""
+  },
+  "n140": {
+   "id": "n1212",
+   "name": "Newsbeast",
+   "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPdnFrRnRUclo4SFFJOUtoaWRqd1FsYldmNERIQzFMMTBJVVFKcUE4QXpUNUh4V28yMHdtaTRseTdjYjlwZHJnWnlLVFBiZXkwNEIxX2NhX2VmMm5tZDloNktFOVc4QTkzd3JSSVFmU1FGT0I4VXdkUHdFTmRfSUttaVBPOXpjZjl3REJkcGRmS0RGenpBWFg2NGw0cUVaN05COHI1VE50VkdXbW5QSG5zTHBmUExDYndzbnc3S2tjTjE2UnRaVXk4dEtpYndNbXpScDJHc25mMUl1WDU2Q3FuOUZmWkt4SnVwUUl4MVZfaFhDWGcyXzAxN0s3VmVZdFhTM3pIRVd1eklfU3YwaGRja3Nsa1ZBbXRjbTVZ?oc=5",
+   "title": "Κομισιόν: 1.236 φορολογικές ελαφρύνσεις κοστίζουν 22,9 δισ. ευρώ ετησίως στο Δημόσιο – Η Επιτροπή ζητά συστηματική αξιολόγηση και περιορισμό τους",
+   "home": "https://www.newsbeast.gr"
+  },
+  "n141": {
+   "id": "n1828",
+   "name": "Protothema",
+   "url": "https://www.protothema.gr/economy/article/1917147/protathlitria-europis-stis-forologikes-exaireseis-kai-apallages-i-ellada/?utm_source=rss",
+   "title": "«Πρωταθλήτρια Ευρώπης» με πάνω από 1.200 φορολογικές εξαιρέσεις και απαλλαγές η Ελλάδα, γιατί ζητάει μείωσή τους η Κομισιόν",
+   "home": ""
+  },
+  "n142": {
+   "id": "n1",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/eortologio/564567670/eortologio-poioi-giortazoyn-simera-28-noemvrioy/",
+   "title": "Εορτολόγιο: Ποιοι γιορτάζουν σήμερα 28 Νοεμβρίου",
+   "home": ""
+  },
+  "n143": {
+   "id": "n131",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/politics/1322629/liakos-affair-deepens-government-divisions/",
+   "title": "Liakos affair deepens government divisions",
+   "home": ""
+  },
+  "n144": {
+   "id": "n563",
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/politiki/1518957/nea-galazio-adeiasma-gia-tin-ypothesi-liakoy-o-fortomas-zita-tin-paraitisi-toy/",
+   "title": "Νέα «γαλάζιο» άδειασμα για την υπόθεση Λιάκου – Ο Φόρτωμας ζητά την παραίτησή του",
+   "home": ""
+  },
+  "n145": {
+   "id": "n97",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/society/564617557/eyropaiki-eisaggelia-desmeysi-perioysiakon-stoicheion-ton-4-syllifthenton-gia-ta-spitakia-anakyklosis/",
+   "title": "Ευρωπαϊκή Εισαγγελία: Δέσμευση περιουσιακών στοιχείων των 4 συλληφθέντων για τα σπιτάκια ανακύκλωσης",
+   "home": ""
+  },
+  "n146": {
+   "id": "n129",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/economy/1322697/european-prosecutors-freeze-assets-in-greek-recycling-funds-investigation/",
+   "title": "European prosecutors freeze assets in Greek recycling funds investigation",
+   "home": ""
+  },
+  "n147": {
+   "id": "n503",
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/ellada/1519293/spitakia-anakyklosis-prothesmia-piran-oi-tesseris-katigoroymenoi-ti-deytera-oi-apologies-toys/",
+   "title": "Σπιτάκια Ανακύκλωσης: Προθεσμία πήραν οι τέσσερις κατηγορούμενοι – Τη Δευτέρα οι απολογίες τους",
+   "home": ""
+  },
+  "n148": {
+   "id": "n14",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/world/564618613/epikoinonia-meloni-zelenski-me-fonto-tin-oykraniki-epithesi-sti-veggazi/",
+   "title": "Επικοινωνία Μελόνι – Ζελένσκι με φόντο την ουκρανική επίθεση στη Βεγγάζη",
+   "home": ""
+  },
+  "n149": {
+   "id": "n141",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/27/world/kaneis-den-eixe-enimerothei-i-italia-adeiazei-ton-zelenski-gia-tin-epithesi-sta-rosika-ploia/",
+   "title": "«Κανείς δεν είχε ενημερωθεί»: Η Ιταλία αδειάζει τον Ζελένσκι για την επίθεση στα ρωσικά πλοία",
+   "home": ""
+  },
+  "n150": {
+   "id": "n245",
+   "name": "Ta Nea",
+   "url": "https://www.tanea.gr/2026/11/27/world/rigma-stis-sxeseis-romis-kievou-gia-ti-metafora-tou-polemou-sti-mesogeio/",
+   "title": "Ρήγμα στις σχέσεις Ρώμης – Κιέβου για τη μεταφορά του πολέμου στη Μεσόγειο",
+   "home": ""
+  },
+  "n151": {
+   "id": "n1249",
+   "name": "Sigmalive",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPYWthdmktS19EZ1RRM3duVXFTUmFFR1hOdGY0N2loQjNSV2FUbEJoT0ROeG9QTnhIbWZvMmYta29JSmVJWHBJdFdCR29KQXZhOUJhUnU1UHpudjJaQWhWeDktb2t5cUl6N2dSU0lEM0JiZXV2MkN6VWlwSmJWNEJiTmVLbnZ6b2lNVzZwZFBsN1RFay1LR05GTVo4RDVMUFdpcndqY2dYSWJ3RjlDNGNaVExvbjBGV3luN2c?oc=5",
+   "title": "Επαφές Κασιδιάρη στη Μόσχα: Η Ζαχάροβα δηλώνει ότι δεν γνωρίζει τίποτα",
+   "home": "https://www.sigmalive.com"
+  },
+  "n152": {
+   "id": "n1250",
+   "name": "ΤΑ ΝΕΑ",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBKdmxVMmtocC1TSXNMQVA2Und2RE9WdmFLeFgzUHFVYlRLRlRBRG82ck1HT2s2QlQ0MGlUTnNRMjBZc29ULURHMzFCSGVhS2xuX3hYT3RhLUkxcEc2dGxIRnVUam1iby1ZN2tZM1M3dC1pNTFoVUd6N3lR?oc=5",
+   "title": "Ο Κασιδιάρης στη Μόσχα",
+   "home": "https://www.tanea.gr"
+  },
+  "n153": {
+   "id": "n1290",
+   "name": "antapocrisis",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9TNURPbDdwbmQzOW5rUFVCclJCVDBRTnlwNnAta1hoYVFjTnNzU0R1a2s5eXU3eDdya24zSl9GU1JMbXpJRW5Jc3lCQXdiLWxTUGJDcWtxc3JSV1I0UTNMcnVxTjBHa0FyZkJRanNpbTJTNkpGdnc?oc=5",
+   "title": "Για την επίσκεψη Κασιδιάρη στη Μόσχα",
+   "home": "https://www.antapocrisis.gr"
+  },
+  "n154": {
+   "id": "n54",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/politics/564618034/stin-konstantinoypoli-ayrio-o-konstantinos-tasoylas-synantisi-me-erntogan/",
+   "title": "Στην Κωνσταντινούπολη αύριο ο Κωνσταντίνος Τασούλας – Συνάντηση με Ερντογάν",
+   "home": ""
+  },
+  "n155": {
+   "id": "n119",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/politics/foreign-policy/1322739/tasoulas-to-meet-erdogan-during-istanbul-visit/",
+   "title": "Tassoulas to meet Erdogan during Istanbul visit",
+   "home": ""
+  },
+  "n156": {
+   "id": "n145",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/27/politics/stin-konstantinoupoli-o-tasoulas-tha-synantithei-me-ton-erntogan/",
+   "title": "Στην Κωνσταντινούπολη ο Τασούλας – Θα συναντηθεί με τον Ερντογάν",
+   "home": ""
+  },
+  "n157": {
+   "id": "n862",
+   "name": "The Press Project",
+   "url": "https://thepressproject.gr/vryxelles-choris-symfonia-i-ektakti-synodos-koryfis-gia-ton-proypologismo-2028-2034/",
+   "title": "Βρυξέλλες: Χωρίς συμφωνία η έκτακτη Σύνοδος Κορυφής για τον προϋπολογισμό 2028–2034",
+   "home": ""
+  },
+  "n158": {
+   "id": "n1570",
+   "name": "ERT News",
+   "url": "https://www.ertnews.gr/eidiseis/diethni/ee-xoris-symfonia-gia-ton-neo-polyeti-proypologismo-i-ektakti-synodos-koryfis-parapempontai-ola-ston-dekemvrio/",
+   "title": "ΕΕ: Χωρίς συμφωνία για τον νέο πολυετή προϋπολογισμό η έκτακτη Σύνοδος Κορυφής – Παραπέμπονται όλα στον Δεκέμβριο",
+   "home": ""
+  },
+  "n159": {
+   "id": "n1611",
+   "name": "Hellas Journal",
+   "url": "https://hellasjournal.com/2026/11/adiexodo-sti-synodo-koryfis-gia-ton-evropaiko-proypologismo-sygkrousi-makron-kai-merts-gia-tis-perikopes-neo-rantevou-stis-17-18-dekemvriou-echoume-akomi-dromo-brosta-mas-diaminyoun-e/",
+   "title": "Αδιέξοδο στη Σύνοδο Κορυφής για τον ευρωπαϊκό προϋπολογισμό: Σύγκρουση Μακρόν και Μερτς για τις περικοπές, νέο ραντεβού στις 17-18 Δεκεμβρίου… «Έχουμε ακόμη δρόμο μπροστά μας» διαμηνύουν ελληνικές κυβερνητικές πηγές",
+   "home": ""
+  },
+  "n160": {
+   "id": "n1151",
+   "name": "A Haber",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQc1cwbnQ3VVJGUUxIbGQ1d3BqbUt3ZHpwbU5jTXNBb0xvMkVjTVh2VW55b2dfMEEwenpITG1nWEhxeXlEUWlRMHNWNGllRGJyUktXWi1wc2RrWmRFcWNqTjdFRVJZcktzQWJrMXFhY2NVYmttQ0x5cU9NbG44WFQ2dVpRbHctdzlSZzdsVnYtT25tNDBWYV9LUzRJcXpsVmpERURwMjJwQW9BQm02RTJ4aS1IUVBKOVdSUnFUcWFuQWVQdw?oc=5",
+   "title": "Yunanistan yeniden AB'ye şikâyet peşinde! Avrupa Parlamentosunda baskın oylama",
+   "home": "https://www.ahaber.com.tr"
+  },
+  "n161": {
+   "id": "n1337",
+   "name": "Liberal.gr",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPQmFnVDIydzhXcFlvZnBnNWxfdVJWNGlsalRIYWRZY09MdTFFMHZJTUJyRE5zLW1odGJOck44ZWY3YzlQNkctSDBtTWtyMnZsNUdkaHF2NGx4U2U3SndxUFFuZV9ET2hZTW1nM1lWNV9uNHRNM3dZT3BrcllBdG9Tb0h2Wl8xcVhOVGdScnlRUmlxb1lzM05Yc2gxX3VDNjhEeTZsbDctR2w1TUV4THlwNHVkak9SeW02dTZORk80Y9IBxAFBVV95cUxNejNOb2pRVE1icll0cnM3OEktdWFSejJ5cVdxcF9MWF9wV3hNZENfcUZJRVVxVVdYVmhQVlU1aXNqX0h1V0NKeDF2dVo1ckh1SEhLV0FjR0dNekJjSjBwalNXNTIyNHczZndFUEh1a1FwUXdZVGhXcm9oZUNsemZ4NDBKaVhIalJPRzJnTkhnaWpBUjN3eVI4eGtITGUyc1FOaWozdndmLWxNTWN5dU5rem05MnVCSFZ0U3R1WUM2SmxsTGE1?oc=5",
+   "title": "Τουρκικά ΜΜΕ: Μέρος του δόγματος της «Γαλάζιας Πατρίδας» η συμφωνία με τη Λιβύη και η επίσκεψη Χαφτάρ",
+   "home": "https://www.liberal.gr"
+  },
+  "n162": {
+   "id": "n1519",
+   "name": "Daily Sabah",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNd0txaTltem42bjdxa2Vld2ZKdXRTYUdsV0lxSmRLSS1YM2kxU1JYQkZrZVJ4MDhZSm5hQVA1VnJEUkxRcUh2NmxfMzYyM0JpeFljWjhlZTd4RVdkR1Q1bUlyUm9fdmN5MVdubS14Z2ZicDhjaTZpYTJvc1lfbW5LUHdhSkNmc2owbTU1aHV6anlYU1RfTjBrQUJYWjJXR3JmY3l4ZkdHNNIBpwFBVV95cUxNd0txaTltem42bjdxa2Vld2ZKdXRTYUdsV0lxSmRLSS1YM2kxU1JYQkZrZVJ4MDhZSm5hQVA1VnJEUkxRcUh2NmxfMzYyM0JpeFljWjhlZTd4RVdkR1Q1bUlyUm9fdmN5MVdubS14Z2ZicDhjaTZpYTJvc1lfbW5LUHdhSkNmc2owbTU1aHV6anlYU1RfTjBrQUJYWjJXR3JmY3l4ZkdHNA?oc=5",
+   "title": "Geopolitics of East Med redefined: Türkiye-Libya agreement | Daily Sabah",
+   "home": "https://www.dailysabah.com"
+  },
+  "n163": {
+   "id": "n24",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/world/564618403/reuters-rosika-ploia-allazoyn-poreia-sti-mesogeio-meta-tin-oykraniki-epithesi-sti-livyi/",
+   "title": "Reuters: Ρωσικά πλοία αλλάζουν πορεία στη Μεσόγειο μετά την ουκρανική επίθεση στη Λιβύη",
+   "home": ""
+  },
+  "n164": {
+   "id": "n275",
+   "name": "in.gr",
+   "url": "https://www.in.gr/2026/11/28/world/livyi-rosiki-niopompi-ekane-anastrofi-meta-ti-vythisi-polemikou-ploiou-stis-22-noemvriou/",
+   "title": "Λιβύη: Ρωσική νηοπομπή έκανε αναστροφή μετά τη βύθιση πολεμικού πλοίου στις 22 Νοεμβρίου",
+   "home": ""
+  },
+  "n165": {
+   "id": "n335",
+   "name": "Naftemporiki",
+   "url": "https://www.naftemporiki.gr/kosmos/2195374/rosikos-stoliskos-me-proorismo-ti-livyi-allaxe-poreia-meta-ti-vythisi-toy-polemikoy-ploioy-stis-22-noemvrioy/?utm_source=rss&utm_medium=rss&utm_campaign=rosikos-stoliskos-me-proorismo-ti-livyi-allaxe-poreia-meta-ti-vythisi-toy-polemikoy-ploioy-stis-22-noemvrioy",
+   "title": "Ρωσικός στολίσκος με προορισμό τη Λιβύη άλλαξε πορεία στη Μεσόγειο μετά τη βύθιση της κορβέτας στις 22 Νοεμβρίου",
+   "home": ""
+  },
+  "n166": {
+   "id": "n16",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/society/astynomiko/564618502/neos-kosmos-synelifthi-43chronos-gia-tin-ektelesi-44chronoy-ston-neo-kosmo/",
+   "title": "Συνελήφθη 43χρονος για τη δολοφονία Ζαμπούνη",
+   "home": ""
+  },
+  "n167": {
+   "id": "n142",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/27/society/synelifthi-stin-athina-43xronos-gia-ti-dolofonia-zampouni-i-synergasia-me-tis-tourkikes-arxes/",
+   "title": "Συνελήφθη στην Αθήνα 43χρονος για τη δολοφονία Ζαμπούνη – Η συνεργασία με τις τουρκικές Αρχές",
+   "home": ""
+  },
+  "n168": {
+   "id": "n226",
+   "name": "Ta Nea",
+   "url": "https://www.tanea.gr/2026/11/27/greece/poios-einai-o-kinezos-tis-greek-mafia-o-aleksei-sokpa-to-krisfygeto-kai-i-dolofonia-zampouni-me-100-sfaires-ston-neo-kosmo/",
+   "title": "Ποιος είναι ο «Κινέζος» της Greek Mafia: Ο Αλεξέι Σόκπα, το κρησφύγετο και η δολοφονία Ζαμπούνη με 100 σφαίρες στον Νέο Κόσμο",
+   "home": ""
+  },
+  "n169": {
+   "id": "n30",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/society/564618349/kakokairia-se-red-code-exi-perifereies-en-anamoni-entonon-fainomenon/",
+   "title": "Κακοκαιρία: Σε Red Code έξι περιφέρειες εν αναμονή έντονων φαινομένων",
+   "home": ""
+  },
+  "n170": {
+   "id": "n139",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/news/1322680/heavy-rain-causes-flooding-in-northwestern-greece-prompts-150-calls-to-fire-service/",
+   "title": "Heavy rain causes flooding in northwestern Greece, prompts 150 calls to fire service",
+   "home": ""
+  },
+  "n171": {
+   "id": "n143",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/27/society/kakokairia-eksi-perifereies-se-red-code-pote-kai-pou-tha-xtypisoun-oi-kataigides/",
+   "title": "Κακοκαιρία: Πότε και πού θα χτυπήσουν οι καταιγίδες – Red Code για τον κρατικό μηχανισμό",
+   "home": ""
+  },
+  "n172": {
+   "id": "n1988",
+   "name": "Greek City Times",
+   "url": "https://greekcitytimes.com/2026/11/27/fake-accommodation-receipts/",
+   "title": "Police Probe 1,291 Uniformed Officers Over Fake Accommodation Receipts",
+   "home": ""
+  },
+  "n173": {
+   "id": "n1674",
+   "name": "Ta Nea",
+   "url": "https://www.tanea.gr/2026/11/27/greece/prosektika-omorfa-kai-oraia-gia-na-min-exoume-ekplikseis-neoi-apokalyptikoi-dialogoi-apo-to-kykloma-ton-enstolon-me-tis-eikonikes-apodeikseis/",
+   "title": "«Προσεκτικά, όμορφα και ωραία για να μην έχουμε εκπλήξεις» – Νέοι αποκαλυπτικοί διάλογοι από το κύκλωμα των ενστόλων με τις εικονικές αποδείξεις",
+   "home": ""
+  },
+  "n174": {
+   "id": "n502",
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/ellada/1519300/kykloma-enstolon-oi-dialogoi-poy-kaine-edoses-pali-hrima-edosa-apo-ayta-poy-den-xerei-kaneis/",
+   "title": "Κύκλωμα ενστόλων – Οι διάλογοι που «καίνε»: «Έδωσες πάλι χρήμα;» – «Έδωσα από αυτά που δεν ξέρει κανείς»",
+   "home": ""
+  },
+  "n175": {
+   "id": "n62",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/politics/564617902/exetastiki-gia-funds-kai-servicers-sti-voyli-ta-prota-onomata-voyleyton-poy-tha-symmetaschoyn-stin-epitropi/",
+   "title": "Εξεταστική για funds και servicers στη Βουλή – Τα πρώτα ονόματα βουλευτών που θα συμμετάσχουν στην επιτροπή",
+   "home": ""
+  },
+  "n176": {
+   "id": "n159",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/27/politics/kokkina-daneia-ayta-einai-ta-meli-tis-eksetastikis-ta-epomena-vimata/",
+   "title": "Κόκκινα δάνεια: Αυτά είναι τα μέλη της Εξεταστικής – Τα επόμενα βήματα",
+   "home": ""
+  },
+  "n177": {
+   "id": "n548",
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/politiki/1519075/exetastiki-gia-kokkina-daneia-kai-funds-oi-protoi-voyleytes-poy-anakoinothikan-apo-ta-kommata/",
+   "title": "Εξεταστική για κόκκινα δάνεια και funds: Οι πρώτοι βουλευτές που ανακοινώθηκαν από τα κόμματα",
+   "home": ""
+  },
+  "n178": {
+   "id": "n1410",
+   "name": "Howl.Link",
+   "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE85ekIyLWdwcWNJaHkxRHduV2tWeFEySURSN3gwb291VE81UU85bHNwZzd5Y2trMGlXVkFV?oc=5",
+   "title": "Λερναία Ύδρα το σκάνδαλο με τα Σπιτάκια Ανακύκλωσης – Μπλεγμένοι υπουργοί και βουλευτές της Νέας Δημοκρατίας καθώς και γαλάζιοι αυτοδιοικητικοί",
+   "home": "https://t.co"
+  },
+  "n179": {
+   "id": "n1415",
+   "name": "GOVNews.gr",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNYnZyZGo0cGE2TXMzbmVMNnRyQndlQ2w0anU5YWJpTUV0RHVvQ2Z2SmJXRkRuMGhSOFZGMlpnQjJWVTVyR0xNWHRjNHBTVmI3c2EyOTlTRms4azFVSUc3czJYRDVXMFMxLXNnX2lseG5TQkZoWlN2dldMT0FSaEpiamVmWTVqUEdHcDU1WGRRQTJXQmtmQzhhU25rZ3BpVGpRMWtFY2syQVpOVlJJRElFSmtXcTMxNmV5SjgwMXdrNDI0cnB1?oc=5",
+   "title": "Πίεση στο Μαξίμου από δικαστικές εξελίξεις, «σπιτάκια ανακύκλωσης», Τέμπη, ΟΠΕΚΕΠΕ και υποκλοπές",
+   "home": "https://govnews.gr"
+  },
+  "n180": {
+   "id": "n31",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/visual/infographics/564616645/apo-ta-1-509-eyro-syntaxis-i-eisfora-allileggyis/",
+   "title": "Από τα 1.509 ευρώ σύνταξης η εισφορά αλληλεγγύης",
+   "home": ""
+  },
+  "n181": {
+   "id": "n158",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/27/finance/proypologismos-ayksanetai-i-ftoxeia-para-tis-ayksiseis-se-misthous-kai-syntakseis/",
+   "title": "Προϋπολογισμός: Αυξάνεται η φτώχεια παρά τις αυξήσεις σε μισθούς και συντάξεις",
+   "home": ""
+  },
+  "n182": {
+   "id": "n1808",
+   "name": "Protothema",
+   "url": "https://www.protothema.gr/culture/article/1918061/stefania-goulioti-anametratai-me-ton-amlet-ton-emvlimatiko-iroa-tou-saixpir/?utm_source=rss",
+   "title": "Στεφανία Γουλιώτη: Αναμετράται με τον «Άμλετ», τον εμβληματικό ήρωα του Σαίξπηρ, στο Θέατρο Βεάκη",
+   "home": ""
+  },
+  "n183": {
+   "id": "n99",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/politics/564620452/paraitithike-o-vaggelis-liakos/",
+   "title": "Παραιτήθηκε ο Ευάγγελος Λιάκος",
+   "home": ""
+  },
+  "n184": {
+   "id": "n189",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/28/politics/paraitithike-o-liakos/",
+   "title": "Παραιτήθηκε ο Βαγγέλης Λιάκος – «Δέχομαι μια ανήθικη και χυδαία επίθεση»",
+   "home": ""
+  },
+  "n185": {
+   "id": "n127",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/politics/1322882/opposition-parties-pile-on-after-deputy-ministers-resignation/",
+   "title": "Opposition parties pile on after deputy minister’s resignation",
+   "home": ""
+  },
+  "n186": {
+   "id": "n83",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/society/564620545/i-dikografia-gia-ta-spitakia-pieseis-dimosieymata-kai-yperkostologiseis/",
+   "title": "Η δικογραφία για τα «σπιτάκια»: Πιέσεις, δημοσιεύματα και υπερκοστολογήσεις",
+   "home": ""
+  },
+  "n187": {
+   "id": "n508",
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/ellada/1519492/spitakia-anakyklosis-apo-tin-athina-toy-2008-stin-ereyna-tis-eyropaikis-eisaggelias/",
+   "title": "Σπιτάκια Ανακύκλωσης: Από την Αθήνα του 2008 στην έρευνα της Ευρωπαϊκής Εισαγγελίας",
+   "home": ""
+  },
+  "n188": {
+   "id": "n698",
+   "name": "Documento",
+   "url": "https://www.documentonews.gr/article/ekatommyriouchos-me-chrysa-spitakia-sta-themelia-tou-maximou-sto-documento-pou-kykloforei/",
+   "title": "Εκατομμυριούχος με χρυσά σπιτάκια στα θεμέλια του Μαξίμου – Στο Documento που κυκλοφορεί",
+   "home": ""
+  },
+  "n189": {
+   "id": "n59",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/politics/foreign-policy/564620788/tasoylas-erntogan-koino-minyma-gia-dialogo-kai-eiriniki-epilysi-ton-diaforon/",
+   "title": "Τασούλας – Ερντογάν: Κοινό μήνυμα για διάλογο και ειρηνική επίλυση των διαφορών",
+   "home": ""
+  },
+  "n190": {
+   "id": "n126",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/politics/foreign-policy/1322884/aegean-positive-agenda-discussed-in-erdogan-tassoulas-meeting/",
+   "title": "Aegean, positive agenda discussed in Erdogan-Tassoulas meeting",
+   "home": ""
+  },
+  "n191": {
+   "id": "n204",
+   "name": "To Vima English",
+   "url": "https://www.tovima.com/politics/tasoulas-erdogan/",
+   "title": "Greek President Tasoulas Received by Erdogan During Istanbul Visit",
+   "home": ""
+  },
+  "n192": {
+   "id": "n1178",
+   "name": "Euronews.com",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQOGVZY1FPcWdIQ1owUWRIMFoxR1diMlltbzZYNUFLb0ljb3BYMWZsMnRhVi1ndUtKWllyX2phSlNBU1NoNnFhYTQ2a1FjanV5Umxvam04aVBkeG9NRHpNY0xZMlIwYWQxRzBLYmZRaHlPMWZORGhyOGxuQTNfTkVPME9IY05FNVNJRFdrOHVlTVZmMmVXUWhJSk5uNHlfeHVhcjZJM21adEJMYUF5UVdhemNaWURlVFJKbGY2OGNBOFRsQQ?oc=5",
+   "title": "Η Ρωσία λέει ότι κατέρριψε πάνω από 1.000 ουκρανικά drones τις πρωινές ώρες της Κυριακής",
+   "home": "https://gr.euronews.com"
+  },
+  "n193": {
+   "id": "n1241",
+   "name": "ΠΤΗΣΗ",
+   "url": "https://news.google.com/rss/articles/CBMiugJBVV95cUxNWkFUZnJtZUZOZ0ZCWW4tbl9tanllQXE4NVFWb2NlUzlXWDNBM0tLcWhMengwVGcyUkEwZEsweXRJWVpfMTlDeXhpRzZZX3dXUUVJb0FZbVljeVZvZEpDMHE5UFFNcmpiVnFvbkU4Y3J1M0NNY3pLS2hiNmQtQmpYelF1N1VmeDBXR3JXdXpWTEtsZnQ3eW94OVo0RWZSUHNvX2RCdTFDb1h2VW0wb2ZHUUVUT0tRSHdPZlhaYmlvVVNRdmNPdVRRdHNxekdva2pXR0ZmTVlIcmVsaHN3YklEcklIUFdTZjBFMjYzbEh5YlRTbFdfMjRWNDhaNG5BQjkzRjNtOGxRZ3E3YmwzWTRyV280WnRBN2lJanVRUFRORl9yenl6WmE4cElpWTM1MFMxTlQxS1hhWlctUQ?oc=5",
+   "title": "Η Ρωσία αναζητά το ουκρανικό «μητρικό πλοίο» των επιθέσεων στη Βεγγάζη",
+   "home": "https://flight.com.gr"
+  },
+  "n194": {
+   "id": "n1167",
+   "name": "Capital.gr",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOeTdEVUFMV1FRbi1sME50RXdnTW5jUlM3bEh4UHUwOUZrS3NUcGluUmZhYmJVQ3ZvRlpYVDVjZExocDJFZE0zMm9nRUFLX1FxM2MwZnJIZVlBR1FIcS1hTVFTem9DUVppQWdzYldqZG1keDlFRS1ZcE5vMHFsNVZLVmN4ZTVqM01iMmxHZXNCOHV2d9IBngFBVV95cUxQWXBxVEtUQTJMVXFOa1M5TUdfa3dGOFN4THBRYjN0dWhaN2VyR1FIUDZhYjBzQmtHVDZnYzJrdXNoUnBKb2lhSnhVeVhBNUVsdy1HSjVVeGVIcmk4bkFVVGlPZy1VajFXbW14WTM3dmROWmxQOUxwcXlPSDZqeTJhS29zUDFRT0xRM1NTVFJSQkpKMVlhWFBpS0U3SzR1dw?oc=5",
+   "title": "Ρωσία: Ουκρανική επίθεση με πάνω από 1.000 drones",
+   "home": "https://www.capital.gr"
+  },
+  "n195": {
+   "id": "n10",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/politics/564621067/mitsotakis-den-mporoyme-na-apodechthoyme-perikopes-sta-kondylia-gia-toys-agrotes/",
+   "title": "Μητσοτάκης: «Δεν μπορούμε να αποδεχθούμε περικοπές στα κονδύλια για τους αγρότες»",
+   "home": ""
+  },
+  "n196": {
+   "id": "n147",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/29/politics/mitsotakis-den-tha-dexthoume-perikopes-gia-tous-agrotes/",
+   "title": "Μητσοτάκης: «Δεν θα δεχθούμε περικοπές για τους αγρότες»",
+   "home": ""
+  },
+  "n197": {
+   "id": "n374",
+   "name": "ERT News",
+   "url": "https://www.ertnews.gr/eidiseis/ellada/politiki/mitsotakis-den-dexomaste-perikopes-gia-tous-agrotes-kai-tin-politiki-synoxis-monima-metra-3-6-dis-eyro-eos-to-2030/",
+   "title": "Μητσοτάκης: Δεν δεχόμαστε περικοπές για τους αγρότες και την πολιτική συνοχής – Μόνιμα μέτρα 3,6 δισ. ευρώ έως το 2030",
+   "home": ""
+  },
+  "n198": {
+   "id": "n7",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/society/564621103/kriti-plimmyra-me-perissoteroys-apo-2-000-metanastes-to-teleytaio-24oro/",
+   "title": "Κρήτη: Περισσότεροι από 2.000 μετανάστες το τελευταίο 24ωρο, εν μέσω κακοκαιρίας",
+   "home": ""
+  },
+  "n199": {
+   "id": "n135",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/news/1322842/over-900-people-rescued-south-of-crete-on-saturday/",
+   "title": "Over 1,000 people rescued south of Crete on Saturday",
+   "home": ""
+  },
+  "n200": {
+   "id": "n173",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/28/society/metanasteytiko-dyo-nekroi-kai-pano-apo-1000-afikseis-stin-kriti-tis-teleytaies-ores/",
+   "title": "Μεταναστευτικό: Δύο νεκροί και πάνω από 1000 αφίξεις στην Κρήτη τις τελευταίες ώρες",
+   "home": ""
+  },
+  "n201": {
+   "id": "n15",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/society/564621046/kakokairia-argos-plimmyres-katolisthiseis-kai-112-sta-leyka-perioches-tis-v-elladas/",
+   "title": "Κακοκαιρία «Άργος»: Πλημμύρες, κατολισθήσεις και 112 – Χιόνια στη Βόρεια Ελλάδα",
+   "home": ""
+  },
+  "n202": {
+   "id": "n107",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/news/1322891/heavy-rainstorms-gales-batter-greece/",
+   "title": "Heavy rainstorms, gales batter Greece",
+   "home": ""
+  },
+  "n203": {
+   "id": "n143",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/29/live/kakokairia-argos-isxyres-vroxes-kai-kataigides-se-oli-ti-xora/",
+   "title": "Κακοκαιρία Άργος: Ισχυρές βροχές και καταιγίδες σε όλη τη χώρα",
+   "home": ""
+  },
+  "n204": {
+   "id": "n1",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/culture/tv/564617467/nees-istories-exi-diaforetikoi-kosmoi-sto-ertflix/",
+   "title": "Νέες ιστορίες, έξι διαφορετικοί κόσμοι στο ERTFLIX",
+   "home": ""
+  },
+  "n205": {
+   "id": "n127",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/politics/1322882/opposition-parties-pile-on-after-deputy-ministers-resignation/",
+   "title": "Opposition parties pile on after deputy minister’s resignation",
+   "home": ""
+  },
+  "n206": {
+   "id": "n2045",
+   "name": "Hellas Journal",
+   "url": "https://hellasjournal.com/2026/11/pyr-omadon-apo-ta-kommata-tis-antipolitefsis-gia-tin-paraitisi-liakou-zitoun-exigiseis-katalogismo-efthynon-kai-vazoun-sto-stochastro-ton-prothypourgo-vinteo/",
+   "title": "Πυρ ομαδόν από τα κόμματα της αντιπολίτευσης για την παραίτηση Λιάκου: Ζητούν εξηγήσεις, καταλογισμό ευθυνών και βάζουν στο στόχαστρο τον πρωθυπουργό [βίντεο]",
+   "home": ""
+  },
+  "n207": {
+   "id": "n43",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/world/564620968/israil-tin-kyriaki-to-krisimo-rantevoy-netaniachoy-aizenkot-gia-ton-schimatismo-kyvernisis/",
+   "title": "Ισραήλ: Την Κυριακή το κρίσιμο ραντεβού Νετανιάχου – Αϊζενκοτ για τον σχηματισμό κυβέρνησης",
+   "home": ""
+  },
+  "n208": {
+   "id": "n157",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/28/world/israil-tin-kyriaki-i-synantisi-netaniaxou-aizenkot-gia-to-sximatismo-kyvernisis/",
+   "title": "Ισραήλ: Την Κυριακή η συνάντηση Νετανιάχου – Άιζενκοτ για το σχηματισμό κυβέρνησης",
+   "home": ""
+  },
+  "n209": {
+   "id": "n268",
+   "name": "in.gr",
+   "url": "https://www.in.gr/2026/11/29/world/israil-ksekinisan-oi-krisimes-synomilies-netaniaxou-aizenkot-sto-tel-aviv-gia-kyvernisi-ethnikis-enotitas/",
+   "title": "Ισραήλ: Ξεκίνησαν οι κρίσιμες συνομιλίες Νετανιάχου – Άιζενκοτ στο Τελ Αβίβ για κυβέρνηση εθνικής ενότητας",
+   "home": ""
+  },
+  "n210": {
+   "id": "n40",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/world/564620977/alvania-30-traymaties-stis-mazikes-diadiloseis-kata-toy-rama/",
+   "title": "Αλβανία: 30 τραυματίες στις μαζικές διαδηλώσεις κατά του Ράμα",
+   "home": ""
+  },
+  "n211": {
+   "id": "n109",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/politics/1322890/clashes-at-albanian-anti-government-protest-injure-30/",
+   "title": "Clashes at Albanian anti-government protest injure 30",
+   "home": ""
+  },
+  "n212": {
+   "id": "n177",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/28/world/alvania-agria-epeisodia-me-molotof-kai-petres-ekso-apo-to-grafeio-tou-rama/",
+   "title": "Αλβανία: Άγρια επεισόδια με μολότοφ και πέτρες έξω από το γραφείο του Ράμα",
+   "home": ""
+  },
+  "n213": {
+   "id": "n28",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/world/564621007/ispania-anoigoyn-oi-kalpes-gia-tis-krisimoteres-ekloges-ton-teleytaion-dekaetion/",
+   "title": "Ισπανία: Ανοίγουν οι κάλπες για τις κρισιμότερες εκλογές των τελευταίων δεκαετιών",
+   "home": ""
+  },
+  "n214": {
+   "id": "n152",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/11/29/explainers/ispania-pos-dieksagontai-oi-ekloges-kai-ti-tha-krinei-tin-epomeni-imera/",
+   "title": "Ισπανία: Πώς διεξάγονται οι εκλογές και τι θα κρίνει την επόμενη ημέρα",
+   "home": ""
+  },
+  "n215": {
+   "id": "n221",
+   "name": "Ta Nea",
+   "url": "https://www.tanea.gr/2026/11/29/world/ekloges-stin-ispania-maxi-santseth-gia-tin-anatropi-to-senario-sygkyvernisis-deksias-kai-akrodeksias/",
+   "title": "Εκλογές στην Ισπανία: Μάχη Σάντσεθ για την ανατροπή – Το σενάριο συγκυβέρνησης Δεξιάς και ακροδεξιάς",
+   "home": ""
+  },
+  "n216": {
+   "id": "n11",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/world/564621061/symfonia-tis-mekkas-to-pakistan-stelnei-strato-sti-saoydiki-aravia/",
+   "title": "Συμφωνία της Μέκκας: Το Πακιστάν στέλνει στρατό στη Σαουδική Αραβία",
+   "home": ""
+  },
+  "n217": {
+   "id": "n366",
+   "name": "ERT News",
+   "url": "https://www.ertnews.gr/eidiseis/strateymata-sti-saoudiki-aravia-gia-tin-enisxysi-tis-amynas-tis-stelnei-to-pakistan/",
+   "title": "Στρατεύματα στη Σαουδική Αραβία για την ενίσχυση της άμυνάς της στέλνει το Πακιστάν",
+   "home": ""
+  },
+  "n218": {
+   "id": "n892",
+   "name": "Cyprus Mail",
+   "url": "https://cyprus-mail.com/2026/11/29/pakistan-deploys-troops-to-saudi-after-mecca-alliance-summit",
+   "title": "Pakistan deploys troops to Saudi after Mecca Alliance summit",
+   "home": ""
+  },
+  "n219": {
+   "id": "n1084",
+   "name": "A Haber",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOT01ZaU5vSFB6ODhPZHZuUVBzeXZVMEhoNkV4VVhla0VQbHNGWks0QkI5c3h5UjhTOTNHTk9ER3p6UGtkTVN6OFZTbXNyemtXQmlJWUUxOUdEREY1NzI4N3ZVcWxqbEdXWkNBUXNZaUNEeFl6b0xvdDlVc0dwYXgteDRLTjRvaEtOOXNiYjlocWJoMGdMTHN1a015T1htODBJSUxNWlB4ck1FZzlpQ3NQcnhfMkJHNDJTTWdYeHB2TThuc2JOR3FN?oc=5",
+   "title": "Yunanistan'ın İsrail'den aldığı füze ve mühimmatların ilk sevkiyatı Atina'ya ulaştı",
+   "home": "https://www.ahaber.com.tr"
+  },
+  "n220": {
+   "id": "n1151",
+   "name": "Haber 7",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPNnAzbkNJS2Z3UlE0NVFac3l6WDZnMjRlVy1SRU95ejcxZkFNOFVlMElMZTFHNGllMVdzbG5HSmN6V3RITXlVQTZPLW5rRWdzTjAtcFJ4Uy1mVVhSaXFHQ0RLLVpybXVUNEtieFpENjlOUDdEM3Y5YzZJeTJYY1pvQ25BTmk3aHc2d1l2eXQ4aElIdmJHWjdUcC03ektZT3VaRUlobGRPRXM3YkZaVDFIZm9ra21FdXFkTHliMkpHaFDSAcgBQVVfeXFMT3dLVjBoRFE5MEs4S0FmVzM2N0dub3FfdllIemx4Ylp4YTUwOURJYnc1TEFEeFFHQ0Q4bzJfVWJZQWhWSExVYldyT3lKVGVOODZQcV82aDY5TW12WHBpRlhpZzdMSldYWXk0cnNNMTdxbzdLNXNDN0Z3dXFJSDFyblZqaDUtby1tWUJ0bXA0X2hncU1kdDNvQkprMGlCbjNEaWozVUhDX2V1WF9XUFBpajhSY1hYY0xVRWxodTl6SEsyXy1mLWtKZTQ?oc=5",
+   "title": "İsrail'den Yunanistan'a teslimatlar başladı! Türkiye korkusunu böyle itiraf ettiler",
+   "home": "https://www.haber7.com"
+  },
+  "n221": {
+   "id": "n1152",
+   "name": "Son Dakika",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQaExFNHB6dGllNzdTUnZXcVpWU3luM1ZHZ08yWEpPeFc3aUpWOFJvcVZMNVJIRmlrWDRRR3RjTEJwWlIxbERleDVaZHJyZThyMXVtbGZSeFMzaFNwbHFOX2dlY29PUkRCWmRqemoxNlNlaENTT2pXcjVjb0MtM3FBU3RVWnlBTmthbVdSbm5hSE9GeXdaSnIxRTdPeWfSAZwBQVVfeXFMUGhMRTRwenRpZTc3U1J2V3FaVlN5bjNWR2dPMlhKT3hXN2lKVjhSb3FWTDVSSEZpa1g0UUd0Y0xCcFpSMWxEZXg1WmRycmU4cjF1bWxmUnhTM2hTcGxxTl9nZWNvT1JEQlpkanpqMTZTZWhDU09qV3I1Y29DLTNxQVN0VVp5QU5rYW1XUm5uYUhPRnl3WkpyMUU3T3ln?oc=5",
+   "title": "Yunanistan'ın İsrail'den aldığı SPICE-1000 ve Rampage için ilk teslimat başladı",
+   "home": "https://www.sondakika.com"
+  },
+  "n222": {
+   "id": "n132",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/politics/foreign-policy/1322847/second-french-built-belharra-frigate-to-reach-athens-on-monday/",
+   "title": "Second French-built Belharra frigate to reach Athens on Monday",
+   "home": ""
+  },
+  "n223": {
+   "id": "n215",
+   "name": "Ta Nea",
+   "url": "https://www.tanea.gr/2026/11/29/greece/sto-faliro-anamenetai-ayrio-i-fregata-nearxos-ypodoxi-apo-ton-kimona-ston-saroniko/",
+   "title": "Στο Φάληρο αναμένεται τη Δεύτερα 30/11 η φρεγάτα «Νέαρχος» – Υποδοχή από τον «Κίμωνα» στον Σαρωνικό",
+   "home": ""
+  },
+  "n224": {
+   "id": "n362",
+   "name": "ERT News",
+   "url": "https://www.ertnews.gr/eidiseis/fregata-nearxos-ftanei-ti-deytera-stin-ellada-i-deyteri-belharra-i-ypodoxi-apo-ton-kimona-kai-oi-epixeirisiakes-tis-dynatotites/",
+   "title": "Φρεγάτα «Νέαρχος»: Φτάνει τη Δευτέρα στην Ελλάδα η δεύτερη Belharra – Η υποδοχή από τον «Κίμωνα» και οι επιχειρησιακές της δυνατότητες",
+   "home": ""
+  },
+  "n225": {
+   "id": "n486",
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/politiki/1519819/akrita-gia-tin-akyrosi-tis-omilias-kasidiari-stin-kriti-o-antifasismos-einai-kathimerini-ypothesi/",
+   "title": "Ακρίτα για την ακύρωση της ομιλίας Κασιδιάρη στην Κρήτη: «Ο αντιφασισμός είναι καθημερινή υπόθεση»",
+   "home": ""
+  },
+  "n226": {
+   "id": "n1527",
+   "name": "Ta Nea",
+   "url": "https://www.tanea.gr/2026/11/28/greece/o-eot-sfragise-to-ksenodoxeio-sti-xersoniso-irakleiou-pou-tha-pragmatopoiouse-sygkentrosi-tin-kyriaki-o-ilias-kasidiaris/",
+   "title": "Ο ΕΟΤ σφράγισε το ξενοδοχείο στη Χερσόνησο Ηρακλείου που θα πραγματοποιούσε συγκέντρωση την Κυριακή ο Ηλίας Κασιδιάρης",
+   "home": ""
+  },
+  "n227": {
+   "id": "n1585",
+   "name": "in.gr",
+   "url": "https://www.in.gr/2026/11/28/greece/kriti-pros-mataiosi-i-ekdilosi-tou-kasidiari-110-oi-foreis-pou-ypografoun-to-antifasistiko-psifisma/",
+   "title": "Κρήτη: Προς ματαίωση η εκδήλωση του Κασιδιάρη – 110 οι φορείς που υπογράφουν το αντιφασιστικό ψήφισμα",
+   "home": ""
+  },
+  "w1": {
+   "name": "Parapolitika",
+   "url": "https://www.parapolitika.gr/politiki/article/1827009/o-kasidiaris-sunadithike-me-ton-roso-oligarhi-konstadin-malofegef"
+  },
+  "w2": {
+   "name": "Hellas Journal",
+   "url": "https://hellasjournal.com/2026/11/eftheia-paremvasi-tou-kremlinou-o-katadikasmenos-chrysavgitis-kasidiaris-synantithike-me-ton-oligarchi-ypostirikti-tou-poutin-konstantin-malofegief/"
+  },
+  "w3": {
+   "name": "ieidiseis.gr",
+   "url": "https://www.ieidiseis.gr/politiki/921446/sti-moscha-o-kasidiaris-synantisi-me-ton-roso-oligarchi-konstantin-malofeef/"
+  },
+  "w4": {
+   "name": "Athens News",
+   "url": "https://gr.rua.gr/2026/11/26/o-kasidiaris-sti-moscha-ti-diapragmatevetai-me-ton-malofeef-kai-ton-borontai/"
+  },
+  "w5": {
+   "name": "Pronews",
+   "url": "https://www.pronews.gr/elliniki-politiki/diloseis-i-kasidiari-ekso-apo-to-rosiko-ypourgeio-eksoterikon/"
+  },
+  "w6": {
+   "name": "Maleviziotis",
+   "url": "https://maleviziotis.gr/2026/11/26/anavrasmos-stin-kriti-gia-tin-ekdilosi-kasidiari-sti-chersoniso-29-foreis-zitoun-na-mi-dothei-vima/"
+  },
+  "w7": {
+   "name": "SKAI Kritis",
+   "url": "https://www.skaikritis.gr/i-antidrasi-tis-nomarchiakis-irakleiou-tou-pasok-stin-episkepsi-kasidiari-stin-kriti/"
+  },
+  "x1": {
+   "name": "enikos",
+   "url": "https://www.enikos.gr/society/kriti-apagorefsi-sygkentroseon-logo-kasidiari-astynomikos-kloios-exo-apo-xenodocheio-opou-tha-milouse/2684295/"
+  },
+  "x2": {
+   "name": "Iefimerida",
+   "url": "https://www.iefimerida.gr/ellada/eisaggeliki-apagoreysi-omilias-kasidiari-kriti"
+  },
+  "x3": {
+   "name": "Avgi",
+   "url": "https://www.avgi.gr/koinonia/532336_eisaggeliki-parembasi-gia-ti-sygkentrosi-sti-hersoniso-metopo-137-foreon-stin-kriti"
+  },
+  "x4": {
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/politiki/1519935/koyfonikolakoy-evdomadiaia-anaskopisi-me-drimeia-kritiki-stin-kyvernisi-ehei-apomeinei-kaneis-na-toys-pisteyei/"
+  },
+  "x5": {
+   "name": "Protothema English",
+   "url": "https://en.protothema.gr/2026/11/29/navigating-through-the-fog-as-a-difficult-winter-sets-in-liakoss-resignation-the-recycling-huts-and-high-prices-put-the-government-under-pressure/"
+  },
+  "x6": {
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/society/564621196/spitakia-anakyklosis-ti-anaferei-to-katigoritirio-tis-eyropaikis-eisaggelias/"
+  },
+  "x8": {
+   "name": "To Vima English",
+   "url": "https://www.tovima.com/politics/inside-greeces-latest-cabinet-shakeup-the-scandal-and-fallout/"
+  },
+  "x7": {
+   "name": "ERT News",
+   "url": "https://www.ertnews.gr/eidiseis/ellada/spitakia-anakyklosis-stin-eyropaia-anakritria-simera-oi-4-katigoroumenoi-dyomisi-xronia-ereynon-kai-xiliades-selides-dikografias/"
+  }
+ }
+}
