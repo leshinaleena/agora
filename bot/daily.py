@@ -12,13 +12,14 @@ import datetime as dt
 import html
 import json
 import os
+import re
 import time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import requests
 
-from . import costs, feeds, llm, prompts, telegram
+from . import alert, costs, feeds, llm, prompts, telegram
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCHIVE = ROOT / "archive"
@@ -78,6 +79,52 @@ def previous(today: dt.date) -> dict:
     return {}
 
 
+def recent(today: dt.date, days: int = 2) -> list[dict]:
+    """Сводки за последние `days` дней (для проверки повторов)."""
+    out = []
+    for back in range(1, days + 1):
+        f = ARCHIVE / f"{today - dt.timedelta(days=back)}.json"
+        if f.exists():
+            out.append(json.loads(f.read_text("utf-8")))
+    return out
+
+
+REPEAT_SIM = 0.6  # доля общих слов, с которой сюжет считается тем же, что был в прошлых сводках
+
+
+def _words(text: str) -> set[str]:
+    """Значимые слова без окончаний (первые 5 букв), чтобы «Тасуласа» и «Тасулас» совпадали."""
+    return {w[:5] for w in re.findall(r"[а-яёa-zα-ωά-ώ0-9]+", text.lower()) if len(w) > 3}
+
+
+def similarity(a: str, b: str) -> float:
+    wa, wb = _words(a), _words(b)
+    if not wa or not wb:
+        return 0.0
+    return len(wa & wb) / min(len(wa), len(wb))
+
+
+def past_topics(days: list[dict]) -> list[str]:
+    """Названия сюжетов и заголовки «Главного» из прошлых сводок."""
+    out = []
+    for data in days:
+        out += [b["title"] for b in data.get("stories", [])]
+        out += [m["headline"] for m in (data.get("digest") or {}).get("main", [])]
+    return out
+
+
+def seen_before(title: str, topics: list[str]) -> str:
+    """Самый похожий прошлый сюжет, если он тот же; иначе пустая строка."""
+    best = max(topics, key=lambda t: similarity(title, t), default="")
+    return best if best and similarity(title, best) >= REPEAT_SIM else ""
+
+
+def repeated_main(digest: dict, days: list[dict]) -> list[str]:
+    """Заголовки «Главного», похожие на «Главное» прошлых сводок."""
+    old = [m["headline"] for data in days for m in (data.get("digest") or {}).get("main", [])]
+    return [m["headline"] for m in digest.get("main", []) if seen_before(m["headline"], old)]
+
+
 def headlines_of(data: dict) -> list[str]:
     d = data.get("digest") or {}
     out = [m["headline"] for m in d.get("main", [])]
@@ -97,6 +144,8 @@ def build(today: dt.date) -> dict:
         raise SystemExit("Слишком мало свежих заметок — похоже, ленты не открываются. Сводка не собрана.")
 
     prev = previous(today)
+    past = recent(today)
+    topics = past_topics(past)
     yest_txt = "\n".join(f"- {t}" for t in headlines_of(prev)) or "(нет)"
     prev_watch = "\n".join(f"- {w}" for w in (prev.get("digest") or {}).get("watch", [])) or "(нет)"
 
@@ -134,10 +183,19 @@ def build(today: dt.date) -> dict:
             f"Вчерашняя сводка:\n{yest_txt}\n\nСюжет: {st.working_title}\n\n{texts}",
             llm.Notes, effort="low",
         )
-        if not notes or (not notes.is_new and st.importance < 4):
+        if not notes:
+            continue
+        # Повторы проверяет код, а не только модель: сюжет из прошлых сводок без нового — не берём,
+        # с новым — берём как продолжение, но с пониженной важностью, чтобы не попал в «Главное».
+        before = seen_before(st.working_title, topics)
+        if before and not notes.is_new:
+            print(f"[daily] повтор без нового, пропущен: {st.working_title} (было: {before})")
+            continue
+        if not notes.is_new and st.importance < 4:
             continue
         blocks.append({
-            "n": n, "title": st.working_title, "rubric": st.rubric, "importance": st.importance,
+            "n": n, "title": st.working_title, "rubric": st.rubric,
+            "importance": min(st.importance, 3) if before else st.importance, "seen_before": before,
             "facts": notes.facts, "disagreement": notes.disagreement, "dates_ahead": notes.dates_ahead,
             "sources": [
                 {"id": it.id, "name": it.source, "url": it.link, "title": it.title, "home": it.extra.get("home", "")}
@@ -148,6 +206,9 @@ def build(today: dt.date) -> dict:
     # 3. Sonnet пишет сводку
     material = "\n\n".join(
         f"Сюжет {b['n']}: {b['title']} [рубрика {b['rubric']}, важность {b['importance']}]\n"
+        + (f"ПРОДОЛЖЕНИЕ: в прошлых сводках уже было «{b['seen_before']}». Пиши только новое за сутки; "
+           "в «Главное» — только если сегодня случилось новое крупное событие (решение, голосование, арест, жертвы).\n"
+           if b.get("seen_before") else "")
         + "\n".join(f"- {f}" for f in b["facts"])
         + (f"\nРасхождения: {b['disagreement']}" if b["disagreement"] else "")
         + (f"\nДаты впереди: {'; '.join(b['dates_ahead'])}" if b["dates_ahead"] else "")
@@ -167,6 +228,9 @@ def build(today: dt.date) -> dict:
     if not digest:
         raise SystemExit("Сводка не написана.")
     digest = proofread(digest.model_dump())
+    repeats = repeated_main(digest, past)
+    for h in repeats:
+        print(f"[daily] ВНИМАНИЕ: в «Главном» похоже на прошлую сводку: {h}")
 
     return {
         "date": str(today),
@@ -175,6 +239,7 @@ def build(today: dt.date) -> dict:
         "stories": blocks,
         "links": {s["id"]: s for b in blocks for s in b["sources"]},
         "feeds": report,
+        "repeat_main": repeats,
         "cost_usd": round(llm.spent["usd"], 4),
         "calls": llm.spent["calls"],
     }
@@ -194,19 +259,24 @@ def _strings(obj, path=()):
 
 
 def apply_fixes(digest: dict, fixes) -> list[str]:
-    """Заменяет ошибочные куски на исправленные. Берёт только осторожные правки."""
+    """Заменяет ошибочные куски на исправленные. Берёт только осторожные правки:
+    не короче 4 букв, только целыми словами и только если кусок встречается в сводке не больше двух раз
+    (частое сочетание — скорее всего не ошибка, а обычные слова)."""
     done = []
     for f in fixes:
         wrong, right = f.wrong.strip(), f.right.strip()
-        if not wrong or not right or wrong == right or abs(len(wrong) - len(right)) > 15 or len(wrong) > 80:
+        if len(wrong) < 4 or not right or wrong == right or abs(len(wrong) - len(right)) > 15 or len(wrong) > 80:
             continue
-        for path, text in list(_strings(digest)):
-            if wrong in text:
-                node = digest
-                for key in path[:-1]:
-                    node = node[key]
-                node[path[-1]] = text.replace(wrong, right)
-                done.append(f"{wrong} -> {right}")
+        pattern = re.compile(r"(?<!\w)" + re.escape(wrong) + r"(?!\w)")
+        hits = [(path, text) for path, text in _strings(digest) if pattern.search(text)]
+        if not hits or sum(len(pattern.findall(t)) for _, t in hits) > 2:
+            continue
+        for path, text in hits:
+            node = digest
+            for key in path[:-1]:
+                node = node[key]
+            node[path[-1]] = pattern.sub(lambda _m: right, text)
+        done.append(f"{wrong} -> {right}")
     return done
 
 
@@ -329,6 +399,26 @@ def preview_html(messages: list[str]) -> str:
     )
 
 
+def save(data: dict, today: dt.date) -> None:
+    ARCHIVE.mkdir(exist_ok=True)
+    (ARCHIVE / f"{today}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
+
+
+def publish(data: dict, messages: list[str], today: dt.date) -> None:
+    """Отправляет сводку и записывает номер КАЖДОГО поста сразу после отправки.
+    Если Telegram оборвётся посреди сводки, в архиве уже будет отметка «начали публиковать»,
+    и повторный запуск не выложит сводку второй раз (а Лене придёт сообщение о сбое)."""
+    if os.environ.get("REPLACE") == "yes" and data.get("sent_ids"):
+        telegram.delete(data["sent_ids"])  # заменить уже опубликованную версию
+    data["sent_ids"] = []  # номера постов: чтобы потом можно было заменить или исправить
+    for m in messages:
+        for part in telegram.split(m):
+            data["sent_ids"] += telegram.send_html(part)
+            save(data, today)
+            time.sleep(1)
+    print(f"[daily] опубликовано в {telegram.chat_id()}")
+
+
 def main() -> None:
     costs.track("сводка")
     today = dt.datetime.now(ATHENS).date()
@@ -363,15 +453,13 @@ def main() -> None:
         print(f"[daily] опубликованная сводка за {today} исправлена")
     elif os.environ.get("PUBLISH") == "yes":
         wait_until(os.environ.get("POST_AT", POST_TIME))
-        if os.environ.get("REPLACE") == "yes" and data.get("sent_ids"):
-            telegram.delete(data["sent_ids"])  # заменить уже опубликованную версию
-        sent = []
-        for m in messages:
-            sent += telegram.send_html(m)
-            time.sleep(1)
-        data["sent_ids"] = sent  # номера постов: чтобы потом можно было заменить
-        (ARCHIVE / f"{today}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
-        print(f"[daily] опубликовано в {telegram.chat_id()}")
+        publish(data, messages, today)
+        if data.get("repeat_main"):  # подсказать Лене, что стоит взглянуть (сводка уже вышла)
+            try:
+                alert.say("«Агора»: в «Главном» сегодня, похоже, повтор прошлой сводки: "
+                          + "; ".join(data["repeat_main"]) + ". Если нужно, напишите Claude, он поправит пост.")
+            except Exception as e:  # уведомление не должно ломать выпуск
+                print(f"[daily] не удалось предупредить о повторе: {e}")
     else:
         print("[daily] PUBLISH не включён — в канал ничего не отправлено")
 
