@@ -70,6 +70,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ALERT_CHAT_ID: ${{ secrets.ALERT_CHAT_ID }}
           # По расписанию публикует всегда (Лена разрешила 25.11.2026). Выключить: Settings → Variables, PUBLISH_DAILY = no
           PUBLISH: ${{ github.event_name == 'schedule' && (vars.PUBLISH_DAILY || 'yes') || inputs.publish }}
           POST_AT: ${{ github.event_name == 'schedule' && '07:30' || inputs.post_at || '00:00' }}
@@ -90,16 +91,24 @@ jobs:
           name: preview
           path: out/
           if-no-files-found: ignore
+      - name: Сохранить в архив
+        # Всегда, даже после сбоя: в архиве номера уже отправленных постов и расход,
+        # без них следующий запуск не узнает, что сводка (или её часть) уже вышла.
+        if: always()
+        run: |
+          git config user.name "agora-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add archive/
+          git commit -m "Сводка $(date -u +%F)" || { echo "нечего сохранять"; exit 0; }
+          for i in 1 2 3 4; do
+            git pull --rebase && git push && exit 0
+            sleep $((i * 10))
+          done
+          echo "Не удалось сохранить архив в GitHub" | tee -a run.log
+          exit 1
       - name: Сообщить Лене о сбое
         if: failure()
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           ALERT_CHAT_ID: ${{ secrets.ALERT_CHAT_ID }}
         run: python -m bot.alert fail "сводка" run.log || true
-      - name: Сохранить в архив
-        run: |
-          git config user.name "agora-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add archive/
-          git commit -m "Сводка $(date -u +%F)" || echo "нечего сохранять"
-          git pull --rebase && git push
