@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from . import alert, costs, feeds, llm, prompts, telegram
+from . import alert, costs, feeds, llm, names, prompts, telegram
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCHIVE = ROOT / "archive"
@@ -178,9 +178,12 @@ def build(today: dt.date) -> dict:
             print(f"[daily] без подтверждения изданием, пропущен: {st.working_title}")
             continue
         texts = "\n\n".join(f"=== {it.id} | {it.source} | {it.title}\n{feeds.read_article(it)}" for it in chosen)
+        # Словарь имён: только строки для тех, кто упомянут в этих статьях (дёшево и точно)
+        name_hints = names.hints(texts)
         notes = llm.ask(
             llm.HAIKU, prompts.NOTES_SYSTEM,
-            f"Вчерашняя сводка:\n{yest_txt}\n\nСюжет: {st.working_title}\n\n{texts}",
+            f"Вчерашняя сводка:\n{yest_txt}\n\nСюжет: {st.working_title}\n\n{texts}"
+            + (f"\n\n{names.hints_block(name_hints)}" if name_hints else ""),
             llm.Notes, effort="low",
         )
         if not notes:
@@ -197,8 +200,10 @@ def build(today: dt.date) -> dict:
             "n": n, "title": st.working_title, "rubric": st.rubric,
             "importance": min(st.importance, 3) if before else st.importance, "seen_before": before,
             "facts": notes.facts, "disagreement": notes.disagreement, "dates_ahead": notes.dates_ahead,
+            "names": name_hints,
             "sources": [
-                {"id": it.id, "name": it.source, "url": it.link, "title": it.title, "home": it.extra.get("home", "")}
+                {"id": it.id, "name": it.source, "url": it.link, "title": it.title, "home": it.extra.get("home", ""),
+                 "country": feeds.country_of(it)}
                 for it in chosen
             ],
         })
@@ -212,7 +217,9 @@ def build(today: dt.date) -> dict:
         + "\n".join(f"- {f}" for f in b["facts"])
         + (f"\nРасхождения: {b['disagreement']}" if b["disagreement"] else "")
         + (f"\nДаты впереди: {'; '.join(b['dates_ahead'])}" if b["dates_ahead"] else "")
-        + "\nИсточники: " + ", ".join(f"{s['id']} = {s['name']}" for s in b["sources"])
+        + "\nИсточники: " + ", ".join(
+            f"{s['id']} = {s['name']}" + (f" (иностранное издание, {s['country']})" if s.get("country") else "")
+            for s in b["sources"])
         for b in blocks
     )
     # Пакетом (вдвое дешевле). Срок — 08:15 по Афинам при публикации по расписанию, иначе 25 минут.
@@ -220,14 +227,22 @@ def build(today: dt.date) -> dict:
     if os.environ.get("POST_AT", "00:00") != "00:00":
         hh, mm = map(int, os.environ["POST_AT"].split(":"))
         deadline = dt.datetime.now(ATHENS).replace(hour=hh, minute=mm, second=0).timestamp() - 15 * 60
+    names_all = names.hints_block(h for b in blocks for h in b.get("names", []))
     digest = llm.ask_batch(
         llm.SONNET, prompts.WRITE_SYSTEM,
-        f"Дата выпуска: {ru_date(today)}.\n\nСюжеты вчерашней сводки (не повторяй без нового развития):\n{yest_txt}\n\nВчерашний список «Следим»:\n{prev_watch}\n\n{material}",
+        f"Дата выпуска: {ru_date(today)}.\n\nСюжеты вчерашней сводки (не повторяй без нового развития):\n{yest_txt}\n\nВчерашний список «Следим»:\n{prev_watch}\n\n{material}"
+        + (f"\n\n{names_all}" if names_all else ""),
         llm.Digest, effort="medium", max_tokens=32000, deadline=deadline,
     )
     if not digest:
         raise SystemExit("Сводка не написана.")
     digest = proofread(digest.model_dump())
+    # Словарь имён: явные ошибки исправляем сами, подозрительные падежи отмечаем в архиве
+    names_fixed, names_warn = names.check(digest)
+    for line in names_fixed:
+        print(f"[daily] словарь имён: {line}")
+    for w in names_warn:
+        print(f"[daily] словарь имён, проверить падеж: {w}")
     repeats = repeated_main(digest, past)
     for h in repeats:
         print(f"[daily] ВНИМАНИЕ: в «Главном» похоже на прошлую сводку: {h}")
@@ -240,6 +255,8 @@ def build(today: dt.date) -> dict:
         "links": {s["id"]: s for b in blocks for s in b["sources"]},
         "feeds": report,
         "repeat_main": repeats,
+        "names_fixed": names_fixed,
+        "names_check": names_warn,
         "cost_usd": round(llm.spent["usd"], 4),
         "calls": llm.spent["calls"],
     }
