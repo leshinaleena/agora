@@ -65,6 +65,14 @@ feeds:
   - {name: "Google News (Кипр)", url: "https://news.google.com/rss/search?q=site%3Aphilenews.com%20OR%20site%3Apolitis.com.cy%20OR%20site%3Ain-cyprus.philenews.com%20when%3A1d&hl=el&gl=GR&ceid=GR:el", lang: el, aggregator: true}
   - {name: "Google News (Турция о Греции)", url: "https://news.google.com/rss/search?q=Greece%20OR%20Greek%20OR%20Aegean%20OR%20Cyprus%20site%3Ahurriyetdailynews.com%20OR%20site%3Adailysabah.com%20OR%20site%3Aduvarenglish.com%20OR%20site%3Aturkishminute.com%20when%3A1d&hl=en-US&gl=US&ceid=US:en", lang: en, aggregator: true}
 
+  # 30.11: турецкая и европейская пресса о Греции (Лена). Факты подаём с пометкой издания и страны.
+  - {name: "Google News (турецкие СМИ о Греции)", url: "https://news.google.com/rss/search?q=%28Yunanistan%20OR%20Mi%C3%A7otakis%20OR%20Atina%20OR%20Ege%29%20site%3Atrthaber.com%20OR%20site%3Antv.com.tr%20OR%20site%3Asozcu.com.tr%20OR%20site%3Acumhuriyet.com.tr%20OR%20site%3Asabah.com.tr%20OR%20site%3Acnnturk.com%20when%3A1d&hl=tr&gl=TR&ceid=TR:tr", lang: tr, aggregator: true}
+  - {name: "Google News (тур., Мицотакис и Эгейское море)", url: "https://news.google.com/rss/search?q=Mi%C3%A7otakis%20OR%20Atina%20OR%20%22Ege%20Denizi%22%20OR%20%22Yunan%20adalar%C4%B1%22%20OR%20Dendias%20OR%20Gerapetritis%20when%3A1d&hl=tr&gl=TR&ceid=TR:tr", lang: tr, aggregator: true}
+  - {name: "Google News (издания о ЕС)", url: "https://news.google.com/rss/search?q=%28Greece%20OR%20Greek%20OR%20Mitsotakis%20OR%20Athens%29%20site%3Apolitico.eu%20OR%20site%3Aeuractiv.com%20OR%20site%3Aeuobserver.com%20OR%20site%3Aeuronews.com%20OR%20site%3Areuters.com%20OR%20site%3Aft.com%20when%3A1d&hl=en-US&gl=US&ceid=US:en", lang: en, aggregator: true}
+  - {name: "Google News (Германия о Греции)", url: "https://news.google.com/rss/search?q=Griechenland%20OR%20Mitsotakis%20OR%20Athen%20when%3A1d&hl=de&gl=DE&ceid=DE:de", lang: de, aggregator: true}
+  - {name: "Google News (Франция о Греции)", url: "https://news.google.com/rss/search?q=Gr%C3%A8ce%20OR%20Mitsotakis%20OR%20Ath%C3%A8nes%20when%3A1d&hl=fr&gl=FR&ceid=FR:fr", lang: fr, aggregator: true}
+  - {name: "Google News (Италия о Греции)", url: "https://news.google.com/rss/search?q=Grecia%20OR%20Mitsotakis%20OR%20Atene%20when%3A1d&hl=it&gl=IT&ceid=IT:it", lang: it, aggregator: true}
+
   # Telegram-каналы — только сигнал (Лена, 25.11.2026: достоверность не проверена).
   # Бот их читает, чтобы заметить сюжет, но в сводку факт попадает только из изданий выше, ссылка — на издание.
   - {name: "Русские в Афинах (Telegram)", telegram: ruassianathens, lang: ru, signal: true}
