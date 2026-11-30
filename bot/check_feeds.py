@@ -24,7 +24,8 @@ def main() -> None:
             continue
         done.add(k)
         n = len(feeds.read_article(i))
-        lines.append(f"| {k} | {'открывается' if n > 600 else 'только анонс'} ({n} знаков) |")
+        where = f", статья на {i.link.split('/')[2]}" if i.via and "news.google" not in i.link else ""
+        lines.append(f"| {k} | {'открывается' if n > 600 else 'только анонс'} ({n} знаков{where}) |")
     text = "\n".join(lines)
     print(text)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")

@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel
 
-from . import costs, feeds, llm, prompts, telegram
+from . import costs, feeds, llm, names, prompts, telegram
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCHIVE = ROOT / "archive"
@@ -389,6 +389,10 @@ def main() -> None:
     )
     if not issue:
         raise SystemExit("Выпуск не написан.")
+    issue_data = issue.model_dump()
+    for line in names.check(issue_data)[0]:  # словарь имён: явные ошибки исправляем без Claude
+        print(f"[weekly] словарь имён: {line}")
+    issue = Issue.model_validate(issue_data)
     (ARCHIVE / f"weekly-{start}.json").write_text(
         json.dumps({"issue": issue.model_dump(), "links": links}, ensure_ascii=False, indent=1), "utf-8")
     publish(issue, links, start, end, today)

@@ -1,8 +1,11 @@
 """Сбор новостей из RSS-лент и чтение текста статей."""
 from __future__ import annotations
 
+import base64
+import binascii
 import calendar
 import html
+import json
 import re
 import time
 from dataclasses import dataclass, field
@@ -144,7 +147,6 @@ def _records(feed: dict, entries: list) -> list[dict]:
 def load_cache() -> list[dict]:
     if not CACHE.exists():
         return []
-    import json
     recs = []
     for line in CACHE.read_text("utf-8").splitlines():
         try:
@@ -193,10 +195,110 @@ def collect(hours: float = 26) -> tuple[list[Item], dict[str, str]]:
     return items, report
 
 
+# ---------- Google News: настоящая ссылка вместо переадресации ----------
+# В лентах Google News ссылка ведёт не на статью, а на news.google.com/rss/articles/<код>.
+# Сама страница статьи по ней не открывается, поэтому раньше бот видел только заголовок и анонс.
+# Код раскрываем так же, как это делает сам сайт Google News: берём подпись со страницы
+# переадресации и спрашиваем у Google настоящий адрес. Это бесплатно (без Claude).
+GN_RE = re.compile(r"^https?://news\.google\.com/(?:rss/)?(?:articles|read)/([A-Za-z0-9_-]+)")
+GN_BATCH = "https://news.google.com/_/DotsSplashUi/data/batchexecute"
+_gn = {"fails": 0}  # после 3 неудач подряд (Google ограничил) больше не пытаемся в этом запуске
+
+
+def _gn_old_format(code: str) -> str:
+    """Старые коды Google News (до 2024 г.) содержат адрес прямо внутри."""
+    try:
+        raw = base64.urlsafe_b64decode(code + "=" * (-len(code) % 4))
+    except (ValueError, binascii.Error):
+        return ""
+    m = re.search(rb"https?://[\x21-\x7e]+", raw)
+    if not m or b"news.google" in m.group(0):
+        return ""
+    return m.group(0).decode("ascii", "ignore")
+
+
+def resolve_google_news(link: str, session=requests) -> str:
+    """Настоящий адрес статьи из ссылки Google News; пустая строка, если не вышло."""
+    m = GN_RE.match(link or "")
+    if not m or _gn["fails"] >= 3:
+        return ""
+    code = m.group(1)
+    url = _gn_old_format(code)
+    if url:
+        return url
+    try:
+        page = session.get(f"https://news.google.com/rss/articles/{code}", headers={"User-Agent": UA}, timeout=15)
+        sig = re.search(r'data-n-a-sg="([^"]+)"', page.text)
+        ts = re.search(r'data-n-a-ts="([^"]+)"', page.text)
+        if page.status_code != 200 or not (sig and ts):
+            raise ValueError(f"страница переадресации: ответ {page.status_code}")
+        req = ["garturlreq", [["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1, None, None, None, None,
+                               None, 0, 1], "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0],
+               code, int(ts.group(1)), sig.group(1)]
+        body = {"f.req": json.dumps([[["Fbv4je", json.dumps(req), None, "generic"]]])}
+        r = session.post(GN_BATCH, data=body, timeout=15, headers={
+            "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"})
+        url = _gn_parse(r.text) if r.status_code == 200 else ""
+        if not url:
+            raise ValueError(f"ответ Google {r.status_code}")
+    except (requests.RequestException, ValueError) as e:
+        _gn["fails"] += 1
+        print(f"[feeds] Google News: ссылка не раскрыта ({e})")
+        return ""
+    _gn["fails"] = 0
+    return url
+
+
+def _gn_parse(text: str) -> str:
+    """Достаёт адрес из ответа Google: ...[["wrb.fr","Fbv4je","[\"garturlres\",\"https://...\",1]",...]]"""
+    for chunk in text.split("\n"):
+        if "garturlres" not in chunk:
+            continue
+        try:
+            outer = json.loads(chunk)
+            inner = json.loads(outer[0][2])
+        except (ValueError, IndexError, TypeError):
+            continue
+        if len(inner) > 1 and isinstance(inner[1], str) and inner[1].startswith("http"):
+            return inner[1]
+    return ""
+
+
+# Иностранные издания называем со страной («пишет турецкая Sabah»): автору сводки подсказываем страну.
+COUNTRY = {
+    "Турция": ["dailysabah.com", "sabah.com.tr", "hurriyet", "trthaber.com", "trtworld.com", "ntv.com.tr",
+               "sozcu.com.tr", "cumhuriyet.com.tr", "cnnturk.com", "duvarenglish.com", "turkishminute.com",
+               "aa.com.tr", "milliyet.com.tr", "yenisafak.com", "haberturk.com"],
+    "США": ["apnews.com", "bloomberg.com", "nytimes.com", "wsj.com", "washingtonpost.com", "cnn.com",
+            "politico.com"],
+    "Великобритания": ["reuters.com", "ft.com", "bbc.co.uk", "bbc.com", "theguardian.com", "economist.com"],
+    "ЕС (Брюссель)": ["politico.eu", "euractiv.com", "euobserver.com"],
+    "Германия": [".de/", "dw.com"],
+    "Франция": [".fr/", "france24.com", "rfi.fr"],
+    "Италия": [".it/", "ilsole24ore.com"],
+}
+COUNTRY_BY_LANG = {"tr": "Турция", "de": "Германия", "fr": "Франция", "it": "Италия"}
+
+
+def country_of(item: Item) -> str:
+    """Страна иностранного издания (для пометки «пишет турецкая Sabah»); для греческих и кипрских — пусто."""
+    where = " ".join([item.link, item.extra.get("home", "")]).lower()
+    for country, marks in COUNTRY.items():
+        if any(mk in where + "/" for mk in marks):
+            return country
+    return COUNTRY_BY_LANG.get(item.lang, "") if item.via else ""
+
+
 def read_article(item: Item, max_chars: int = 5000) -> str:
-    """Текст статьи: из ленты, если он там полный, иначе со страницы."""
+    """Текст статьи: из ленты, если он там полный, иначе со страницы.
+    Для Google News сначала узнаём настоящий адрес и подставляем его в ссылку (её же увидят читатели)."""
     if len(item.text) >= 600:
         return item.text[:max_chars]
+    if GN_RE.match(item.link):
+        real = resolve_google_news(item.link)
+        if not real:
+            return item.summary
+        item.link = real
     try:
         r = requests.get(item.link, headers={"User-Agent": UA}, timeout=25)
         if r.status_code == 200:
