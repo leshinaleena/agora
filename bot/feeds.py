@@ -82,10 +82,14 @@ def fetch_feed(feed: dict) -> tuple[list[dict], str]:
     """Возвращает (записи, статус). Статус — для отчёта о лентах."""
     if feed.get("telegram"):
         return fetch_telegram(feed["telegram"])
-    try:
-        r = requests.get(feed["url"], headers={"User-Agent": UA}, timeout=25)
-    except requests.RequestException as e:
-        return [], f"ошибка сети: {type(e).__name__}"
+    for attempt in range(3):  # Google News иногда отвечает 429 «слишком часто» — ждём и пробуем ещё раз
+        try:
+            r = requests.get(feed["url"], headers={"User-Agent": UA}, timeout=25)
+        except requests.RequestException as e:
+            return [], f"ошибка сети: {type(e).__name__}"
+        if r.status_code != 429:
+            break
+        time.sleep(10 * (attempt + 1))
     if r.status_code != 200:
         return [], f"ответ {r.status_code}"
     parsed = feedparser.parse(r.content)
