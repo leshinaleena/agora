@@ -73,6 +73,8 @@ jobs:
           ALERT_CHAT_ID: ${{ secrets.ALERT_CHAT_ID }}
           # По расписанию публикует всегда (Лена разрешила 25.11.2026). Выключить: Settings → Variables, PUBLISH_DAILY = no
           PUBLISH: ${{ github.event_name == 'schedule' && (vars.PUBLISH_DAILY || 'yes') || inputs.publish }}
+          # PDF-версия сводки следом за ней (Лена, 1.12.2026). Выключить: Settings → Variables, PUBLISH_PDF = no
+          PUBLISH_PDF: ${{ vars.PUBLISH_PDF }}
           POST_AT: ${{ github.event_name == 'schedule' && '07:30' || inputs.post_at || '00:00' }}
           FROM_ARCHIVE: ${{ inputs.from_archive }}
           REPLACE: ${{ inputs.replace }}
