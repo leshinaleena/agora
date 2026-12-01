@@ -5,6 +5,9 @@ on:
       file:
         description: "Файл с текстом поста (HTML для Telegram), например posts/2026-11-26-dopolnenie.html"
         required: true
+      caption:
+        description: "Подпись к PDF (HTML), необязательно"
+        required: false
 permissions:
   contents: read
 jobs:
@@ -20,4 +23,15 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           FILE: ${{ inputs.file }}
-        run: python -c "import os, pathlib; from bot import telegram; print(telegram.send_html(pathlib.Path(os.environ['FILE']).read_text('utf-8')))"
+        CAPTION: ${{ inputs.caption }}
+        run: |
+          python - <<'PY'
+          import os, pathlib
+          from bot import telegram
+          f = pathlib.Path(os.environ['FILE'])
+          if f.suffix == '.pdf':
+              telegram.send_pdf(f, os.environ.get('CAPTION') or '')
+              print('pdf sent')
+          else:
+              print(telegram.send_html(f.read_text('utf-8')))
+          PY
