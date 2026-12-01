@@ -20,8 +20,40 @@ def _call(method: str, **kwargs) -> dict:
     return data["result"]
 
 
+CHAT_FILE = Path(__file__).with_name("chat_id.txt")  # числовой ID канала, если он частный
+_resolved: str | None = None
+
+
 def chat_id() -> str:
-    return os.environ.get("TELEGRAM_CHAT", "@agora_greece")
+    """Куда публиковать. Публичный канал доступен по @agora_greece, частный только по числовому ID.
+    Если адрес не находится (канал стал частным), ищем ID канала в последних событиях бота."""
+    global _resolved
+    if os.environ.get("TELEGRAM_CHAT"):
+        return os.environ["TELEGRAM_CHAT"]
+    if _resolved:
+        return _resolved
+    if CHAT_FILE.exists() and CHAT_FILE.read_text().strip():
+        _resolved = CHAT_FILE.read_text().strip()
+        return _resolved
+    try:
+        _call("getChat", json={"chat_id": "@agora_greece"})
+        _resolved = "@agora_greece"
+        return _resolved
+    except Exception as e:  # noqa: BLE001
+        print(f"[telegram] @agora_greece недоступен ({e}), ищу ID канала")
+    found = {}
+    for u in _call("getUpdates", json={"limit": 100, "allowed_updates": ["channel_post", "my_chat_member", "edited_channel_post"]}):
+        for key in ("channel_post", "edited_channel_post", "my_chat_member"):
+            chat = (u.get(key) or {}).get("chat") or {}
+            if chat.get("type") == "channel":
+                found[str(chat["id"])] = chat.get("title", "")
+    print(f"[telegram] найденные каналы: {found}")
+    pick = [cid for cid, title in found.items() if "агора" in title.lower() or "agora" in title.lower()] or list(found)
+    if len(pick) != 1:
+        raise RuntimeError(f"Не удалось однозначно найти канал: {found}")
+    _resolved = pick[0]
+    print(f"[telegram] публикую в канал {_resolved} ({found[_resolved]})")
+    return _resolved
 
 
 def visible_len(text: str) -> int:
