@@ -23,7 +23,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           FILE: ${{ inputs.file }}
-        CAPTION: ${{ inputs.caption }}
+          CAPTION: ${{ inputs.caption }}
         run: |
           python - <<'PY'
           import os, pathlib
