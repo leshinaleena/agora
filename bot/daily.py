@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from . import alert, costs, feeds, llm, names, prompts, telegram
+from . import alert, costs, daily_pdf, feeds, llm, names, prompts, telegram
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCHIVE = ROOT / "archive"
@@ -434,6 +434,17 @@ def publish(data: dict, messages: list[str], today: dt.date) -> None:
             save(data, today)
             time.sleep(1)
     print(f"[daily] опубликовано в {telegram.chat_id()}")
+    if os.environ.get("PUBLISH_PDF") != "no":  # PDF-версия сводки следом (Лена, 1.12.2026); без запросов к Claude
+        try:
+            pdf = daily_pdf.build(data, OUT / f"agora_svodka_{today}.pdf")
+            telegram.send_pdf(pdf, daily_pdf.caption(data))
+            print(f"[daily] PDF отправлен: {pdf.name}")
+        except Exception as e:  # PDF не должен ломать выпуск: сводка уже в канале
+            print(f"[daily] PDF не отправлен: {e}")
+            try:
+                alert.say(f"«Агора»: сводка вышла, но PDF-версия не отправилась ({e}).")
+            except Exception:
+                pass
 
 
 def main() -> None:
