@@ -40,6 +40,24 @@ class Repeats(unittest.TestCase):
         self.assertTrue(any("Тасулас" in h for h in found), found)
 
 
+class GreekSideAndPosts(unittest.TestCase):
+    def test_real_stories_2_12(self):
+        # 2.12 в сводку попали сюжеты без греческой стороны; код должен отсечь ровно их
+        d = archived("2026-12-02")
+        dropped = [b["title"] for b in d["stories"]
+                   if b["rubric"] in daily.GREEK_RUBRICS and not daily.greek_side(b["title"], b["facts"])]
+        for word in ("Эстония", "Мавритании", "Baltic Leader", "Испания", "Аль-Байды"):
+            self.assertTrue(any(word in t for t in dropped), (word, dropped))
+        for word in ("Кибератаки", "F-35", "Крите", "Неархос", "Фанар"):
+            self.assertFalse(any(word in t for t in dropped), (word, dropped))
+
+    def test_manual_posts_are_known(self):
+        # Ручное дополнение 1.12 (опрос Veritable Polls) бот 2.12 должен считать уже опубликованным
+        extra = daily.extra_posts(dt.date(2026, 12, 2))
+        self.assertTrue(any("Veritable" in t for t in extra), extra)
+        self.assertFalse(any(t.startswith("Источники") or t.isupper() for t in extra))
+
+
 class Proofreader(unittest.TestCase):
     def digest(self):
         return {"main": [{"headline": "Прибыла российскую корвету в Пирей", "lead": "и в и", "details": "",
