@@ -1,0 +1,101 @@
+{
+ "date": "2026-12-07",
+ "weather": "Афины сегодня: небольшой дождь, сейчас +4, днём до +6, дождь маловероятен (15%). Завтра до +9.",
+ "digest": {
+  "main": [],
+  "mood": [],
+  "agenda": [
+   {
+    "label": "Nokia",
+    "text": "В 11:00 запланирован протест работников Nokia.",
+    "source_ids": []
+   }
+  ],
+  "brief": [
+   {
+    "title": "Россия и Греция, русские в Греции",
+    "bullets": [
+     {
+      "label": "",
+      "text": "За сутки новостей по этой теме не найдено.",
+      "source_ids": []
+     }
+    ]
+   }
+  ],
+  "athens": [],
+  "watch": [
+   "7 декабря, 11:00: протест работников Nokia",
+   "9 декабря: 24-часовая забастовка техников ОТЕ и митинг ГСЕЕ на площади Клафтмонос",
+   "10 декабря: встреча Христодулидиса, Эрхюрмана и Гутерриша в Нью-Йорке",
+   "Начало недели: решение по издателю Куртакису",
+   "15 декабря: голосование по бюджету и всеобщая забастовка",
+   "21–22 декабря: забастовка ПНО"
+  ]
+ },
+ "stories": [],
+ "links": {},
+ "feeds": {
+  "Kathimerini": "ok, 100 записей",
+  "eKathimerini": "ok, 40 записей",
+  "To Vima": "ok, 50 записей",
+  "To Vima English": "ok, 13 записей",
+  "Ta Nea": "ok, 50 записей",
+  "in.gr": "ok, 50 записей",
+  "Naftemporiki": "ok, 30 записей",
+  "ERT News": "ok, 35 записей",
+  "Protothema": "ok, 100 записей",
+  "Protothema English": "ok, 10 записей",
+  "Efsyn": "ok, 90 записей",
+  "Avgi": "ok, 10 записей",
+  "Iefimerida": "ok, 75 записей",
+  "Skai": "ok, 24 записей",
+  "Documento": "ok, 20 записей",
+  "Greek Reporter": "ok, 20 записей",
+  "Keep Talking Greece": "ok, 5 записей",
+  "Parapolitika English": "ok, 10 записей",
+  "Real.gr": "ok, 20 записей",
+  "Newsit": "ok, 50 записей",
+  "enikos": "ok, 50 записей",
+  "The Press Project": "ok, 10 записей",
+  "Reporters United": "ok, 10 записей",
+  "Solomon": "ok, 10 записей",
+  "Greek City Times": "ok, 15 записей",
+  "Hellas Journal": "ok, 30 записей",
+  "Cyprus Mail": "ok, 20 записей",
+  "Kiprinform": "ok, 10 записей",
+  "Balkan Insight": "ok, 90 записей",
+  "DW (греч.)": "ok, 21 записей",
+  "Anadolu": "ok, 30 записей",
+  "Google News (англ.)": "ok, 100 записей",
+  "Google News (рус.)": "ok, 88 записей",
+  "Google News (тур.)": "ok, 86 записей",
+  "Google News (Греция)": "ok, 30 записей",
+  "Google News (Греция и Россия)": "ok, 100 записей",
+  "Google News (Parapolitika, CNN Greece и др.)": "ok, 100 записей",
+  "Google News (парламент и суды)": "ok, 21 записей",
+  "Google News (Кипр)": "ok, 100 записей",
+  "Google News (Турция о Греции)": "ok, 25 записей",
+  "Google News (турецкие СМИ о Греции)": "ok, 100 записей",
+  "Google News (тур., Мицотакис и Эгейское море)": "ok, 42 записей",
+  "Google News (издания о ЕС)": "ok, 12 записей",
+  "Google News (американская пресса о Греции)": "ok, 84 записей",
+  "Google News (Германия о Греции)": "ok, 100 записей",
+  "Google News (Франция о Греции)": "ok, 100 записей",
+  "Google News (Италия о Греции)": "ok, 100 записей",
+  "Google News (опросы)": "ok, 42 записей",
+  "Google News (забастовки и митинги)": "ok, 31 записей",
+  "Google News (HuffPost Greece, Athens Voice, Manifesto, iEidiseis, News247)": "ok, 100 записей",
+  "Русские в Афинах (Telegram)": "ok, 20 сообщений",
+  "News247 (Telegram)": "ok, 20 сообщений",
+  "(собрано днём)": "4174 заметок в запасе"
+ },
+ "repeat_main": [],
+ "names_fixed": [],
+ "names_check": [],
+ "cost_usd": 0.0489,
+ "calls": 4,
+ "sent_ids": [
+  50
+ ]
+}
