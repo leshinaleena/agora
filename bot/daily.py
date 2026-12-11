@@ -159,16 +159,25 @@ def build(today: dt.date) -> dict:
     prev_watch = "\n".join(f"- {w}" for w in (prev.get("digest") or {}).get("watch", [])) or "(нет)"
 
     # 1. Haiku отбирает сюжеты по заголовкам
-    listing = "\n".join(
-        f"{i.id} | {'[сигнал] ' if i.extra.get('signal') else ''}{i.source} | {i.title} | {i.summary[:150]}" for i in items
-    )
+    # Список заметок для отбора. Заметок за сутки уже 3000–3500, с анонсами по 150 знаков это 400–500 тыс.
+    # токенов, и на таком объёме Haiku иногда сдаётся: вместо 12–18 сюжетов возвращает один пустой
+    # (7.12: ввод 384 тыс., вывод 69 токенов; 11.12: ввод 507 тыс., вывод 61). Поэтому анонс короче,
+    # а при повторе — одни заголовки (вдвое-втрое меньше текста).
+    def listing_of(summary_chars: int) -> str:
+        return "\n".join(
+            f"{i.id} | {'[сигнал] ' if i.extra.get('signal') else ''}{i.source} | {i.title}"
+            + (f" | {i.summary[:summary_chars]}" if summary_chars and i.summary else "")
+            for i in items
+        )
+
     def usable(st) -> bool:
         """Есть ли у сюжета хоть одна найденная заметка обычного издания (не Telegram)."""
         return any((it := by_id.get(norm_id(i))) and not it.extra.get("signal") for i in st.item_ids)
 
-    # Отбор повторяем один раз, если модель вернула номера, которых нет в списке
-    # (так 7 и 11.12 вышли пустые сводки: ни одна статья не нашлась, а сводка всё равно ушла в канал).
-    for attempt in (1, 2):
+    # Если отбор дал меньше MIN_STORIES годных сюжетов, повторяем его один раз по одним заголовкам;
+    # не вышло и так — останавливаемся (7 и 11.12 пустая сводка ушла в канал).
+    for attempt, summary_chars in ((1, 80), (2, 0)):
+        listing = listing_of(summary_chars)
         sel = llm.ask(
             llm.HAIKU, prompts.SELECT_SYSTEM,
             f"Сюжеты вчерашней сводки:\n{yest_txt}\n\nЗаметки за сутки:\n{listing}",
