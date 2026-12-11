@@ -97,3 +97,60 @@ class Rendering(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EmptyDigest(unittest.TestCase):
+    """11.12.2026: модель вернула номера заметок, которых нет в списке, и в канал ушла пустая сводка."""
+
+    def run_build(self, selections):
+        from bot import feeds, llm
+        items = [feeds.Item(id=f"n{k}", source=f"Издание {k}", lang="el", title=f"Заметка {k}", summary="",
+                            link=f"https://example.gr/{k}", published=0, text="x" * 700) for k in range(1, 31)]
+        sel_iter = iter(selections)
+
+        def ask(model, system, user, schema, *a, **kw):
+            if schema is llm.Selection:
+                return next(sel_iter)
+            if schema is llm.Notes:
+                return llm.Notes(facts=["факт"], disagreement="", dates_ahead=[], is_new=True)
+            return llm.Proof(fixes=[])
+
+        digest = llm.Digest(main=[], mood=[], agenda=[], brief=[], athens=[], watch=[])
+        with mock.patch.object(feeds, "collect", return_value=(items, {})), \
+                mock.patch.object(llm, "ask", side_effect=ask) as asked, \
+                mock.patch.object(llm, "ask_batch", return_value=digest) as wrote, \
+                mock.patch.object(daily, "weather", return_value=""), \
+                mock.patch.object(daily, "previous", return_value={}), \
+                mock.patch.object(daily, "recent", return_value=[]):
+            try:
+                return daily.build(dt.date(2026, 12, 11)), asked, wrote
+            except SystemExit as e:
+                return e, asked, wrote
+
+    def selection(self, ids_of):
+        from bot import llm
+        return llm.Selection(stories=[llm.Story(working_title=f"Сюжет {k}", rubric="politics", importance=3,
+                                                item_ids=ids_of(k)) for k in range(1, 7)])
+
+    def test_ids_without_letter_are_understood(self):
+        data, _, wrote = self.run_build([self.selection(lambda k: [str(k), f"N{k + 10}"])])
+        self.assertIsInstance(data, dict)
+        self.assertEqual(len(data["stories"]), 6)
+        wrote.assert_called_once()
+
+    def test_bad_ids_retry_then_stop_without_publishing(self):
+        bad = self.selection(lambda k: [f"n{k + 500}"])
+        result, asked, wrote = self.run_build([bad, bad])
+        self.assertIsInstance(result, SystemExit)
+        self.assertEqual(asked.call_count, 2)  # отбор повторён один раз
+        wrote.assert_not_called()  # до Sonnet и до канала дело не дошло
+
+    def test_retry_helps(self):
+        bad = self.selection(lambda k: ["n999"])
+        good = self.selection(lambda k: [f"n{k}"])
+        data, _, _ = self.run_build([bad, good])
+        self.assertEqual(len(data["stories"]), 6)
+
+    def test_norm_id(self):
+        for raw in ["n123", "N123", "123", "#n123", " n123 ", "n0123"]:
+            self.assertEqual(daily.norm_id(raw), "n123")
