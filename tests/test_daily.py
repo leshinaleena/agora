@@ -104,7 +104,7 @@ class EmptyDigest(unittest.TestCase):
 
     def run_build(self, selections):
         from bot import feeds, llm
-        items = [feeds.Item(id=f"n{k}", source=f"Издание {k}", lang="el", title=f"Заметка {k}", summary="",
+        items = [feeds.Item(id=f"n{k}", source=f"Издание {k}", lang="el", title=f"Заметка номер {k} о событии дня", summary="",
                             link=f"https://example.gr/{k}", published=0, text="x" * 700) for k in range(1, 31)]
         sel_iter = iter(selections)
 
@@ -112,7 +112,7 @@ class EmptyDigest(unittest.TestCase):
             if schema is llm.Selection:
                 return next(sel_iter)
             if schema is llm.Notes:
-                return llm.Notes(facts=["факт"], disagreement="", dates_ahead=[], is_new=True)
+                return llm.Notes(facts=["факт"], disagreement="", dates_ahead=[], is_new=True, event_date="", old_news=False)
             return llm.Proof(fixes=[])
 
         digest = llm.Digest(main=[], mood=[], agenda=[], brief=[], athens=[], watch=[])
@@ -154,3 +154,105 @@ class EmptyDigest(unittest.TestCase):
     def test_norm_id(self):
         for raw in ["n123", "N123", "123", "#n123", " n123 ", "n0123"]:
             self.assertEqual(daily.norm_id(raw), "n123")
+
+
+class Quality(unittest.TestCase):
+    def test_prefilter_drops_sport_and_duplicates(self):
+        from bot import feeds
+        mk = lambda k, title, link="https://x.gr/a": feeds.Item(id=f"n{k}", source="S", lang="el", title=title,
+                                                              summary="", link=link + str(k), published=0)
+        items = [mk(1, "Μητσοτάκης στη Ρώμη για τον προϋπολογισμό της ΕΕ"),
+                 mk(2, "Μητσοτακης στη ρωμη για τον προϋπολογισμο της ΕΕ!"),
+                 mk(3, "Ολυμπιακός: νίκη στο Champions League"),
+                 mk(4, "Κάτι άλλο", "https://www.protothema.gr/sports/"),
+                 mk(5, "Απεργία ταξί στις 15 Δεκεμβρίου στην Αττική")]
+        out, dropped = feeds.prefilter(items)
+        self.assertEqual([i.title.split()[0] for i in out], ["Μητσοτάκης", "Απεργία"])
+        self.assertEqual([i.id for i in out], ["n1", "n2"])
+        self.assertEqual(dropped, {"спорт и светское": 2, "повторы": 1})
+
+    def test_date_mismatch_found(self):
+        d = {"watch": ["16 декабря (вторник): голосование по бюджету", "15 декабря, вторник: забастовка",
+                       "Во вторник, 15 декабря: лидеры партий", "в субботу, 13 декабря: министры"]}
+        bad = daily.date_mismatches(d, dt.date(2026, 12, 11))
+        self.assertEqual(len(bad), 2, bad)
+        self.assertIn("среда", bad[0])
+
+    def test_calendar(self):
+        self.assertTrue(daily.calendar(dt.date(2026, 12, 11)).startswith("пт 11 декабря, сб 12 декабря"))
+
+    def test_kasidiaris_case_skipped(self):
+        """11.12: старая поездка Касидиариса из одного издания стала главной новостью."""
+        from bot import feeds, llm
+        items = [feeds.Item(id=f"n{k}", source=f"Издание {k}", lang="el", title=f"Сюжет дня номер {k} подробно",
+                            summary="", link=f"https://example.gr/{k}", published=0, text="x" * 700) for k in range(1, 31)]
+        sel = llm.Selection(stories=[llm.Story(working_title=f"Сюжет {k}", rubric="politics", importance=5,
+                                               item_ids=[f"n{k}", f"n{k + 4}"] if k > 1 else ["n1"]) for k in range(1, 5)]
+                            + [llm.Story(working_title="Касидиарис в Москве", rubric="russia", importance=5,
+                                         item_ids=["n8"])])
+
+        def ask(model, system, user, schema, *a, **kw):
+            if schema is llm.Selection:
+                return sel
+            if schema is llm.Notes:
+                old = "Касидиарис" in user
+                return llm.Notes(facts=["факт"], disagreement="", dates_ahead=[], is_new=True,
+                                 event_date="2026-11-25" if old else "2026-12-10", old_news=old)
+            return llm.Proof(fixes=[])
+
+        digest = llm.Digest(main=[llm.MainStory(headline="Сюжет 1", lead="", details="", source_ids=["n1"])],
+                            mood=[], agenda=[], brief=[], athens=[], watch=["16 декабря (вторник): голосование"])
+        with mock.patch.object(feeds, "collect", return_value=(items, {"Kathimerini": "ответ 403"})), \
+                mock.patch.object(llm, "ask", side_effect=ask), \
+                mock.patch.object(llm, "ask_batch", return_value=digest) as wrote, \
+                mock.patch.object(daily, "weather", return_value=""), \
+                mock.patch.object(daily, "previous", return_value={}), \
+                mock.patch.object(daily, "recent", return_value=[]):
+            data = daily.build(dt.date(2026, 12, 11))
+        material = wrote.call_args[0][2]
+        self.assertNotIn("Касидиарис", material)
+        self.assertIn("ОДИН ИСТОЧНИК", material)  # сюжет 1 — из одного издания
+        self.assertIn("Календарь: пт 11 декабря", material)
+        self.assertEqual(data["editor"]["main_one_source"], ["Сюжет 1"])
+        self.assertEqual(len(data["editor"]["dates"]), 1)
+        note = daily.editor_note(data)
+        for part in ("Касидиарис", "одного издания", "Проверить даты", "Kathimerini"):
+            self.assertIn(part, note)
+
+
+class Volume(unittest.TestCase):
+    def test_details_expandable_and_posts_fit(self):
+        """Сводка 11.12, у каждого пункта подробности по 550 знаков: каждый пост в пределах Telegram, теги целы."""
+        data = archived("2026-12-11")
+        for sec in ["mood", "agenda", "athens"]:
+            for b in data["digest"][sec]:
+                b["details"] = "Подробность. " * 42
+        for s in data["digest"]["brief"]:
+            for b in s["bullets"]:
+                b["details"] = "Подробность. " * 42
+        msgs = daily.render(data)
+        parts = [p for m in msgs for p in telegram.split(m)]
+        self.assertIn("<blockquote expandable>Подробность.", "".join(parts))
+        for p in parts:
+            self.assertLessEqual(telegram.visible_len(p), 4096)
+            self.assertEqual(p.count("<blockquote"), p.count("</blockquote>"))
+            self.assertEqual(p.count("<a "), p.count("</a>"))
+
+    def test_old_archive_without_details(self):
+        self.assertNotIn("expandable>Подроб", "".join(daily.render(archived("2026-12-10"))))
+
+    def test_stamps(self):
+        found = daily.stamps({"main": [{"headline": "Важно отметить, что бюджет является главным",
+                                        "lead": "Министр дал интервью", "details": "", "source_ids": []}]})
+        self.assertEqual(len(found), 2, found)
+
+    def test_missed_by_competitor(self):
+        from bot import feeds, llm
+        items = [feeds.Item(id="n7", source="Русские в Афинах (Telegram)", lang="ru", title="Забастовка такси",
+                            summary="Таксисты бастуют 15 декабря", link="https://t.me/ruassianathens/1", published=0,
+                            extra={"signal": True, "competitor": True})]
+        res = llm.Coverage(missed=[llm.Missed(topic="Забастовка такси 15 декабря", post_ids=["n7"])])
+        with mock.patch.object(llm, "ask", return_value=res) as asked:
+            out = daily.missed_by_us(items, {"watch": ["Бюджет"]})
+        self.assertEqual(out, ["Забастовка такси 15 декабря https://t.me/ruassianathens/1"])
+        self.assertIn("Таксисты бастуют", asked.call_args[0][2])
