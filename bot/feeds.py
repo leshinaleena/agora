@@ -8,6 +8,7 @@ import html
 import json
 import re
 import time
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -193,6 +194,44 @@ def collect(hours: float = 26) -> tuple[list[Item], dict[str, str]]:
             )
         )
     return items, report
+
+
+# ---------- Отсев до отбора (бесплатно, без Claude) ----------
+# За сутки набирается 3000–3500 заметок, и на таком списке Haiku иногда сдаётся (7 и 11.12).
+# Здесь убираем то, что «Агора» всё равно не берёт, и повторы одной заметки из разных лент.
+OFFTOPIC_URL = re.compile(
+    r"/(sports?|spor|athlitika|athlitismos|podosfairo|mpasket|lifestyle|gossip|celebrities|showbiz|"
+    r"zodia|horoscope|astrology|recipes|auto|moto|gaming)(/|$|-)", re.I)
+OFFTOPIC_TITLE = re.compile(
+    r"super ?league|champions league|europa league|conference league|euroleague|premier league|bundesliga|"
+    r"serie a\b|la liga|ligue 1|\bnba\b|formula 1|\bf1\b|ποδοσφ|μπάσκετ|βόλεϊ|ζώδια|ωροσκόπ|"
+    r"galatasaray|fenerbah|beşiktaş|süper lig|\bmaç\b|футбол|баскетбол|гороскоп", re.I)
+STOP_WORDS_LEN = 4
+
+
+def _title_key(title: str) -> frozenset[str]:
+    """Заголовок без ударений, регистра и окончаний: «Μητσοτάκης στη Ρώμη» = «Μητσοτακης στη ρωμη!»."""
+    t = "".join(c for c in unicodedata.normalize("NFD", title.lower()) if not unicodedata.combining(c))
+    return frozenset(w[:6] for w in re.findall(r"\w+", t) if len(w) >= STOP_WORDS_LEN or w.isdigit())
+
+
+def prefilter(items: list[Item]) -> tuple[list[Item], dict[str, int]]:
+    """Убирает спорт и светское, а также повторы одной заметки (тот же заголовок в другой ленте).
+    Номера заметок пересчитываются заново (n1, n2, …). Возвращает (заметки, сколько убрано и почему)."""
+    out, seen, dropped = [], set(), {"спорт и светское": 0, "повторы": 0}
+    for it in items:
+        if OFFTOPIC_URL.search(it.link) or OFFTOPIC_TITLE.search(it.title):
+            dropped["спорт и светское"] += 1
+            continue
+        key = _title_key(it.title)
+        if len(key) >= 3 and key in seen:
+            dropped["повторы"] += 1
+            continue
+        seen.add(key)
+        out.append(it)
+    for n, it in enumerate(out, 1):
+        it.id = f"n{n}"
+    return out, dropped
 
 
 # ---------- Google News: настоящая ссылка вместо переадресации ----------
