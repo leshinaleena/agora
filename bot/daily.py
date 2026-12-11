@@ -134,6 +134,43 @@ def headlines_of(data: dict) -> list[str]:
     return out
 
 
+POSTS = Path(__file__).resolve().parent.parent / "posts"
+
+
+def extra_posts(today: dt.date, days: int = 2) -> list[str]:
+    """Сюжеты ручных дополнений («Ещё о главном») за прошлые дни: posts/ДАТА-*.html.
+    Бот их не писал, но читатели их уже видели, поэтому повторять их как новость нельзя."""
+    out = []
+    for back in range(1, days + 1):
+        day = today - dt.timedelta(days=back)
+        for f in sorted(POSTS.glob(f"{day}-*.html")):
+            for line in f.read_text("utf-8").splitlines():
+                text = html.unescape(re.sub(r"<[^>]+>", "", line)).strip(" •")
+                if len(text) > 12 and not text.isupper() and not text.startswith("Источники"):
+                    out.append(text[:160])
+    return out
+
+
+# Новости без греческой стороны не берём (правило «Агоры»). Код проверяет это сам в рубриках,
+# где такие сюжеты проскакивали (Эстония, Испания, Мавритания, авария в Ливии — 1–2.12).
+GREEK_RUBRICS = {"eu_world", "neighbors", "migration", "security", "russia"}
+GREEK_MARKERS = (
+    "грец", "грек", "греч", "эллин", "афин", "кипр", "киприот", "мицотак", "эгейск", "крит", "пире", "салоник",
+    "родос", "лесбос", "гавдос", "дендиас", "герапетрит", "плеврис", "тасулас", "кикилиас", "фанар", "варфолом",
+    # Турция — главный сосед: её армия, F-35 и С-400 всегда касаются Греции
+    "турц", "турецк", "анкар", "эрдоган", "фидан",
+    "ελλάδ", "ελλαδ", "ελλην", "greece", "greek", "athens", "cyprus", "yunan",
+)
+
+
+def greek_side(title: str, facts: list[str]) -> bool:
+    text = (title + " " + " ".join(facts)).lower()
+    return any(m in text for m in GREEK_MARKERS)
+
+
+FRESH_HOURS = 22  # заметка свежая, если вышла не раньше, чем за столько часов до сборки
+
+
 def build(today: dt.date) -> dict:
     items, report = feeds.collect()
     by_id = {i.id: i for i in items}
@@ -145,8 +182,9 @@ def build(today: dt.date) -> dict:
 
     prev = previous(today)
     past = recent(today)
-    topics = past_topics(past)
-    yest_txt = "\n".join(f"- {t}" for t in headlines_of(prev)) or "(нет)"
+    extra = extra_posts(today)
+    topics = past_topics(past) + [h for d in past for h in headlines_of(d)] + extra
+    yest_txt = "\n".join(f"- {t}" for t in headlines_of(prev) + extra) or "(нет)"
     prev_watch = "\n".join(f"- {w}" for w in (prev.get("digest") or {}).get("watch", [])) or "(нет)"
 
     # 1. Haiku отбирает сюжеты по заголовкам
@@ -193,6 +231,14 @@ def build(today: dt.date) -> dict:
         before = seen_before(st.working_title, topics)
         if before and not notes.is_new:
             print(f"[daily] повтор без нового, пропущен: {st.working_title} (было: {before})")
+            continue
+        # Модель иногда считает старое новым. Если сюжет уже был, а все статьи старше суток — это повтор.
+        fresh_after = time.time() - FRESH_HOURS * 3600
+        if before and not any(it.published >= fresh_after for it in chosen):
+            print(f"[daily] повтор, свежих статей нет, пропущен: {st.working_title} (было: {before})")
+            continue
+        if st.rubric in GREEK_RUBRICS and not greek_side(st.working_title, notes.facts):
+            print(f"[daily] без греческой стороны, пропущен: {st.working_title}")
             continue
         if not notes.is_new and st.importance < 4:
             continue
