@@ -141,6 +141,7 @@ def _records(feed: dict, entries: list) -> list[dict]:
             "feed": feed["name"], "source": source, "lang": feed.get("lang", "el"), "title": title,
             "summary": clean(e.get("summary", ""))[:220], "link": link, "published": pub, "text": text[:5000],
             "via": feed["name"] if feed.get("aggregator") else "", "home": home, "signal": bool(feed.get("signal")),
+            "competitor": bool(feed.get("competitor")),
         })
     return out
 
@@ -190,7 +191,8 @@ def collect(hours: float = 26) -> tuple[list[Item], dict[str, str]]:
             Item(
                 id=f"n{len(items) + 1}", source=r["source"], lang=r["lang"], title=r["title"],
                 summary=r["summary"], link=r["link"], published=r["published"], text=r["text"], via=r["via"],
-                extra={**({"home": r["home"]} if r["home"] else {}), **({"signal": True} if r["signal"] else {})},
+                extra={**({"home": r["home"]} if r["home"] else {}), **({"signal": True} if r["signal"] else {}),
+                       **({"competitor": True} if r.get("competitor") else {})},
             )
         )
     return items, report

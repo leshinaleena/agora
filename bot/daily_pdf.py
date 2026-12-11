@@ -32,6 +32,7 @@ h3 .n{display:inline-block;width:15pt;height:15pt;line-height:15pt;text-align:ce
 h4{font:600 10pt Sans;margin:9pt 0 2pt;page-break-after:avoid}
 .lead{margin:0 0 4pt}
 blockquote{margin:0 0 4pt;padding:5pt 10pt;background:#F2EAE4;border-left:2.5pt solid #6D0B17;border-radius:0 4pt 4pt 0}
+.more{margin:2pt 0 3pt;padding-left:8pt;border-left:1.5pt solid #D9C7BC;font-size:.92em;color:#444}
 article{page-break-inside:avoid;margin-bottom:6pt}
 .src{font-style:italic;color:#5c5552;font-size:9.5pt}
 p.src{margin:0}
@@ -65,7 +66,8 @@ def page_html(data: dict) -> str:
             r = refs(b["source_ids"])
             lab = f'<b>{e(b["label"])}.</b> ' if b.get("label") else ""
             src = f' <span class="src">({", ".join(r)})</span>' if r else ""
-            li.append(f"<li>{lab}{e(b['text'])}{src}</li>")
+            more = f'<div class="more">{e(b["details"])}</div>' if b.get("details") else ""
+            li.append(f"<li>{lab}{e(b['text'])}{src}{more}</li>")
         return "<ul>" + "".join(li) + "</ul>"
 
     day = dt.date.fromisoformat(data["date"])

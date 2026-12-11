@@ -64,7 +64,10 @@ def visible_len(text: str) -> int:
 def split(text: str) -> list[str]:
     """Делит длинный текст по пустым строкам, чтобы не порвать ссылку."""
     parts, cur = [], ""
-    for block in text.split("\n\n"):
+    blocks = []
+    for block in text.split("\n\n"):  # слишком длинный кусок без пустых строк делим по строкам
+        blocks += block.split("\n") if visible_len(block) > LIMIT else [block]
+    for block in blocks:
         if cur and visible_len(cur) + visible_len(block) + 2 > LIMIT:
             parts.append(cur)
             cur = block

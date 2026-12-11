@@ -209,6 +209,7 @@ class MainStory(BaseModel):
 class Bullet(BaseModel):
     label: str  # короткая жирная метка: «Опросы», «Кабель GSI»; может быть пустой
     text: str
+    details: str  # подробности под «ещё» (2–4 предложения); пусто, если добавить нечего
     source_ids: list[str]
 
 
@@ -227,6 +228,15 @@ class Digest(BaseModel):
     brief: list[BriefSection]
     athens: list[Bullet]  # практическое для живущих в Афинах: транспорт, забастовки, город
     watch: list[str]  # «19 ноября: …» — за чем следим в ближайшие дни
+
+
+class Missed(BaseModel):
+    topic: str  # о чём был пост конкурента, по-русски, коротко
+    post_ids: list[str]  # номера постов конкурента
+
+
+class Coverage(BaseModel):
+    missed: list[Missed]  # темы конкурента, которых нет в нашей сводке
 
 
 class Fix(BaseModel):

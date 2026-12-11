@@ -218,3 +218,41 @@ class Quality(unittest.TestCase):
         note = daily.editor_note(data)
         for part in ("Касидиарис", "одного издания", "Проверить даты", "Kathimerini"):
             self.assertIn(part, note)
+
+
+class Volume(unittest.TestCase):
+    def test_details_expandable_and_posts_fit(self):
+        """Сводка 11.12, у каждого пункта подробности по 550 знаков: каждый пост в пределах Telegram, теги целы."""
+        data = archived("2026-12-11")
+        for sec in ["mood", "agenda", "athens"]:
+            for b in data["digest"][sec]:
+                b["details"] = "Подробность. " * 42
+        for s in data["digest"]["brief"]:
+            for b in s["bullets"]:
+                b["details"] = "Подробность. " * 42
+        msgs = daily.render(data)
+        parts = [p for m in msgs for p in telegram.split(m)]
+        self.assertIn("<blockquote expandable>Подробность.", "".join(parts))
+        for p in parts:
+            self.assertLessEqual(telegram.visible_len(p), 4096)
+            self.assertEqual(p.count("<blockquote"), p.count("</blockquote>"))
+            self.assertEqual(p.count("<a "), p.count("</a>"))
+
+    def test_old_archive_without_details(self):
+        self.assertNotIn("expandable>Подроб", "".join(daily.render(archived("2026-12-10"))))
+
+    def test_stamps(self):
+        found = daily.stamps({"main": [{"headline": "Важно отметить, что бюджет является главным",
+                                        "lead": "Министр дал интервью", "details": "", "source_ids": []}]})
+        self.assertEqual(len(found), 2, found)
+
+    def test_missed_by_competitor(self):
+        from bot import feeds, llm
+        items = [feeds.Item(id="n7", source="Русские в Афинах (Telegram)", lang="ru", title="Забастовка такси",
+                            summary="Таксисты бастуют 15 декабря", link="https://t.me/ruassianathens/1", published=0,
+                            extra={"signal": True, "competitor": True})]
+        res = llm.Coverage(missed=[llm.Missed(topic="Забастовка такси 15 декабря", post_ids=["n7"])])
+        with mock.patch.object(llm, "ask", return_value=res) as asked:
+            out = daily.missed_by_us(items, {"watch": ["Бюджет"]})
+        self.assertEqual(out, ["Забастовка такси 15 декабря https://t.me/ruassianathens/1"])
+        self.assertIn("Таксисты бастуют", asked.call_args[0][2])

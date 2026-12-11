@@ -143,6 +143,46 @@ WEEKDAY_FORMS = {  # «во вторник», «вторник», «в субб�
 }
 
 
+# Штампы из правил живого языка (prompts.EDITORIAL): бесплатная проверка вместо платного «хьюманайзера»
+STAMPS = re.compile(
+    r"важно отметить|стоит (?:отметить|подчеркнуть)|не просто \w+, а|на самом деле|ключев\w+|знаков\w+|"
+    r"\bявля\w+|осуществл\w+|\bданн(?:ый|ая|ое|ые|ого|ой|ом|ых)\b|в рамках|на сегодняшний день|в связи с тем,? что|"
+    r"позволя\w+|на ежедневной основе|по данным сми",
+    re.I,
+)
+
+
+def stamps(digest: dict) -> list[str]:
+    """Штампы и канцелярит в готовом тексте: «является» -> «…главный кандидат является…»."""
+    out = []
+    for _, text in _strings(digest):
+        for m in STAMPS.finditer(text):
+            a, b = max(0, m.start() - 30), min(len(text), m.end() + 30)
+            out.append(f"«{m.group(0)}»: …{text[a:b]}…")
+    return out
+
+
+def missed_by_us(items: list, digest: dict) -> list[str]:
+    """Темы канала-конкурента за сутки, которых нет в нашей сводке (Haiku, около $0,002)."""
+    comp = [i for i in items if i.extra.get("competitor")]
+    if not comp:
+        return []
+    posts = "\n".join(f"{i.id} | {i.summary[:400] or i.title}" for i in comp)
+    ours = "\n".join(t for _, t in _strings(digest))
+    try:
+        res = llm.ask(llm.HAIKU, prompts.COVER_SYSTEM, f"Посты конкурента:\n{posts}\n\nНаша сводка:\n{ours}",
+                      llm.Coverage, effort="low", max_tokens=4000)
+    except Exception as e:  # сверка не должна ломать выпуск
+        print(f"[daily] сверка с конкурентом не удалась: {e}")
+        return []
+    links = {i.id: i.link for i in comp}
+    out = []
+    for m in (res.missed if res else []):
+        link = next((links[norm_id(p)] for p in m.post_ids if norm_id(p) in links), "")
+        out.append(f"{m.topic} {link}".strip())
+    return out
+
+
 def calendar(today: dt.date, days: int = 14) -> str:
     """Календарь на две недели вперёд для моделей: Haiku путал дни недели (11.12: «вторник, 16 декабря»)."""
     return ", ".join(
@@ -229,7 +269,7 @@ def build(today: dt.date) -> dict:
             f"Сюжеты вчерашней сводки:\n{yest_txt}\n\nЗаметки за сутки:\n{listing}",
             llm.Selection, effort="medium",
         )
-        stories = sorted(sel.stories, key=lambda s: -s.importance)[:18] if sel else []
+        stories = sorted(sel.stories, key=lambda s: -s.importance)[:25] if sel else []
         ok = sum(usable(st) for st in stories)
         print(f"[daily] отбор, попытка {attempt}: сюжетов {len(stories)}, с найденными заметками {ok}")
         if ok >= MIN_STORIES:
@@ -343,6 +383,12 @@ def build(today: dt.date) -> dict:
     dates_bad = date_mismatches(digest, today)
     for w in dates_bad:
         print(f"[daily] ВНИМАНИЕ: дата и день недели не сходятся: {w}")
+    stamp_list = stamps(digest)
+    for w in stamp_list:
+        print(f"[daily] штамп: {w}")
+    missed = missed_by_us(items, digest)
+    for w in missed:
+        print(f"[daily] у конкурента было, у нас нет: {w}")
     one_src = {s["id"] for b in blocks if b.get("one_source") for s in b["sources"]}
     main_one = [m["headline"] for m in digest.get("main", []) if m["source_ids"] and set(m["source_ids"]) <= one_src]
 
@@ -356,7 +402,8 @@ def build(today: dt.date) -> dict:
         "repeat_main": repeats,
         "names_fixed": names_fixed,
         "names_check": names_warn,
-        "editor": {"skipped": skipped, "dropped": dropped, "dates": dates_bad, "main_one_source": main_one},
+        "editor": {"skipped": skipped, "dropped": dropped, "dates": dates_bad, "main_one_source": main_one,
+                   "missed": missed, "stamps": stamp_list},
         "cost_usd": round(llm.spent["usd"], 4),
         "calls": llm.spent["calls"],
     }
@@ -433,7 +480,14 @@ def _bullet(data: dict, b: dict, blocked: list[str]) -> str:
     refs = _refs(data, b["source_ids"], blocked)
     label = f"<b>{e(b['label'])}.</b> " if b["label"] else ""
     tail = f" ({', '.join(refs)})" if refs else ""
-    return f"• {label}{e(b['text'])}{tail}"
+    more = f"\n<blockquote expandable>{e(b['details'])}</blockquote>" if b.get("details") else ""
+    return f"• {label}{e(b['text'])}{tail}{more}"
+
+
+def _bullets(data: dict, lst: list[dict], blocked: list[str]) -> str:
+    """Пункты подряд; с подробностями — через пустую строку (по ним сводка делится на посты)."""
+    sep = "\n\n" if any(b.get("details") for b in lst) else "\n"
+    return sep.join(_bullet(data, b, blocked) for b in lst)
 
 
 def render(data: dict) -> list[str]:
@@ -465,16 +519,16 @@ def render(data: dict) -> list[str]:
 
     parts = []
     if d["mood"]:
-        parts.append("<b>ЧТО ДУМАЮТ ГРЕКИ</b>\n\n" + "\n".join(_bullet(data, b, blocked) for b in d["mood"]))
+        parts.append("<b>ЧТО ДУМАЮТ ГРЕКИ</b>\n\n" + _bullets(data, d["mood"], blocked))
     if d["agenda"]:
-        parts.append("<b>СЕГОДНЯ В ПОВЕСТКЕ</b>\n\n" + "\n".join(_bullet(data, b, blocked) for b in d["agenda"]))
+        parts.append("<b>СЕГОДНЯ В ПОВЕСТКЕ</b>\n\n" + _bullets(data, d["agenda"], blocked))
     secs = sorted(d["brief"], key=lambda s: BRIEF_ORDER.index(s["title"]))
     if secs:
         parts.append("<b>КОРОТКО</b>\n\n" + "\n\n".join(
-            f"<b>{e(s['title'])}</b>\n" + "\n".join(_bullet(data, b, blocked) for b in s["bullets"]) for s in secs
+            f"<b>{e(s['title'])}</b>\n" + _bullets(data, s["bullets"], blocked) for s in secs
         ))
     if d["athens"]:
-        parts.append("<b>АФИНЫ СЕГОДНЯ</b>\n\n" + "\n".join(_bullet(data, b, blocked) for b in d["athens"]))
+        parts.append("<b>АФИНЫ СЕГОДНЯ</b>\n\n" + _bullets(data, d["athens"], blocked))
     if d["watch"]:
         parts.append("<b>СЛЕДИМ</b>\n\n" + "\n".join(f"• {e(w)}" for w in d["watch"]))
 
@@ -500,6 +554,10 @@ def editor_note(data: dict) -> str:
         lines.append("\nВозможный повтор в «Главном»: " + "; ".join(data["repeat_main"]))
     if data.get("names_check"):
         lines.append("\nИмена, проверить падеж: " + "; ".join(data["names_check"][:5]))
+    if ed.get("missed"):
+        lines.append("\nУ «Русских в Афинах» было, у нас нет:\n" + "\n".join(f"• {s}" for s in ed["missed"][:10]))
+    if ed.get("stamps"):
+        lines.append("\nШтампы в тексте:\n" + "\n".join(f"• {s}" for s in ed["stamps"][:8]))
     if ed.get("skipped"):
         lines.append("\nИсключено:\n" + "\n".join(f"• {s}" for s in ed["skipped"][:12]))
     bad = [f"{k} ({v})" for k, v in (data.get("feeds") or {}).items() if not str(v).startswith("ok") and k != "(собрано днём)"]
