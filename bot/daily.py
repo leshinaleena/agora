@@ -134,6 +134,15 @@ def headlines_of(data: dict) -> list[str]:
     return out
 
 
+MIN_STORIES = 4  # меньше прочитанных сюжетов — сводку не публикуем (7 и 11.12 вышли пустыми)
+
+
+def norm_id(raw) -> str:
+    """Номер заметки в виде n123, как бы его ни записала модель: «n123», «N123», «123», «#n123», « n123 »."""
+    m = re.search(r"\d+", str(raw))
+    return f"n{int(m.group())}" if m else str(raw).strip()
+
+
 def build(today: dt.date) -> dict:
     items, report = feeds.collect()
     by_id = {i.id: i for i in items}
@@ -153,21 +162,35 @@ def build(today: dt.date) -> dict:
     listing = "\n".join(
         f"{i.id} | {'[сигнал] ' if i.extra.get('signal') else ''}{i.source} | {i.title} | {i.summary[:150]}" for i in items
     )
-    sel = llm.ask(
-        llm.HAIKU, prompts.SELECT_SYSTEM,
-        f"Сюжеты вчерашней сводки:\n{yest_txt}\n\nЗаметки за сутки:\n{listing}",
-        llm.Selection, effort="medium",
-    )
-    if not sel or not sel.stories:
-        raise SystemExit("Отбор сюжетов не удался.")
-    stories = sorted(sel.stories, key=lambda s: -s.importance)[:18]
+    def usable(st) -> bool:
+        """Есть ли у сюжета хоть одна найденная заметка обычного издания (не Telegram)."""
+        return any((it := by_id.get(norm_id(i))) and not it.extra.get("signal") for i in st.item_ids)
+
+    # Отбор повторяем один раз, если модель вернула номера, которых нет в списке
+    # (так 7 и 11.12 вышли пустые сводки: ни одна статья не нашлась, а сводка всё равно ушла в канал).
+    for attempt in (1, 2):
+        sel = llm.ask(
+            llm.HAIKU, prompts.SELECT_SYSTEM,
+            f"Сюжеты вчерашней сводки:\n{yest_txt}\n\nЗаметки за сутки:\n{listing}",
+            llm.Selection, effort="medium",
+        )
+        stories = sorted(sel.stories, key=lambda s: -s.importance)[:18] if sel else []
+        ok = sum(usable(st) for st in stories)
+        print(f"[daily] отбор, попытка {attempt}: сюжетов {len(stories)}, с найденными заметками {ok}")
+        if ok >= MIN_STORIES:
+            break
+        bad = [i for st in stories for i in st.item_ids if norm_id(i) not in by_id][:15]
+        if bad:
+            print(f"[daily] номера заметок, которых нет в списке: {bad}")
+    else:
+        raise SystemExit(f"Отбор сюжетов не удался: найдено {ok} сюжетов из {len(stories)}. Пустую сводку не публикую.")
 
     # 2. Haiku читает статьи по каждому сюжету
     blocks = []
     for n, st in enumerate(stories, 1):
         chosen, seen = [], set()
         for iid in st.item_ids:
-            it = by_id.get(iid)
+            it = by_id.get(norm_id(iid))
             # Telegram-каналы — только сигнал: факты и ссылки берём из изданий
             if it and not it.extra.get("signal") and it.source not in seen:
                 chosen.append(it)
@@ -208,8 +231,12 @@ def build(today: dt.date) -> dict:
             ],
         })
 
+    if len(blocks) < MIN_STORIES:
+        # Лучше не выйти (Лене придёт сообщение о сбое, запасной запуск попробует ещё раз), чем выйти пустой
+        raise SystemExit(f"Прочитано только {len(blocks)} сюжетов из {len(stories)}. Пустую сводку не публикую.")
+
     # 3. Sonnet пишет сводку
-    material = "\n\n".join(
+    material ="\n\n".join(
         f"Сюжет {b['n']}: {b['title']} [рубрика {b['rubric']}, важность {b['importance']}]\n"
         + (f"ПРОДОЛЖЕНИЕ: в прошлых сводках уже было «{b['seen_before']}». Пиши только новое за сутки; "
            "в «Главное» — только если сегодня случилось новое крупное событие (решение, голосование, арест, жертвы).\n"
