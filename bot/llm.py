@@ -19,6 +19,9 @@ PRICES = {
     "claude-sonnet-5": (2.00, 10.00),
 }
 
+# У Haiku 5.5 запрос длиннее 100 тыс. токенов (весь ввод, включая кэш) целиком стоит в 5 раз дороже.
+LONG_PROMPT = {"claude-haiku-5-5": (100_000, 5)}
+
 T = TypeVar("T", bound=BaseModel)
 _client: anthropic.Anthropic | None = None
 spent = {"usd": 0.0, "calls": 0}
@@ -35,6 +38,9 @@ def _account(model: str, usage) -> None:
     pin, pout = PRICES.get(model, (2.0, 10.0))
     cache_w = getattr(usage, "cache_creation_input_tokens", 0) or 0
     cache_r = getattr(usage, "cache_read_input_tokens", 0) or 0
+    limit, times = LONG_PROMPT.get(model, (0, 1))
+    if limit and usage.input_tokens + cache_w + cache_r > limit:
+        pin, pout = pin * times, pout * times
     cost = (
         usage.input_tokens * pin + cache_w * pin * 1.25 + cache_r * pin * 0.1 + usage.output_tokens * pout
     ) / 1e6

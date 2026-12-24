@@ -44,7 +44,7 @@ def summary(today: dt.date | None = None, current: float = 0.0) -> str:
     # current — расход текущего запуска: в журнал он попадёт только при выходе
     week = total(today - dt.timedelta(days=6), today) + current
     month = total(today.replace(day=1), today) + current
-    return f"Расход на Claude: за неделю ${week:.2f}, с 1-го числа ${month:.2f} (лимит $5 в месяц)."
+    return f"Расход на Claude: за неделю ${week:.2f}, с 1-го числа ${month:.2f} (лимит $10 в месяц)."
 
 
 def track(kind: str) -> None:

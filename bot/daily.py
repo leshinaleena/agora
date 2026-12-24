@@ -137,6 +137,9 @@ def headlines_of(data: dict) -> list[str]:
 MIN_STORIES = 4  # меньше прочитанных сюжетов — сводку не публикуем (7 и 11.12 вышли пустыми)
 REPEAT_DAYS = 14  # сколько дней назад искать тот же сюжет (11.12 в «Главное» попала поездка конца ноября)
 LISTING_MAX_CHARS = 450_000  # примерно 300 тыс. токенов: больше Haiku на отборе уже ненадёжен
+# Запрос к Haiku длиннее 100 тыс. токенов стоит в 5 раз дороже, поэтому список для отбора делим на части.
+# В наших списках 1 токен — около 1,56–1,6 знака, значит 125 тыс. знаков — это до 80 тыс. токенов плюс задание.
+PART_MAX_CHARS = 125_000
 WEEKDAYS_SHORT = "пн вт ср чт пт сб вс".split()
 WEEKDAY_FORMS = {  # «во вторник», «вторник», «в субботу» и т.п. -> номер дня недели
     "понедельник": 0, "вторник": 1, "сред": 2, "четверг": 3, "пятниц": 4, "суббот": 5, "воскресень": 6,
@@ -223,6 +226,50 @@ def norm_id(raw) -> str:
     return f"n{int(m.group())}" if m else str(raw).strip()
 
 
+def listing_of(items: list, summary_chars: int) -> str:
+    """Список заметок для отбора: номер | издание | заголовок | начало анонса."""
+    return "\n".join(
+        f"{i.id} | {'[сигнал] ' if i.extra.get('signal') else ''}{i.source} | {i.title}"
+        + (f" | {i.summary[:summary_chars]}" if summary_chars and i.summary else "")
+        for i in items
+    )
+
+
+def select_stories(items: list, summary_chars: int, yest_txt: str) -> list:
+    """Отбор сюжетов. Короткий список — одним запросом. Длинный — частями, а потом финальный отбор
+    тем же заданием из заметок, которые прошли первый круг (он же соединяет один сюжет из разных частей)."""
+    head = f"Сюжеты вчерашней сводки:\n{yest_txt}\n\n"
+
+    def ask(part: list, chars: int, note: str) -> list:
+        sel = llm.ask(llm.HAIKU, prompts.SELECT_SYSTEM, f"{head}{note}\n{listing_of(part, chars)}",
+                      llm.Selection, effort="medium")
+        return sel.stories if sel else []
+
+    n = -(-len(listing_of(items, summary_chars)) // PART_MAX_CHARS)
+    if n <= 1:
+        return ask(items, summary_chars, "Заметки за сутки:")
+    by_id = {i.id: i for i in items}
+    picked: dict = {}
+    for k in range(n):
+        part = items[k::n]  # через одну: в каждой части есть все издания
+        ids = {i.id for i in part}
+        for _ in range(2):  # Haiku иногда сдаётся и возвращает пустой ответ — тогда спрашиваем ещё раз
+            stories = ask(part, summary_chars, f"Заметки за сутки (часть {k + 1} из {n}, остальные разбираются отдельно):")
+            good = [[i for i in map(norm_id, st.item_ids) if i in ids][:5] for st in stories]
+            good = [g for g in good if g]
+            if len(good) >= MIN_STORIES:
+                break
+        else:
+            print(f"[daily] ВНИМАНИЕ: часть {k + 1} из {n} дала мало сюжетов: {len(good)}")
+        print(f"[daily] часть {k + 1} из {n}: заметок {len(part)}, сюжетов {len(good)}")
+        for g in good:
+            picked.update((i, by_id[i]) for i in g)
+    print(f"[daily] в финальный отбор прошло заметок: {len(picked)}")
+    if not picked:
+        return []
+    return ask(list(picked.values()), 150, "Заметки за сутки, прошедшие первый отбор:")
+
+
 def build(today: dt.date) -> dict:
     items, report = feeds.collect()
     print(f"[daily] лент: {len(report)}, свежих заметок: {len(items)}")
@@ -248,29 +295,17 @@ def build(today: dt.date) -> dict:
     # токенов, и на таком объёме Haiku иногда сдаётся: вместо 12–18 сюжетов возвращает один пустой
     # (7.12: ввод 384 тыс., вывод 69 токенов; 11.12: ввод 507 тыс., вывод 61). Поэтому анонс короче,
     # а при повторе — одни заголовки (вдвое-втрое меньше текста).
-    def listing_of(summary_chars: int) -> str:
-        return "\n".join(
-            f"{i.id} | {'[сигнал] ' if i.extra.get('signal') else ''}{i.source} | {i.title}"
-            + (f" | {i.summary[:summary_chars]}" if summary_chars and i.summary else "")
-            for i in items
-        )
-
     def usable(st) -> bool:
         """Есть ли у сюжета хоть одна найденная заметка обычного издания (не Telegram)."""
         return any((it := by_id.get(norm_id(i))) and not it.extra.get("signal") for i in st.item_ids)
 
     # Если отбор дал меньше MIN_STORIES годных сюжетов, повторяем его один раз по одним заголовкам;
     # не вышло и так — останавливаемся (7 и 11.12 пустая сводка ушла в канал).
-    first = next((c for c in (80, 40) if len(listing_of(c)) <= LISTING_MAX_CHARS), 0)
+    first = next((c for c in (80, 40) if len(listing_of(items, c)) <= LISTING_MAX_CHARS), 0)
     for attempt, summary_chars in ((1, first), (2, 0)):
-        listing = listing_of(summary_chars)
-        print(f"[daily] список для отбора: анонс {summary_chars} знаков, {len(listing)} знаков всего")
-        sel = llm.ask(
-            llm.HAIKU, prompts.SELECT_SYSTEM,
-            f"Сюжеты вчерашней сводки:\n{yest_txt}\n\nЗаметки за сутки:\n{listing}",
-            llm.Selection, effort="medium",
-        )
-        stories = sorted(sel.stories, key=lambda s: -s.importance)[:25] if sel else []
+        print(f"[daily] список для отбора: анонс {summary_chars} знаков, "
+              f"{len(listing_of(items, summary_chars))} знаков всего")
+        stories = sorted(select_stories(items, summary_chars, yest_txt), key=lambda s: -s.importance)[:25]
         ok = sum(usable(st) for st in stories)
         print(f"[daily] отбор, попытка {attempt}: сюжетов {len(stories)}, с найденными заметками {ok}")
         if ok >= MIN_STORIES:
