@@ -1,0 +1,32 @@
+name: Проверка ключа
+on:
+  push:
+    branches: [claude/key-check]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q "anthropic>=2.14,<3" pydantic
+      - env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python - <<'PY'
+          import sys
+          from bot import llm
+          bad = 0
+          for m in (llm.HAIKU, llm.SONNET):
+              try:
+                  r = llm.client().messages.create(model=m, max_tokens=16, messages=[{"role": "user", "content": "Ответь: ок"}])
+                  print("KEYCHECK", m, "OK", r.usage.output_tokens)
+              except Exception as e:
+                  bad = 1
+                  print("KEYCHECK", m, "FAIL", type(e).__name__, str(e)[:300])
+          sys.exit(bad)
+          PY
