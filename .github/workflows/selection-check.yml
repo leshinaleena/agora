@@ -1,0 +1,39 @@
+name: Проба отбора
+on:
+  push:
+    branches: [claude/selection-check]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: cache
+          key: feeds-${{ github.run_id }}
+          restore-keys: feeds-
+      - env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python - <<'PY'
+          import datetime as dt
+          from bot import daily, feeds, llm
+          items, _ = feeds.collect()
+          items, d = feeds.prefilter(items)
+          prev = daily.previous(dt.date(2026, 12, 25))
+          y = "\n".join(f"- {t}" for t in daily.headlines_of(prev))
+          c = next((c for c in (80, 40) if len(daily.listing_of(items, c)) <= daily.LISTING_MAX_CHARS), 0)
+          print("CHECK заметок", len(items), "анонс", c, "знаков", len(daily.listing_of(items, c)))
+          by = {i.id: i for i in items}
+          for s in sorted(daily.select_stories(items, c, y), key=lambda s: -s.importance):
+              src = [by[daily.norm_id(i)].source for i in s.item_ids if daily.norm_id(i) in by]
+              print("CHECK", s.importance, s.rubric, s.working_title, "|", ", ".join(src))
+          print("CHECK расход", round(llm.spent["usd"], 4))
+          PY
