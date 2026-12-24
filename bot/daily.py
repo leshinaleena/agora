@@ -205,7 +205,8 @@ def date_mismatches(digest: dict, today: dt.date) -> list[str]:
         for m in DATE_WEEKDAY_RE.finditer(text):
             day, month, wd = (m.group(1), m.group(2), m.group(3)) if m.group(1) else (m.group(5), m.group(6), m.group(4))
             mon = MONTHS.index(month.lower()) + 1
-            year = today.year + (1 if mon < today.month - 6 else 0)
+            # ближайший год: в декабре «4 января» — следующий, в январе «30 декабря» — прошлый
+            year = today.year + (1 if mon < today.month - 6 else -1 if mon > today.month + 6 else 0)
             try:
                 real = dt.date(year, mon, int(day)).weekday()
             except ValueError:
