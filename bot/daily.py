@@ -255,7 +255,7 @@ def select_stories(items: list, summary_chars: int, yest_txt: str) -> list:
         ids = {i.id for i in part}
         for _ in range(2):  # Haiku иногда сдаётся и возвращает пустой ответ — тогда спрашиваем ещё раз
             stories = ask(part, summary_chars, f"Заметки за сутки (часть {k + 1} из {n}, остальные разбираются отдельно):")
-            good = [[i for i in map(norm_id, st.item_ids) if i in ids][:8] for st in stories]
+            good = [[i for i in map(norm_id, st.item_ids) if i in ids][:5] for st in stories]
             good = [g for g in good if g]
             if len(good) >= MIN_STORIES:
                 break
