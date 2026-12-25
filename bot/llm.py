@@ -252,3 +252,14 @@ class Fix(BaseModel):
 
 class Proof(BaseModel):
     fixes: list[Fix]
+
+
+class NameVerdict(BaseModel):
+    word: str  # имя из сводки, как в списке
+    verdict: Literal["ok", "error", "unknown"]
+    original: str  # слово из статьи, с которым сверили; пусто, если его нет
+    right: str  # верное написание в том же падеже; пусто, если ошибки нет
+
+
+class NameCheck(BaseModel):
+    names: list[NameVerdict]
