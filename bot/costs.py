@@ -13,6 +13,9 @@ from zoneinfo import ZoneInfo
 
 LEDGER = Path(__file__).resolve().parent.parent / "archive" / "costs.csv"
 ATHENS = ZoneInfo("Europe/Athens")
+MONTH_LIMIT = 10.0  # месячный лимит Лены на всё, долл.
+DAILY_RESERVE = 0.15  # сколько оставляем на каждую будущую сводку (обычно 0,10–0,13)
+WEEKLY_COST = 0.65  # газета с запасом (обычно 0,52–0,58)
 
 
 def record(kind: str, usd: float, note: str = "", day: dt.date | None = None) -> None:
@@ -44,7 +47,15 @@ def summary(today: dt.date | None = None, current: float = 0.0) -> str:
     # current — расход текущего запуска: в журнал он попадёт только при выходе
     week = total(today - dt.timedelta(days=6), today) + current
     month = total(today.replace(day=1), today) + current
-    return f"Расход на Claude: за неделю ${week:.2f}, с 1-го числа ${month:.2f} (лимит $10 в месяц)."
+    return f"Расход на Claude: за неделю ${week:.2f}, с 1-го числа ${month:.2f} (лимит ${MONTH_LIMIT:.0f} в месяц)."
+
+
+def weekly_fits(today: dt.date) -> bool:
+    """Хватит ли месячного лимита на газету, если отложить деньги на все сводки до конца месяца."""
+    spent = total(today.replace(day=1), today)
+    next_month = (today.replace(day=1) + dt.timedelta(days=32)).replace(day=1)
+    days_left = (next_month - today).days - 1  # сегодняшняя сводка уже вышла и посчитана
+    return spent + WEEKLY_COST + days_left * DAILY_RESERVE <= MONTH_LIMIT
 
 
 def track(kind: str) -> None:
