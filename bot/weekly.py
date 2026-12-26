@@ -1,7 +1,8 @@
 """Понедельничный PDF-выпуск «Агоры» за прошедшую неделю (пн–вс).
 
 Запуск: python -m bot.weekly
-  PUBLISH=yes — отправить PDF в канал; иначе только файл в out/.
+  PUBLISH=draft — прислать выпуск только Лене в личку (ALERT_CHAT_ID), в канал ничего не уходит;
+  PUBLISH=yes — отправить в канал; иначе только файл в out/.
 """
 from __future__ import annotations
 
@@ -265,10 +266,7 @@ def render_html(issue: Issue, links: dict, start: dt.date, end: dt.date, today: 
         return html.escape(re.sub(r"\s?\((?:[nw]\d+[,;\s]*)+\)", "", x))
     bl = feeds.no_link_domains()
     num = issue_number(start)
-    if start.month == end.month:
-        dates = f"{start.day}–{end.day} {MONTHS[end.month - 1]} {end.year}"
-    else:
-        dates = f"{start.day} {MONTHS[start.month - 1]} – {end.day} {MONTHS[end.month - 1]} {end.year}"
+    dates = f"{week_label(start, end)} {end.year}"
 
     def art(a: Article, cls: str = "") -> str:
         body = "".join(f"<p>{e(p)}</p>" for p in a.paragraphs)
@@ -343,21 +341,32 @@ def render_html(issue: Issue, links: dict, start: dt.date, end: dt.date, today: 
 </body></html>"""
 
 
+def draft_done(saved_issue: Path) -> bool:
+    """Черновик этой недели Лене уже отправлен (второй запуск будильника в понедельник)."""
+    return saved_issue.exists() and bool(json.loads(saved_issue.read_text("utf-8")).get("draft_sent"))
+
+
 def main() -> None:
     costs.track("газета")
     today = dt.datetime.now(ATHENS).date()
+    release = today
     start, end = week_range(today)
     if os.environ.get("WEEK_START"):  # выпуск за прошлую неделю по запросу: WEEK_START=2026-11-16
         start = dt.date.fromisoformat(os.environ["WEEK_START"])
         end = start + dt.timedelta(days=6)
         today = end + dt.timedelta(days=1)  # дата выхода — понедельник после недели
     saved_issue = ARCHIVE / f"weekly-{start}.json"
+    if os.environ.get("PUBLISH") == "draft" and draft_done(saved_issue):
+        print(f"[weekly] черновик за {start} уже отправлен, запасной запуск ничего не делает")
+        return
     if saved_issue.exists() and (os.environ.get("FROM_ARCHIVE") == "yes" or os.environ.get("REBUILD") != "yes"):
         # выпуск уже собран (ботом или вручную в редакции): только свёрстать и отправить, без новых запросов к Claude.
         # Собрать заново за деньги можно только с REBUILD=yes.
         d = json.loads(saved_issue.read_text("utf-8"))
         publish(Issue.model_validate(d["issue"]), d["links"], start, end, today)
         return
+    if not costs.weekly_fits(release):
+        raise SystemExit("Газета не собрана: до лимита месяца мало, деньги оставлены на ежедневные сводки.")
     material, links = collect_week(start, end)
     outside = ""
     if not material:
@@ -404,6 +413,13 @@ def _first_sentences(text: str, n: int) -> str:
     return " ".join(parts[:n])
 
 
+def week_label(start: dt.date, end: dt.date) -> str:
+    """«21–27 декабря» или «28 декабря – 3 января», если неделя на стыке месяцев."""
+    if start.month == end.month:
+        return f"{start.day}–{end.day} {MONTHS[end.month - 1]}"
+    return f"{start.day} {MONTHS[start.month - 1]} – {end.day} {MONTHS[end.month - 1]}"
+
+
 def post_text(issue: Issue, links: dict, start: dt.date, end: dt.date) -> str:
     """Развёрнутый текстовый пост к PDF: по абзацу на сюжет, ссылки вшиты в названия изданий.
     Собирается из выпуска, без новых запросов к Claude."""
@@ -427,7 +443,7 @@ def post_text(issue: Issue, links: dict, start: dt.date, end: dt.date) -> str:
     def item(a: Article, n: int = 2) -> str:
         return f"<b>{e(a.headline)}</b>\n{e(_first_sentences(' '.join(a.paragraphs), n))}{refs(a.source_ids)}"
 
-    parts = [f"<b>АГОРА № {num} · НЕДЕЛЯ {start.day}–{end.day} {MONTHS[end.month - 1].upper()}</b>\n"
+    parts = [f"<b>АГОРА № {num} · НЕДЕЛЯ {week_label(start, end).upper()}</b>\n"
              "Главное за неделю. Полный выпуск — в PDF ниже.",
              "<b>ГЛАВНАЯ ТЕМА</b>\n\n" + item(issue.main, 4),
              f"<b>ЦИФРА НЕДЕЛИ: {e(issue.number_value)}</b>\n{e(issue.number_text)}"]
@@ -461,11 +477,23 @@ def publish(issue: Issue, links: dict, start: dt.date, end: dt.date, today: dt.d
     print(f"[weekly] № {num}: {pdf.name}, расход ${llm.spent['usd']:.3f}\n\n{text}")
     (OUT / "costs.txt").write_text(costs.summary(today, llm.spent['usd']), "utf-8")
     print(f"[weekly] {costs.summary(today, llm.spent['usd'])}")
-    if os.environ.get("PUBLISH") == "yes":
+    caption = f"<b>Агора № {num}</b> · неделя {week_label(start, end)}\n<i>{html.escape(issue.main.headline)}</i>"
+    mode = os.environ.get("PUBLISH")
+    if mode == "yes":
         telegram.send_html(text)  # сначала текст с главным, затем файл
-        telegram.send_pdf(pdf, f"<b>Агора № {num}</b> · неделя {start.day}–{end.day} {MONTHS[end.month - 1]}\n"
-                               f"<i>{html.escape(issue.main.headline)}</i>")
+        telegram.send_pdf(pdf, caption)
         print(f"[weekly] опубликовано в {telegram.chat_id()}")
+    elif mode == "draft":
+        lena = os.environ.get("ALERT_CHAT_ID")
+        if not lena:  # без личного чата останавливаемся: в канал черновик уйти не должен
+            raise SystemExit("Черновик газеты некуда отправить: не задан ALERT_CHAT_ID.")
+        telegram.send_html("📝 <b>Черновик газеты.</b> В канале его нет. Ниже текст поста и PDF.", chat=lena)
+        telegram.send_html(text, chat=lena)
+        telegram.send_pdf(pdf, caption, chat=lena)
+        saved = ARCHIVE / f"weekly-{start}.json"
+        data = json.loads(saved.read_text("utf-8"))
+        saved.write_text(json.dumps({**data, "draft_sent": True}, ensure_ascii=False, indent=1), "utf-8")
+        print("[weekly] черновик отправлен Лене")
 
 
 if __name__ == "__main__":

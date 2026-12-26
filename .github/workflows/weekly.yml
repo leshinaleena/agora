@@ -1,12 +1,11 @@
 name: Понедельничный выпуск
 on:
-  schedule:
-    # 07:00 UTC = 9:00 по Афинам зимой: после утренней сводки
-    - cron: "0 7 * * 1"
+  # По понедельникам в 9:00 по Афинам запускает «Будильник сводки» (bot/timer.py), черновиком Лене.
+  # Расписание GitHub здесь убрано: оно опаздывало на 13–20 часов.
   workflow_dispatch:
     inputs:
       publish:
-        description: "Опубликовать PDF в канал? (yes — да, no — только файл)"
+        description: "Куда отправить? (yes — в канал, draft — черновик Лене в личку, no — только файл)"
         default: "no"
         required: true
       from_archive:
@@ -37,7 +36,8 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          PUBLISH: ${{ github.event_name == 'schedule' && vars.PUBLISH_WEEKLY || inputs.publish }}
+          PUBLISH: ${{ inputs.publish }}
+          ALERT_CHAT_ID: ${{ secrets.ALERT_CHAT_ID }}
           WEEK_START: ${{ inputs.week }}
           FROM_ARCHIVE: ${{ inputs.from_archive }}
         run: set -o pipefail; python -m bot.weekly 2>&1 | tee run.log
