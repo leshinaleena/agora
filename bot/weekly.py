@@ -193,9 +193,12 @@ def week_range(today: dt.date) -> tuple[dt.date, dt.date]:
     return end - dt.timedelta(days=6), end
 
 
+SKIPPED_WEEKS = [dt.date(2026, 12, 14)]  # газета не выходила, номер не тратим
+
+
 def issue_number(start: dt.date) -> int:
-    # № 2 — неделя 16–22 ноября 2026; дальше по одному в неделю
-    return 2 + (start - dt.date(2026, 11, 16)).days // 7
+    # № 2 — неделя 16–22 ноября 2026; дальше по одному на каждый вышедший выпуск
+    return 2 + (start - dt.date(2026, 11, 16)).days // 7 - sum(w < start for w in SKIPPED_WEEKS)
 
 
 def collect_week(start: dt.date, end: dt.date) -> tuple[str, dict]:
