@@ -1,0 +1,1082 @@
+{
+ "issue": {
+  "main": {
+   "kicker": "Политика",
+   "headline": "Бумаги по Predator дошли до суда",
+   "paragraphs": [
+    "Основатель Intellexa Таль Дилиан передал апелляционному суду около 550 страниц контрактов, счетов и переписки. Среди них, по словам защиты, документ 2019 года с подписью тогдашнего главы разведки (ЭИП) Панайотиса Контолеона, где разведслужба названа покупателем Predator.",
+    "Контолеон сослался на служебную тайну. Бывший генсек канцелярии премьера Григорис Димитриадис 23 декабря тоже отказался отвечать, его отвели к прокурору и позже отпустили. 27 декабря стало известно, что суд вызывает свидетелями всех 59 человек, за которыми следили, включая действующих министров.",
+    "Оппозиция требует отставки Мицотакиса, правительство называет тайну ЭИП красной линией. Процесс продолжится 12 января."
+   ],
+   "source_ids": [
+    "23n125",
+    "23n294",
+    "24n1968",
+    "24n2151",
+    "25n1773",
+    "27n446",
+    "27n1918"
+   ]
+  },
+  "analysis": {
+   "headline": "Суд, избирательный закон и Самарас: выборы стали ближе в разговорах",
+   "paragraphs": [
+    "За одну неделю сошлись три линии. В суде по делу о прослушке появились документы, которые защита Дилиана считает доказательством покупки Predator разведкой. ПАСОК и ЭЛАС Ципраса заговорили об отставке премьера, СИРИЗА решила подать жалобу в Ареопаг. Андрулакис обещает вотум недоверия, но даты не называет.",
+    "Второе. Мицотакис обсуждает избирательный закон: чаще всего говорят о повышении проходного барьера с 3 до 5%. По расчётам Efsyn, за бортом тогда остались бы 22,5–23% голосов, HuffPost Greece оценивает это примерно в 18%. Чтобы новый закон сработал уже на ближайших выборах, нужны 200 голосов из 300, и оппозиция их не даст. Решение ждут на заседании правительства 30 декабря.",
+    "Третье. Бывший премьер Антонис Самарас выпустил праздничное видео, а его пресс-секретарь Антигони Андреаки сообщила, что новая партия готова. Дату объявления он выберет сам. Опросы показывают «Новую демократию» ниже 30%, но с большим отрывом от второго места.",
+    "Сам премьер в статье для «Элефтерос Типос» предлагает выбор: стабильность или неуправляемость. Он обещает к 2030 году среднюю зарплату 1800 евро и минимальную выше 1000. Говорят о выборах в начале 2027 года или весной, решения о досрочном голосовании нет.",
+    "Как отвечает власть. Правительство настаивает, что тайну разведки нельзя раскрывать: спецзакон о ней действует с 2008 года. Министр миграции Танос Плеврис возмущался пятичасовым задержанием Димитриадиса. Представитель правительства Павлос Маринакис назвал реакцию оппозиции на идею менять закон «спазматической».",
+    "Оппозиция при этом не едина в действиях. СИРИЗА хочет добиваться вотума недоверия после каникул, ПАСОК ждёт «подавляющих» доказательств. Андрулакис и Ципрас спорят за второе место: в декабрьских опросах их партии то расходятся на несколько пунктов, то идут почти рядом.",
+    "Чего ждать. 30 декабря станет ясно, пойдёт ли премьер на новый порог. 11 января возвращается парламент, 12 января суд по прослушке. Эти три даты покажут, насколько серьёзны разговоры о ранних выборах."
+   ],
+   "source_ids": [
+    "23n2051",
+    "24n2836",
+    "27n2138",
+    "26n437",
+    "26n1569",
+    "27n1694",
+    "21n1853",
+    "27n1778",
+    "21n1382",
+    "25n2129",
+    "25n1773",
+    "23n1737"
+   ]
+  },
+  "number_value": "59",
+  "number_text": "Столько людей, за которыми следили с помощью Predator, суд обязал явиться свидетелями. Среди них действующие министры, бывший премьер и военное руководство.",
+  "open_question": "Изменит ли Мицотакис избирательный закон?",
+  "open_question_text": "Ответ ждут 30 декабря. Обсуждают порог 5%, бонус первой партии и возврат к старой схеме с порогом 3%.",
+  "quote": "Стабильность или неуправляемость",
+  "quote_attribution": "Кириакос Мицотакис о выборе на выборах 2027 года, статья в «Элефтерос Типос»",
+  "three_views": {
+   "headline": "Турция отдаёт С-400",
+   "intro": "Анкара объявила, что отказывается от российских комплексов. Это открывает ей путь обратно к американским F-35, что тревожит Афины.",
+   "views": [
+    {
+     "label": "АНКАРА",
+     "headline": "Передача началась",
+     "text": "Минобороны Турции объявило о начале процедуры, турецкие СМИ пишут, что получатель Индонезия. Эрдоган назвал сигналы Трампа по F-35 «исключительно позитивными».",
+     "source_ids": [
+      "27n601",
+      "22n2313",
+      "26n117"
+     ]
+    },
+    {
+     "label": "ДЖАКАРТА",
+     "headline": "Мы их не покупаем",
+     "text": "Министерство обороны Индонезии назвало сообщения неправдой и заявило, что таких планов нет.",
+     "source_ids": [
+      "26n161",
+      "27n330"
+     ]
+    },
+    {
+     "label": "АФИНЫ",
+     "headline": "Позиция не меняется",
+     "text": "Представитель правительства Павлос Маринакис говорит, что передача процедура непростая, а позиция Греции прежняя. Перед продажей F-35 нужны подтверждение Госдепартамента и срок на рассмотрение в Конгрессе.",
+     "source_ids": [
+      "26n333",
+      "27n534"
+     ]
+    }
+   ]
+  },
+  "inside": [
+   {
+    "kicker": "Миграция",
+    "headline": "Крит не успевает размещать людей",
+    "paragraphs": [
+     "На этой неделе на юг Крита прибывали сотни людей в сутки, большинство из Судана. В Ираклионе сотни мигрантов несколько дней ночевали под открытым небом. Мэры просят быстрее переводить людей на материк.",
+     "25 декабря у Иерапетры спасли 69 человек, один погиб. 27 декабря южнее Иерапетры спасли ещё 45, по To Vima, трое погибли. Правительство обсуждает временную приостановку приёма заявлений на убежище, решения нет.",
+     "Власти планируют перевозить людей на материк: 430 человек отправляли из порта Ираклиона. Мэрия Иерапетры говорит, что её временный центр на такой поток не рассчитан."
+    ],
+    "source_ids": [
+     "22n2158",
+     "26n569",
+     "27n2018",
+     "27n578",
+     "x1",
+     "23n414",
+     "24n224"
+    ]
+   },
+   {
+    "kicker": "Здоровье",
+    "headline": "Грипп и ковид заполнили больницы",
+    "paragraphs": [
+     "Волну гриппа называют самой сильной за восемь лет. За 14–20 декабря ведомство общественного здоровья ЭОДИ насчитало 1340 госпитализаций с гриппом и COVID-19 против 867 неделей раньше, 33 человека умерли.",
+     "Министр здравоохранения Адонис Георгиадис говорит, что больницы забиты, и просит людей старше 60 лет с хроническими болезнями носить маски. Пик ждут в начале января.",
+     "По словам эпидемиолога Гикаса Майоркиниса, подъём продлится как минимум первые десять дней января. Людям старше 60 лет он советует привиться."
+    ],
+    "source_ids": [
+     "24n967",
+     "26n257",
+     "27n2218",
+     "27n1178",
+     "25n2197"
+    ]
+   },
+   {
+    "kicker": "Деньги",
+    "headline": "Что меняется с января",
+    "paragraphs": [
+     "Пакет поддержки доходов на 2027 год стоит 4 млрд евро. Пенсии растут на 2,9% с 1 января, минимальная зарплата примерно на 40 евро брутто с 1 апреля.",
+     "Для семей с тремя и более детьми налог на первые 20 000 евро дохода отменяют. Греция также получила последний транш Фонда восстановления, 11,32 млрд евро.",
+     "Авансовый налог для самозанятых и компаний будут постепенно отменять: для самозанятых к 2031 году, для фирм к 2033-му."
+    ],
+    "source_ids": [
+     "27n2037",
+     "26n145",
+     "26n1609",
+     "25n889",
+     "21n157"
+    ]
+   }
+  ],
+  "inside_brief": [
+   {
+    "label": "Ловердос",
+    "text": "Вице-министр иностранных дел Яннис Ловердос умер 20 декабря в возрасте 67 лет.",
+    "source_ids": [
+     "21n1990"
+    ]
+   },
+   {
+    "label": "Непогода",
+    "text": "Ливни затопили Мандру и Мегару, в выходные буря ударила по Эвбее и Криту. С понедельника ждут улучшения.",
+    "source_ids": [
+     "24n2937",
+     "27n1821",
+     "x2"
+    ]
+   },
+   {
+    "label": "Приюты",
+    "text": "10 центров для несопровождаемых детей, около 240 мест, остаются без денег с января.",
+    "source_ids": [
+     "27n403"
+    ]
+   },
+   {
+    "label": "Кибератака",
+    "text": "Из межбанковской системы DIAS утекли имена, телефоны, налоговые номера и IBAN. Деньги, по данным DIAS, не пропали.",
+    "source_ids": [
+     "25n2741"
+    ]
+   },
+   {
+    "label": "Нефть и газ",
+    "text": "HelleniQ Energy покупает 70% ExxonMobil в блоке к юго-западу от Крита, цена не раскрыта.",
+    "source_ids": [
+     "26n828"
+    ]
+   },
+   {
+    "label": "Саудовская Аравия",
+    "text": "Мицотакис принял министра обороны королевства. Греческая батарея Patriot остаётся там по просьбе Эр-Рияда.",
+    "source_ids": [
+     "23n116"
+    ]
+   },
+   {
+    "label": "Армия",
+    "text": "Дендиас объявил о 116,3 млн евро на выплаты военным. Пилотам истребителей компенсацию поднимают с 22 100 до 28 000 евро.",
+    "source_ids": [
+     "24n2458"
+    ]
+   },
+   {
+    "label": "Фета",
+    "text": "Трамп подписал закон, по которому название «фета» в США может использовать любой производитель. В ЕС оно защищено.",
+    "source_ids": [
+     "25n2750"
+    ]
+   },
+   {
+    "label": "Ормуз",
+    "text": "Неделя принесла новые удары по танкерам, что напрямую задевает греческое судоходство.",
+    "source_ids": [
+     "23n2208",
+     "25n94"
+    ]
+   },
+   {
+    "label": "Псарантонис",
+    "text": "Умер знаменитый критский музыкант Антонис Ксилурис.",
+    "source_ids": [
+     "21n1600"
+    ]
+   }
+  ],
+  "mood": [
+   {
+    "kicker": "Забастовки",
+    "headline": "Порт и аптеки",
+    "paragraphs": [
+     "22 декабря 24 часа бастовали работники причалов II и III в Пирее, которыми управляет дочерняя компания COSCO. Они требуют повышения зарплат на 10% и полной занятости.",
+     "Фармацевты Аттики в тот же день вышли к парламенту против онлайн-продажи безрецептурных лекарств.",
+     "Жители афинского района Кипсели требуют отчёта о повреждённых домах вдоль строящейся 4-й линии метро. Мэр Афин Харис Дукас после встречи в министерстве сказал, что графика восстановления так и не назвали."
+    ],
+    "source_ids": [
+     "26n1553",
+     "23n1837",
+     "22n2050",
+     "22n2063",
+     "23n424"
+    ]
+   },
+   {
+    "kicker": "Настроения",
+    "headline": "Чем запомнился 2026 год",
+    "paragraphs": [
+     "По опросу ALCO для flash.gr, 56% считают, что год не оправдал ожиданий, 24% с этим не согласны. Главным событием 35% назвали раскрытие коррупционных дел, 27% рост цен и энергетический кризис.",
+     "Самым заметным политиком года участники того же опроса назвали Мицотакиса (24%), за ним Ципраса (17%), Андрулакиса и Георгиадиса (по 7%)."
+    ],
+    "source_ids": [
+     "27n1509"
+    ]
+   },
+   {
+    "kicker": "Партии",
+    "headline": "Новые имена на сцене",
+    "paragraphs": [
+     "«Катимерини» пишет, что партия Марии Каристиану опустилась почти до проходного барьера, и сомневается, что она вообще пройдёт в парламент. Партия Самараса, по опросу Pulse, пока под вопросом: 13% допускают голосовать за неё, 80% исключают."
+    ],
+    "source_ids": [
+     "27n18",
+     "21n1420"
+    ]
+   }
+  ],
+  "polls": {
+   "headline": "«Новая демократия» ниже 30%",
+   "intro": "Оценка голосов в декабре, %. Опросы вышли в разные дни и считаются по-разному.",
+   "parties": [
+    "НД",
+    "ЭЛАС",
+    "ПАСОК"
+   ],
+   "rows": [
+    {
+     "pollster": "Pulse",
+     "note": "SKAI, 18 декабря",
+     "values": [
+      "28,5",
+      "16",
+      "13,5"
+     ]
+    },
+    {
+     "pollster": "Interview",
+     "note": "Politic.gr",
+     "values": [
+      "29,5",
+      "16,7",
+      "15,5"
+     ]
+    },
+    {
+     "pollster": "RealPolls",
+     "note": "topontiki.gr, 16–18 декабря",
+     "values": [
+      "28,6",
+      "17,9",
+      "11,2"
+     ]
+    }
+   ],
+   "after": [
+    "По Interview, 58% говорят, что дело о прослушке повлияет на их выбор. При пороге 3% «Новая демократия» получила бы 116 мест из 151, нужных для большинства."
+   ],
+   "source_ids": [
+    "25n2666",
+    "23n1737",
+    "22n1807",
+    "23n1752",
+    "24n1725"
+   ]
+  },
+  "world": [
+   {
+    "kicker": "США",
+    "headline": "Закон о Восточном Средиземноморье",
+    "paragraphs": [
+     "Конгресс принял Eastern Mediterranean Gateway Act. Он поддерживает формат «3+1» с участием Греции, Кипра, Израиля и США, Турция в определение региона не входит. Закон ждёт подписи Трампа до 2 января.",
+     "Трамп принял в Мар-а-Лаго главу правительства Израиля Гади Айзенкота, среди тем были F-35 для Турции и Саудовской Аравии. Греция сама заказала 20 таких самолётов."
+    ],
+    "source_ids": [
+     "23n371",
+     "26n1582",
+     "26n852",
+     "23n497",
+     "22n2080"
+    ]
+   },
+   {
+    "kicker": "Россия",
+    "headline": "Танкеры и санкции",
+    "paragraphs": [
+     "Экономист Робин Брукс снова обвинил греческих судовладельцев в создании теневого флота России. По расследованию Follow the Money, Solomon и Inside Story, греки продали 127 из 230 танкеров на сумму свыше 3,7 млрд долларов. Авторы пишут, что продажи были законными.",
+     "Захарова заявила, что Россия готова обсуждать безопасность с Грецией и Кипром напрямую, без Брюсселя.",
+     "Рождественское перемирие в Украине закончилось 25 декабря. Вскоре после этого Россия обстреляла Киев ракетами, есть погибший и раненые."
+    ],
+    "source_ids": [
+     "27n1665",
+     "26n717",
+     "23n929",
+     "27n133",
+     "27n197"
+    ]
+   },
+   {
+    "kicker": "Соседи",
+    "headline": "Кос и север Кипра",
+    "paragraphs": [
+     "На Косе министр обороны Никос Дендиас протянул Турции «руку дружбы» и выразил надежду на тёплый ответ в 2027 году.",
+     "На севере Кипра партии CTP и TDP договорились о коалиции. Лидер CTP Сыла Усар Инджирли представит состав кабинета.",
+     "Анкара предупредила ЕС, что ответит мерами, если Турцию оставят вне правил «Сделано в Европе». Кипр тем временем назвал выдвижение турецкого кандидата на пост генсека ООН «политическим парадоксом»."
+    ],
+    "source_ids": [
+     "27n913",
+     "27n985",
+     "27n1238",
+     "27n1294",
+     "22n2125",
+     "27n2092"
+    ]
+   }
+  ],
+  "statements": [
+   {
+    "who_when": "Никос Андрулакис, лидер ПАСОК",
+    "text": "Партия внесёт вотум недоверия правительству, когда доказательств станет достаточно.",
+    "source_ids": [
+     "24n2657"
+    ]
+   },
+   {
+    "who_when": "Танос Плеврис, министр миграции",
+    "text": "Тайну разведки нужно защитить.",
+    "source_ids": [
+     "25n2129"
+    ]
+   },
+   {
+    "who_when": "Костас Цукалас, представитель ПАСОК",
+    "text": "Димитриадис «самообвинился», премьер должен уйти.",
+    "source_ids": [
+     "25n1243"
+    ]
+   }
+  ],
+  "watch": [
+   {
+    "label": "30 декабря",
+    "text": "Заседание правительства: избирательный закон и сроки выборов, ждут и слов Мицотакиса о прослушке.",
+    "source_ids": [
+     "26n1569"
+    ]
+   },
+   {
+    "label": "2 января",
+    "text": "Срок подписи Трампом закона о Восточном Средиземноморье.",
+    "source_ids": [
+     "26n1582"
+    ]
+   },
+   {
+    "label": "С 11 января",
+    "text": "Возобновляется работа парламента, возможен вотум недоверия.",
+    "source_ids": [
+     "24n2657"
+    ]
+   },
+   {
+    "label": "12 января",
+    "text": "Продолжение процесса по Predator.",
+    "source_ids": [
+     "27n446"
+    ]
+   }
+  ]
+ },
+ "links": {
+  "23n125": {
+   "id": "n125",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/politics/1325308/predator-trial-550-page-dossier-details-alleged-links-between-eyp-and-intellexa/",
+   "title": "Predator trial: 550-page dossier details alleged links between EYP and Intellexa",
+   "home": "",
+   "country": ""
+  },
+  "23n294": {
+   "id": "n294",
+   "name": "ERT News",
+   "url": "https://www.ertnews.gr/eidiseis/ypoklopes-katathetoun-simera-dimitriadis-kai-androulakis-sto-epikentro-o-fakelos-ton-555-selidon-tou-tal-ntilian/",
+   "title": "Υποκλοπές: Καταθέτουν σήμερα Δημητριάδης και Ανδρουλάκης – Στο επίκεντρο ο φάκελος των 555 σελίδων του Ταλ Ντίλιαν",
+   "home": "",
+   "country": ""
+  },
+  "24n1968": {
+   "id": "n1968",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/politics/1325353/predator-files-challenge-govt-account/",
+   "title": "Predator files challenge gov’t account",
+   "home": "",
+   "country": ""
+  },
+  "24n2151": {
+   "id": "n2151",
+   "name": "Protothema",
+   "url": "https://www.protothema.gr/politics/article/1931998/grigoris-dimitriadis-den-ekfovizomai-den-upohoro-i-axioprepeia-kai-oi-arhes-den-sullamvanodai/?utm_source=rss",
+   "title": "Αφέθηκε ελεύθερος ο Γρηγόρης Δημητριάδης: «Δεν εκφοβίζομαι, δεν υποχωρώ, η αξιοπρέπεια και οι αρχές δεν συλλαμβάνονται»",
+   "home": "",
+   "country": ""
+  },
+  "25n1773": {
+   "id": "n1773",
+   "name": "The Opinion",
+   "url": "https://www.theopinion.gr/reportaz/kokkini-grammi-gia-to-maximoy-i-ethniki-asfaleia-skliri-apantisi-stin-antipoliteysi/",
+   "title": "Κόκκινη γραμμή για το Μαξίμου η εθνική ασφάλεια – Σκληρή απάντηση στην αντιπολίτευση",
+   "home": "https://www.theopinion.gr",
+   "country": ""
+  },
+  "27n446": {
+   "id": "n446",
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/ellada/1537402/ypoklopes-i-dikaiosyni-kalei-toys-59-stohoys-toy-predator-poioi-kaloyntai-na-katathesoyn/",
+   "title": "Υποκλοπές: Αρχίζει η «παρέλαση» των 59 στη δίκη – Κίνδυνος ψευδορκίας για όσους επικαλεστούν… αμνησία",
+   "home": "",
+   "country": ""
+  },
+  "27n1918": {
+   "id": "n1918",
+   "name": "Documento",
+   "url": "https://www.documentonews.gr/article/ypoklopes-blechtikan-oi-grammes-sto-maximou-anadiploseis-kai-isorropies-tromou-apo-paniko-meta-ta-stoicheia/",
+   "title": "Υποκλοπές: Μπλέχτηκαν οι γραμμές στο Μαξίμου- Αναδιπλώσεις και ισορροπίες τρόμου από πανικό μετά τα στοιχεία",
+   "home": "",
+   "country": ""
+  },
+  "23n2051": {
+   "id": "n2051",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/politics/1325266/pasok-leader-says-plans-to-submit-no-confidence-motion/",
+   "title": "PASOK leader says plans to submit no confidence motion",
+   "home": "",
+   "country": ""
+  },
+  "24n2836": {
+   "id": "n2836",
+   "name": "Naftemporiki",
+   "url": "https://www.naftemporiki.gr/politics/2207618/ypoklopes-minysi-katathetei-o-syriza-ston-eisaggelea-toy-areioy-pagoy-gia-ti-diereynisi-tychon-poinikon-eythynon-toy-mitsotaki/?utm_source=rss&utm_medium=rss&utm_campaign=ypoklopes-minysi-katathetei-o-syriza-ston-eisaggelea-toy-areioy-pagoy-gia-ti-diereynisi-tychon-poinikon-eythynon-toy-mitsotaki",
+   "title": "Υποκλοπές: Μήνυση καταθέτει ο ΣΥΡΙΖΑ στον Εισαγγελέα του Αρείου Πάγου «για τη διερεύνηση τυχόν ποινικών ευθυνών του Μητσοτάκη»",
+   "home": "",
+   "country": ""
+  },
+  "27n2138": {
+   "id": "n2138",
+   "name": "Παραπολιτικά",
+   "url": "https://www.parapolitika.gr/politiki/article/1840308/eklogikos-nomos-dunata-sto-trapezi-to-plafon-5-to-senario-pou-vlepei-thetika-o-mitsotakis-kai-oi-deuteres-skepseis-gia-minuma-halaris-psifou-stis-protes-kalpes/",
+   "title": "Εκλογικός νόμος: Δυνατά στο τραπέζι το πλαφόν 5% - Το σενάριο που βλέπει θετικά ο Μητσοτάκης",
+   "home": "https://www.parapolitika.gr",
+   "country": ""
+  },
+  "26n437": {
+   "id": "n437",
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/politiki/1537327/eklogikos-nomos-sta-metra-tis-kyvernisis-mesa-ston-dekemvrio-oi-allages-ta-tria-senaria-poy-exetazontai/",
+   "title": "Η κυβέρνηση σχεδιάζει εκλογικό νόμο στα μέτρα της: Τα τρία σενάρια και η κοινοβουλευτική αριθμητική",
+   "home": "",
+   "country": ""
+  },
+  "26n1569": {
+   "id": "n1569",
+   "name": "HuffPost Greece",
+   "url": "https://www.huffingtonpost.gr/politiki/defteres-kalpes-me-kofti-mitsotakis-stis-30-dekemvriou/",
+   "title": "Δεύτερες Κάλπες με «κόφτη»; Ο γρίφος του 5% που λύνει ο Μητσοτάκης στις 30 Δεκεμβρίου",
+   "home": "https://www.huffingtonpost.gr",
+   "country": ""
+  },
+  "27n1694": {
+   "id": "n1694",
+   "name": "Ta Nea",
+   "url": "https://www.tanea.gr/2026/12/26/politics/ekprosopos-samara-einai-idi-ola-etoima-gia-to-neo-komma-den-tha-zitisei-apo-vouleytes-na-paradosoun-tis-edres-tous/",
+   "title": "Εκπρόσωπος Σαμαρά: «Είναι ήδη όλα έτοιμα» για το νέο κόμμα – Δεν θα ζητήσει από βουλευτές να παραδώσουν τις έδρες τους",
+   "home": "",
+   "country": ""
+  },
+  "21n1853": {
+   "id": "n1853",
+   "name": "Iefimerida",
+   "url": "https://www.iefimerida.gr/politiki/samaras-proanaggelia-neoy-kommatos-me-binteo-symbolismoi?utm_source=rss",
+   "title": "Σαμαράς: Προαναγγελία νέου κόμματος με βίντεο -Οι δύο κύκλοι και οι συμβολισμοί",
+   "home": "",
+   "country": ""
+  },
+  "27n1778": {
+   "id": "n1778",
+   "name": "ERT News",
+   "url": "https://www.ertnews.gr/eidiseis/ellada/politiki/nea-politiki-antiparathesi-kyvernisis-antipoliteysis-me-aformi-to-dilimma-statherotita-i-akyvernisia-pou-ethese-o-prothypourgos/",
+   "title": "Νέα πολιτική αντιπαράθεση κυβέρνησης – αντιπολίτευσης με αφορμή το δίλημμα «σταθερότητα ή ακυβερνησία» που έθεσε ο πρωθυπουργός",
+   "home": "",
+   "country": ""
+  },
+  "21n1382": {
+   "id": "n1382",
+   "name": "CNN.gr",
+   "url": "https://www.cnn.gr/politiki/story/568113/dimoskopiseis-fthora-tis-nd-alla-me-dipsifia-psalida-9-i-10-kommata-stin-epomeni-vouli",
+   "title": "Δημοσκοπήσεις: Φθορά της ΝΔ, αλλά με διψήφια «ψαλίδα» - 9 ή 10 κόμματα στην επόμενη Βουλή",
+   "home": "https://www.cnn.gr",
+   "country": ""
+  },
+  "27n601": {
+   "id": "n601",
+   "name": "Real.gr",
+   "url": "https://www.real.gr/kosmos/arthro/s-400-i-tourkia-epimenei-oti-archise-i-metafora-tous-diapsevdei-katigorimatika-i-indonisia-oti-tha-tous-parei-984173-984173/",
+   "title": "S-400: Η Τουρκία επιμένει ότι άρχισε η μεταφορά τους – Διαψεύδει κατηγορηματικά η Ινδονησία ότι θα τους πάρει",
+   "home": "",
+   "country": ""
+  },
+  "22n2313": {
+   "id": "n2313",
+   "name": "enikos",
+   "url": "https://www.enikos.gr/international/erntogan-exairetika-thetikes-oi-diloseis-trab-gia-ta-f-35-proeidopoiiseis-pros-tin-ee-gia-to-made-in-eu/2696177/",
+   "title": "Ερντογάν: «Εξαιρετικά θετικές οι δηλώσεις Τραμπ για τα F-35» – Προειδοποιήσεις προς την ΕΕ για το «Made in EU»",
+   "home": "",
+   "country": ""
+  },
+  "26n117": {
+   "id": "n117",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/politics/foreign-policy/1325557/turkey-to-begin-transfer-of-s-400s-to-indonesia-in-coming-hours-sources-say/",
+   "title": "Turkey to begin transfer of S-400s to Indonesia in coming hours, sources say",
+   "home": "",
+   "country": ""
+  },
+  "26n161": {
+   "id": "n161",
+   "name": "To Vima English",
+   "url": "https://www.tovima.com/politics/reports-turkey-begins-process-to-relinquish-russian-s-400s/",
+   "title": "Reports: Turkey Begins Process to Relinquish Russian S-400s",
+   "home": "",
+   "country": ""
+  },
+  "27n330": {
+   "id": "n330",
+   "name": "Protothema",
+   "url": "https://www.protothema.gr/world/article/1933372/epimenei-to-cnn-turk-ololirothike-i-proti-fasi-tis-metaforas-ton-tourkikon-s-400-stin-indonisia/?utm_source=rss",
+   "title": "Επιμένει το CNN Turk: Υποστηρίζει ότι ολοκληρώθηκε η πρώτη φάση της μεταφοράς των τουρκικών S-400 στην Ινδονησία",
+   "home": "",
+   "country": ""
+  },
+  "26n333": {
+   "id": "n333",
+   "name": "Protothema",
+   "url": "https://www.protothema.gr/world/article/1933006/thriler-me-tous-tourkikous-s-400-to-upourgeio-amunas-tis-indonisias-diapseudei-tin-paralavi-tous/?utm_source=rss",
+   "title": "Η Ινδονησία διαψεύδει ότι παίρνει τους S-400 από την Τουρκία, «δεν υπάρχει ούτε σχεδιασμός για την απόκτησή τους» λέει το υπ. Άμυνας",
+   "home": "",
+   "country": ""
+  },
+  "27n534": {
+   "id": "n534",
+   "name": "Skai",
+   "url": "https://www.skai.gr/news/world/tourkia-ta-epomena-vimata-gia-tin-arsi-ton-kyroseon-caatsa-kai-tin-epistrofi-sta-f-35",
+   "title": "Η Τουρκία λέει ότι ολοκληρώθηκε το πρώτο στάδιο για την αποστολή των S-400 στην Ινδονησία",
+   "home": "",
+   "country": ""
+  },
+  "22n2158": {
+   "id": "n2158",
+   "name": "ERT News",
+   "url": "https://www.ertnews.gr/eidiseis/synexizontai-oi-metanasteytikes-roes-toulaxiston-920-metanastes-se-kriti-kai-gaydo-to-teleytaio-diimero/",
+   "title": "Συνεχίζονται οι μεταναστευτικές ροές: Τουλάχιστον 920 μετανάστες σε Κρήτη και Γαύδο το τελευταίο διήμερο",
+   "home": "",
+   "country": ""
+  },
+  "26n569": {
+   "id": "n569",
+   "name": "Skai",
+   "url": "https://www.skai.gr/news/greece/irakleio-783-metanastes-pernoun-ta-xristougenna-sto-karnagio-i-allileggyi-ton-politon",
+   "title": "Ηράκλειο: Χριστούγεννα στη βροχή και το κρύο για 783 μετανάστες – Έκκληση Καλοκαιρινού για εφεδρική δομή εκτός Δήμου",
+   "home": "",
+   "country": ""
+  },
+  "27n2018": {
+   "id": "n2018",
+   "name": "enikos",
+   "url": "https://www.enikos.gr/society/christougenniatiko-drama-stin-ierapetra-enas-nekros-kai-69-exantlimenoi-metanastes-meta-apo-5-imeres-sti-thalassotarachi/2698339/",
+   "title": "Χριστουγεννιάτικο δράμα στην Ιεράπετρα: Ένας νεκρός και 69 εξαντλημένοι μετανάστες μετά από 5 ημέρες στη θαλασσοταραχή",
+   "home": "",
+   "country": ""
+  },
+  "27n578": {
+   "id": "n578",
+   "name": "Greek Reporter",
+   "url": "https://greekreporter.com/2026/12/26/crete-migrant-boat-rescue-christmas/",
+   "title": "One Dead, 69 Rescued From Migrant Boat Off Crete on Christmas",
+   "home": "",
+   "country": ""
+  },
+  "x1": {
+   "id": "x1",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/12/27/society/kriti-treis-nekroi-metanastes-kai-45-diasothentes-anoixta-tis-ierapetras/"
+  },
+  "24n967": {
+   "id": "n967",
+   "name": "TRT Haber",
+   "url": "https://www.trthaber.com/haber/dunya/yunanistanda-son-8-yilin-en-buyuk-grip-salgini-yasaniyor-967627.html",
+   "title": "Yunanistan'da son 8 yılın en büyük grip salgını yaşanıyor",
+   "home": "https://www.trthaber.com",
+   "country": "Турция"
+  },
+  "26n257": {
+   "id": "n257",
+   "name": "Naftemporiki",
+   "url": "https://www.naftemporiki.gr/society/2208312/sti-meggeni-didymis-epidimias-gripis-kai-koronoioy-ta-nosokomeia-me-megali-ayxisi-kroysmaton/?utm_source=rss&utm_medium=rss&utm_campaign=sti-meggeni-didymis-epidimias-gripis-kai-koronoioy-ta-nosokomeia-me-megali-ayxisi-kroysmaton",
+   "title": "Στη μέγγενη δίδυμης «επιδημίας» γρίπης και κορωνοϊού τα νοσοκομεία με μεγάλη αύξηση κρουσμάτων",
+   "home": "",
+   "country": ""
+  },
+  "27n2218": {
+   "id": "n2218",
+   "name": "ERT News",
+   "url": "https://www.ertnews.gr/eidiseis/ellada/ayksanetai-i-piesi-sto-esy-apo-ti-gripi-kai-ton-koronoio-ypertriplasiastikan-oi-nosileies-pentaplasiastikan-oi-eisagoges-se-meth/",
+   "title": "Αυξάνεται η πίεση στο ΕΣΥ από τη γρίπη και τον κορονοϊό – Υπερτριπλασιάστηκαν οι νοσηλείες, πενταπλασιάστηκαν οι εισαγωγές σε ΜΕΘ",
+   "home": "",
+   "country": ""
+  },
+  "27n1178": {
+   "id": "n1178",
+   "name": "Παραπολιτικά",
+   "url": "https://www.parapolitika.gr/politiki/article/1840339/proeidopoiisi-georgiadi-gia-ti-dipli-epidimia-gripis-kai-koronoiou-ehoun-gemisei-ta-nosokomeia-oi-sustaseis-stis-eupatheis-omades/",
+   "title": "Προειδοποίηση Γεωργιάδη για τη διπλή επιδημία γρίπης και κορωνοϊού: \"Έχουν γεμίσει τα νοσοκομεία\" - Οι συστάσεις στις ευπαθείς ομάδες",
+   "home": "https://www.parapolitika.gr",
+   "country": ""
+  },
+  "27n2037": {
+   "id": "n2037",
+   "name": "Greek City Times",
+   "url": "https://greekcitytimes.com/2026/12/26/greece-2027-wage-pension-tax-relief-calendar/",
+   "title": "Greece Rolls Out €4 Billion 2027 Wage, Pension and Tax Relief Calendar",
+   "home": "",
+   "country": ""
+  },
+  "26n145": {
+   "id": "n145",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/12/25/finance/2027-poioi-kerdizoun-eos-kai-enan-epipleon-mistho-oles-oi-ayksiseis-kai-oi-foroelafrynseis/",
+   "title": "2027: Ποιοι κερδίζουν έως και έναν επιπλέον μισθό – Όλες οι αυξήσεις και οι φοροελαφρύνσεις",
+   "home": "",
+   "country": ""
+  },
+  "26n1609": {
+   "id": "n1609",
+   "name": "HuffPost Greece",
+   "url": "https://www.huffingtonpost.gr/ikonomia/metra-2027-misthoi-syntaxeis-foroi/",
+   "title": "Μέτρα 2027: Τι αλλάζει σε μισθούς, συντάξεις και φόρους",
+   "home": "https://www.huffingtonpost.gr",
+   "country": ""
+  },
+  "25n889": {
+   "id": "n889",
+   "name": "The Brussels Times",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNdThVM3BiYThLc3V2RTA3Z1ZyeHlXTzhPbUtnY2hCcFcyWi1hVkdZNDQ2R3V2NHNNbGlCRGhMQnB5SlZZYkZZRUVWQnlhQkl3dTdaNjJUa1JSQUZOVzdKbV8yZWMyM19aUmc4TmZsLTBQT29GZmIwdThTUXJoVkdzWUFYVVFiYUpYSU9yUDdaV0hUN0tOWmhaMjBqOGg4YnJRV1ZCcmNGVjU5UnJI?oc=5",
+   "title": "Greece reaches 100% of EU recovery funding with a final €11.32b payment",
+   "home": "https://www.brusselstimes.com",
+   "country": ""
+  },
+  "21n1990": {
+   "id": "n1990",
+   "name": "Greek City Times",
+   "url": "https://greekcitytimes.com/2026/12/20/yiannis-loverdos-deputy-foreign-minister-dies/",
+   "title": "Deputy Foreign Minister Yiannis Loverdos Dies Suddenly at 67",
+   "home": "",
+   "country": ""
+  },
+  "24n2937": {
+   "id": "n2937",
+   "name": "enikos",
+   "url": "https://www.enikos.gr/society/kairos-ischyres-kataigides-sti-dytiki-attiki-plimmyrika-fainomena-stin-palaia-ethniki-odo-elefsinas-thivas/2697273/",
+   "title": "Καιρός: Ισχυρές καταιγίδες στη Δυτική Αττική – Πλημμυρικά φαινόμενα στην παλαιά Εθνική Οδό Ελευσίνας – Θήβας",
+   "home": "",
+   "country": ""
+  },
+  "27n1821": {
+   "id": "n1821",
+   "name": "Protothema",
+   "url": "https://www.protothema.gr/greece/article/1933186/i-kakokairia-dokimazei-xana-tin-euvoia-apokleismeno-to-voreio-tmima-tou-nisiou-proliptika-sto-madoudi-i-purosvestiki/?utm_source=rss",
+   "title": "Σαρώνει η κακοκαιρία την Εύβοια: Υπερχείλισαν ποτάμια και πλημμύρισαν σπίτια, χωρίς νερό το νοσοκομείο και το στρατόπεδο Κύμης",
+   "home": "",
+   "country": ""
+  },
+  "x2": {
+   "id": "x2",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/12/27/society/kakokairia-stin-kriti-i-thalassa-vgike-sti-steria-sta-xania-katolisthiseis-kai-plimmyres/"
+  },
+  "27n403": {
+   "id": "n403",
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/politiki/1538132/xafnikos-thanatos-se-kentra-filoxenias-anilikon-prosfygon-sto-dromo-240-paidia-orgi-apo-tin-e-akrita/",
+   "title": "«Ξαφνικός θάνατος» σε κέντρα φιλοξενίας ανήλικων προσφύγων, στο δρόμο 240 παιδιά – Οργή από την Ε. Ακρίτα",
+   "home": "",
+   "country": ""
+  },
+  "25n2741": {
+   "id": "n2741",
+   "name": "Hellas Journal",
+   "url": "https://hellasjournal.com/2026/12/kyvernoepithesi-me-chrisi-technitis-noimosynis-sto-systima-dias-mikris-ektasis-diarroi-prosopikon-dedomenon-den-epireastikan-oi-synallages/",
+   "title": "Κυβερνοεπίθεση με χρήση τεχνητής νοημοσύνης στο σύστημα ΔΙΑΣ: «Μικρής έκτασης διαρροή προσωπικών δεδομένων»… Δεν επηρεάστηκαν οι συναλλαγές",
+   "home": "",
+   "country": ""
+  },
+  "26n828": {
+   "id": "n828",
+   "name": "US Muslims",
+   "url": "https://www.usmuslims.com/greek-firm-helleniq-energy-acquires-exxonmobils-stake-in-crete-offshore-block-389401h.htm",
+   "title": "Greek firm HelleniQ Energy acquires ExxonMobil’s stake in Crete offshore block",
+   "home": "https://www.usmuslims.com",
+   "country": ""
+  },
+  "26n1553": {
+   "id": "n1553",
+   "name": "Εφημερίδα ΠΡΙΝ",
+   "url": "https://prin.gr/2026/12/apergia_limenergates_cosco-5/",
+   "title": "Λιμενεργάτες Πειραιά: Απεργία κόντρα στον αυταρχισμό της COSCO",
+   "home": "https://prin.gr",
+   "country": ""
+  },
+  "23n1837": {
+   "id": "n1837",
+   "name": "902",
+   "url": "https://www.902.gr/eidisi/ergatiki-taxi/435619/limenergates-stis-provlites-ii-kai-iii-toy-peiraia-apergoyn-katholika",
+   "title": "Λιμενεργάτες στις προβλήτες ΙΙ και ΙΙΙ του Πειραιά: Απεργούν καθολικά για την ικανοποίηση των διεκδικήσεών τους - Σπάνε στην πράξη την τρομοκρατία (ΦΩΤΟ)",
+   "home": "https://www.902.gr",
+   "country": ""
+  },
+  "22n2050": {
+   "id": "n2050",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/news/1325102/attica-pharmacists-stage-24-hour-strike-over-proposed-online-drug-sales/",
+   "title": "Attica pharmacists stage 24-hour strike over proposed online drug sales",
+   "home": "",
+   "country": ""
+  },
+  "27n1509": {
+   "id": "n1509",
+   "name": "zarpanews.gr",
+   "url": "https://www.zarpanews.gr/dimoskopisi-alco-poioi-xechorisan-to-2026-se-politiki-athlitismo-kai-politismo-ti-perimenoyn-oi-polites-apo-to-2027/",
+   "title": "Δημοσκόπηση ALCO: Ποιοι ξεχώρισαν το 2026 σε πολιτική, αθλητισμό και πολιτισμό – Τι περιμένουν οι πολίτες από το 2027",
+   "home": "https://www.zarpanews.gr",
+   "country": ""
+  },
+  "25n2666": {
+   "id": "n2666",
+   "name": "The TOC",
+   "url": "https://www.thetoc.gr/politiki/article/631671-dimoskopisi-pulse/",
+   "title": "Δημοσκόπηση Pulse: Ακρίβεια και διαφθορά 'πληγώνουν' τη ΝΔ - Τι είδους κυβέρνηση θέλουν οι ψηφοφόροι",
+   "home": "https://www.thetoc.gr",
+   "country": ""
+  },
+  "23n1737": {
+   "id": "n1737",
+   "name": "ProtoThema",
+   "url": "https://www.protothema.gr/politics/article/1931143/dimoskopisi-interview-sto-295-i-nd-stin-ektimisi-psifou-sto-12-i-diafora-tis-deuteris-elas-apo-to-trito-pasok/",
+   "title": "Δημοσκόπηση Interview: Στο 29,5% η ΝΔ στην εκτίμηση ψήφου, στο 16,7 η ΕΛΑΣ, στο 15,5% το ΠΑΣΟΚ",
+   "home": "https://www.protothema.gr",
+   "country": ""
+  },
+  "22n1807": {
+   "id": "n1807",
+   "name": "The TOC",
+   "url": "https://www.thetoc.gr/politiki/article/dimoskopisi-realpolls-apoleies-gia-ti-nd-pou-kineitai-pleon-kato-tou-30-mikri-anodos-tis-elas-xanei-edafos-to-pasok/",
+   "title": "Δημοσκόπηση RealPolls: Απώλειες για τη ΝΔ που κινείται πλέον κάτω του 30%, μικρή άνοδος της ΕΛΑΣ, χάνει έδαφος το ΠΑΣΟΚ",
+   "home": "https://www.thetoc.gr",
+   "country": ""
+  },
+  "23n1752": {
+   "id": "n1752",
+   "name": "PowerGame",
+   "url": "https://www.powergame.gr/politiki/1474685/dimoskopisi-interview-sto-269-i-nd-pos-katanemontai-oi-edres-sti-vouli/",
+   "title": "Δημοσκόπηση Interview: Στο 26,9% η ΝΔ – Πώς κατανέμονται οι έδρες στη Βουλή",
+   "home": "https://www.powergame.gr",
+   "country": ""
+  },
+  "24n1725": {
+   "id": "n1725",
+   "name": "Sofokleous10.gr",
+   "url": "https://sofokleous10.gr/2026/12/23/%CE%B4%CE%B7%CE%BC%CE%BF%CF%83%CE%BA%CF%8C%CF%80%CE%B7%CF%83%CE%B7-interview-%CF%83%CF%84%CE%BF-295-%CE%B7-%CE%BD%CE%B4-%CF%83%CF%84%CE%B7%CE%BD-%CE%B5%CE%BA%CF%84%CE%AF%CE%BC%CE%B7%CF%83%CE%B7/",
+   "title": "Δημοσκόπηση Interview: Στο 29,5% η ΝΔ στην εκτίμηση ψήφου -Μάχη ΕΛΑΣ και ΠΑΣΟΚ για τη 2η θέση",
+   "home": "https://sofokleous10.gr",
+   "country": ""
+  },
+  "23n371": {
+   "id": "n371",
+   "name": "Protothema",
+   "url": "https://www.protothema.gr/politics/article/1931515/diakommatiki-stirixi-tou-kogresou-sti-stratigiki-anavathmisi-tis-anatolikis-mesogeiou/?utm_source=rss",
+   "title": "Διακομματική στήριξη του Κογκρέσου στη στρατηγική αναβάθμιση της Ανατολικής Μεσογείου: Στο επίκεντρο Ελλάδα, Κύπρος και Ισραήλ",
+   "home": "",
+   "country": ""
+  },
+  "26n1582": {
+   "id": "n1582",
+   "name": "HuffPost Greece",
+   "url": "https://www.huffingtonpost.gr/diethnes/sto-grafeio-tou-trab-to-nomoschedio-gia-tin-anatoliki-mesogeio-ti-provlepei-gia-ellada-kai-kypro/",
+   "title": "Στο γραφείο του Τραμπ το νομοσχέδιο για την Ανατολική Μεσόγειο: Τι προβλέπει για Ελλάδα και Κύπρο",
+   "home": "https://www.huffingtonpost.gr",
+   "country": ""
+  },
+  "26n852": {
+   "id": "n852",
+   "name": "tovima.com",
+   "url": "https://www.tovima.com/politics/the-east-med-gateway-act-backstory-and-trumps-significance/",
+   "title": "The East Med Gateway Act: Backstory and Trump’s Significance",
+   "home": "https://www.tovima.com",
+   "country": ""
+  },
+  "27n1665": {
+   "id": "n1665",
+   "name": "Greek City Times",
+   "url": "https://greekcitytimes.com/2026/12/26/robin-brooks-accuses-greek-shipowners-russia-shadow-fleet/",
+   "title": "Economist Robin Brooks Again Accuses Greek Shipowners of Building Russia’s Shadow Fleet",
+   "home": "",
+   "country": ""
+  },
+  "26n717": {
+   "id": "n717",
+   "name": "Greek City Times",
+   "url": "https://greekcitytimes.com/2026/12/26/robin-brooks-accuses-greek-shipowners-russia-shadow-fleet/",
+   "title": "Economist Robin Brooks Again Accuses Greek Shipowners of Building Russia’s Shadow Fleet",
+   "home": "",
+   "country": ""
+  },
+  "23n929": {
+   "id": "n929",
+   "name": "Афинские Новости",
+   "url": "https://rua.gr/news/gospol/81140-zakharova-napomnila-germanii-o-neoplachennykh-dolgakh-pered-gretsiej",
+   "title": "Захарова напомнила Германии о неоплаченных долгах перед Грецией",
+   "home": "https://rua.gr",
+   "country": ""
+  },
+  "27n913": {
+   "id": "n913",
+   "name": "Hürriyet",
+   "url": "https://www.hurriyet.com.tr/dunya/yunanistandan-turkiye-mesaji-dostluk-eli-uzatiyoruz-43427988",
+   "title": "Yunanistan'dan Türkiye mesajı! 'Dostluk eli uzatıyoruz'",
+   "home": "https://www.hurriyet.com.tr",
+   "country": "Турция"
+  },
+  "27n985": {
+   "id": "n985",
+   "name": "AKŞAM",
+   "url": "https://www.aksam.com.tr/dunya/atinadan-turkiyeye-yeni-yil-mesaji-buyuk-komsumuza-dostluk-eli-uzatiyoruz/haber-1725586",
+   "title": "Atina'dan Türkiye'ye yeni yıl mesajı: Büyük komşumuza dostluk eli uzatıyoruz",
+   "home": "https://www.aksam.com.tr",
+   "country": "Турция"
+  },
+  "27n1238": {
+   "id": "n1238",
+   "name": "ΠΟΛΙΤΗΣ",
+   "url": "https://www.politis.com.cy/politis-news/politiki/1089413/simfonia-ctp-tdp-ghia-skhimatismo-neas-kivernisis-sta-katekhomena",
+   "title": "Νέα «πρωθυπουργός» στα κατεχόμενα η Ιντζιρλί: Με σύνθημα τη συναίνεση η νέα «κυβέρνηση» - Συμφώνησαν CTP και TDP",
+   "home": "https://www.politis.com.cy",
+   "country": ""
+  },
+  "27n1294": {
+   "id": "n1294",
+   "name": "Turkish Minute",
+   "url": "https://turkishminute.com/2026/12/26/pro-unification-parties-agree-to-form-government-in-northern-cyprus/",
+   "title": "Pro-unification parties agree to form government in northern Cyprus",
+   "home": "https://turkishminute.com",
+   "country": "Турция"
+  },
+  "24n2657": {
+   "id": "n2657",
+   "name": "Παραπολιτικά",
+   "url": "https://www.parapolitika.gr/politiki/article/1839376/o-androulakis-zugizei-ton-hrono-tis-protasis-duspistias-se-duo-metopa-organonei-tin-adepithesi-tou-pasok/",
+   "title": "Ο Ανδρουλάκης ζυγίζει τον χρόνο της πρότασης δυσπιστίας - Σε δύο μέτωπα οργανώνει την αντεπίθεση του ΠΑΣΟΚ",
+   "home": "https://www.parapolitika.gr",
+   "country": ""
+  },
+  "25n2129": {
+   "id": "n2129",
+   "name": "Protothema",
+   "url": "https://www.protothema.gr/politics/article/1932417/pleuris-gia-upoklopes-na-prostateutei-to-aporrito-tis-eup-vlepoume-dikigorous-na-kanoun-live-streaming-ti-diki/?utm_source=rss",
+   "title": "Πλεύρης για υποκλοπές: Να προστατευτεί το απόρρητο της ΕΥΠ, βλέπουμε δικηγόρους να κάνουν live streaming τη δίκη",
+   "home": "",
+   "country": ""
+  },
+  "25n1243": {
+   "id": "n1243",
+   "name": "Παραπολιτικά",
+   "url": "https://www.parapolitika.gr/politiki/article/1839992/tsoukalas-gia-upoklopes-o-dimitriadis-autoenohopoiithike-i-epiklisi-tou-aporritou-den-ton-afora-video/",
+   "title": "Τσουκαλάς για υποκλοπές: \"Ο Δημητριάδης αυτοενοχοποιήθηκε - Η επίκληση του απορρήτου δεν τον αφορά\" (Βίντεο)",
+   "home": "https://www.parapolitika.gr",
+   "country": ""
+  },
+  "23n414": {
+   "id": "n414",
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/ellada/1536238/kriti-metanastes-975-afixeis-katagrafikan-mesa-se-ena-24oro/",
+   "title": "Κρήτη – μετανάστες: 975 αφίξεις καταγράφηκαν μέσα σε ένα 24ωρο",
+   "home": "",
+   "country": ""
+  },
+  "24n224": {
+   "id": "n224",
+   "name": "Ta Nea",
+   "url": "https://www.tanea.gr/2026/12/23/greece/kriti-asfyksia-stous-xorous-filoksenias-me-2-605-metanastes-pente-nees-afikseis-se-ena-24oro-kai-olonyxties-epixeiriseis-diasosis/",
+   "title": "Κρήτη: «Ασφυξία» στους χώρους φιλοξενίας με 2.605 μετανάστες – Πέντε νέες αφίξεις σε ένα 24ωρο και ολονύχτιες επιχειρήσεις διάσωσης",
+   "home": "",
+   "country": ""
+  },
+  "25n2197": {
+   "id": "n2197",
+   "name": "Iefimerida",
+   "url": "https://www.iefimerida.gr/ellada/eody-ayxisi-eisagogon-nosokomeia-logo-gripis-covid?utm_source=rss",
+   "title": "ΕΟΔΥ: Απότομη αύξηση των εισαγωγών στα νοσοκομεία λόγω γρίπης και Covid - 33 θάνατοι την τελευταία εβδομάδα",
+   "home": "",
+   "country": ""
+  },
+  "21n157": {
+   "id": "n157",
+   "name": "To Vima English",
+   "url": "https://www.tovima.com/politics/mitsotakis-previews-2027-tax-cuts-wage-and-pension-increases/",
+   "title": "Mitsotakis Previews 2027 Tax Cuts, Wage and Pension Increases",
+   "home": "",
+   "country": ""
+  },
+  "22n2063": {
+   "id": "n2063",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/12/21/society/kypseli-orgi-gia-tin-elliniko-metro-parousiazei-to-porisma-mair-miamisi-ora-prin-ti-synantisi-me-tous-katoikous/",
+   "title": "Κυψέλη: Οργή για την Ελληνικό Μετρό – Παρουσιάζει το πόρισμα Mair μιάμιση ώρα πριν τη συνάντηση με τους κατοίκους",
+   "home": "",
+   "country": ""
+  },
+  "23n424": {
+   "id": "n424",
+   "name": "Efsyn",
+   "url": "https://www.efsyn.gr/ellada/1536196/apogoiteymenos-o-haris-doykas-kypseli-ora-miden-o-lordos-irthe-emeis-fygame-apragoi/",
+   "title": "Απογοητευμένος ο Χάρης Δούκας: «Κυψέλη ώρα μηδέν – Ο Λόρδος ήρθε, εμείς φύγαμε άπραγοι»",
+   "home": "",
+   "country": ""
+  },
+  "27n18": {
+   "id": "n18",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/politics/564674908/anatomia-mias-foyskas/",
+   "title": "Ανατομία μιας φούσκας",
+   "home": "",
+   "country": ""
+  },
+  "21n1420": {
+   "id": "n1420",
+   "name": "myreview.gr",
+   "url": "https://myreview.gr/nea/politiki/%CE%B4%CE%B7%CE%BC%CE%BF%CF%83%CE%BA%CF%8C%CF%80%CE%B7%CF%83%CE%B7-pulse-%CF%83%CF%84%CE%BF-285-%CE%B7-%CE%BD%CE%B4-%CE%BC%CE%B5-%CE%B1%CF%80%CF%8E%CE%BB%CE%B5%CE%B9%CE%B5%CF%82-%CE%B5/",
+   "title": "Δημοσκόπηση Pulse: Στο 28,5% η ΝΔ με απώλειες – Εκλογές στις αρχές του 2027 θέλει ένας στους δύο",
+   "home": "https://myreview.gr",
+   "country": ""
+  },
+  "23n497": {
+   "id": "n497",
+   "name": "Iefimerida",
+   "url": "https://www.iefimerida.gr/kosmos/synantisi-tramp-kai-aizenkot-sto-mar-lagko?utm_source=rss",
+   "title": "Συνάντηση Τραμπ και Άιζενκοτ στο Μαρ-α-Λάγκο: Ιράν, Γάζα και τουρκικά F-35 στο τραπέζι",
+   "home": "",
+   "country": ""
+  },
+  "22n2080": {
+   "id": "n2080",
+   "name": "in.gr",
+   "url": "https://www.in.gr/2026/12/21/world/synantisi-tramp-aizenkot-o-israilinos-prothypourgos-thelei-na-deiksei-oti-einai-to-katallilo-eidos-symmaxou/",
+   "title": "Συνάντηση Τραμπ-Άιζενκοτ: Ο Ισραηλινός πρωθυπουργός θέλει να δείξει ότι είναι το κατάλληλο είδος συμμάχου",
+   "home": "",
+   "country": ""
+  },
+  "27n133": {
+   "id": "n133",
+   "name": "To Vima",
+   "url": "https://www.tovima.gr/2026/12/26/world/rosiki-epithesi-me-pyraylous-sto-kievo-meta-ti-liksi-tis-xristougenniatikis-ekexeirias/",
+   "title": "Ρωσική επίθεση με πυραύλους στο Κίεβο μετά τη λήξη της χριστουγεννιάτικης εκεχειρίας",
+   "home": "",
+   "country": ""
+  },
+  "27n197": {
+   "id": "n197",
+   "name": "Ta Nea",
+   "url": "https://www.tanea.gr/2026/12/26/greece/oukrania-neo-rosiko-sfyrokopima-meta-ti-xristougenniatiki-ekexeiria-xoris-thermansi-3-000-katoikies-nekroi-kai-traymaties/",
+   "title": "Ουκρανία: Νέο ρωσικό σφυροκόπημα μετά τη χριστουγεννιάτικη εκεχειρία – Χωρίς θέρμανση 3.000 κατοικίες, νεκροί και τραυματίες",
+   "home": "",
+   "country": ""
+  },
+  "22n2125": {
+   "id": "n2125",
+   "name": "Naftemporiki",
+   "url": "https://www.naftemporiki.gr/finance/world/2206432/erntogan-i-toyrkia-tha-prochorisei-se-antipoina-gia-to-made-in-europe/?utm_source=rss&utm_medium=rss&utm_campaign=erntogan-i-toyrkia-tha-prochorisei-se-antipoina-gia-to-made-in-europe",
+   "title": "Ερντογάν: Η Τουρκία θα προχωρήσει σε αντίποινα για το «Made in Europe»",
+   "home": "",
+   "country": ""
+  },
+  "27n2092": {
+   "id": "n2092",
+   "name": "tovima.com",
+   "url": "https://www.tovima.com/world/turkey-officially-enters-race-for-un-secretary-general-raising-tensions-with-greece-and-cyprus/",
+   "title": "Turkey Officially Enters Race for UN Secretary-General, Raising Tensions With Greece and Cyprus",
+   "home": "https://www.tovima.com",
+   "country": ""
+  },
+  "23n116": {
+   "id": "n116",
+   "name": "eKathimerini",
+   "url": "https://www.ekathimerini.com/politics/foreign-policy/1325322/mitsotakis-meets-saudi-defense-minister-condemns-attacks-on-kingdom/",
+   "title": "Mitsotakis meets Saudi defense minister, condemns attacks on kingdom",
+   "home": "",
+   "country": ""
+  },
+  "24n2458": {
+   "id": "n2458",
+   "name": "Hellas Journal",
+   "url": "https://hellasjournal.com/2026/12/exi-paremvaseis-gia-afxisi-apodochon-stis-enoples-dynameis-1163-ekat-evro-epistrefoun-sta-stelechi-voucher-1-008-evro-kai-spitia-gia-pliromata-tou-stolou-analytika-to-paketo-dendia-pinakes/",
+   "title": "Έξι παρεμβάσεις για αύξηση αποδοχών στις Ένοπλες Δυνάμεις, 116,3 εκατ. ευρώ επιστρέφουν στα στελέχη: Voucher 1.008 ευρώ και σπίτια για πληρώματα του Στόλου, αναλυτικά το πακέτο Δένδια [πίνακες[",
+   "home": "",
+   "country": ""
+  },
+  "25n2750": {
+   "id": "n2750",
+   "name": "Hellas Journal",
+   "url": "https://hellasjournal.com/2026/12/to-christougenniatiko-doro-tou-trab-stin-evropi-ypegrapse-nomoschedio-gia-feta-kai-parmezana-made-in-usa-afinei-eleftheres-onomasies-tyrion-pou-prostatevonta/",
+   "title": "Το χριστουγεννιάτικο… «δώρο» του Τραμπ στην Ευρώπη: Υπέγραψε νομοσχέδιο για φέτα και παρμεζάνα made in USA… Αφήνει ελεύθερες ονομασίες τυριών που προστατεύονται από την Ε.Ε.",
+   "home": "",
+   "country": ""
+  },
+  "23n2208": {
+   "id": "n2208",
+   "name": "Protothema",
+   "url": "https://www.protothema.gr/world/article/1931434/sto-stohastro-kai-ploia-metaforas-lng-sti-mesi-anatoli-plirofories-gia-pligma-se-ploio-ellinikon-sumferodon/?utm_source=rss",
+   "title": "Στο στόχαστρο και πλοία μεταφοράς LNG στη Μέση Ανατολή: Πληροφορίες για πλήγμα σε πλοίο ελληνικών συμφερόντων",
+   "home": "",
+   "country": ""
+  },
+  "25n94": {
+   "id": "n94",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/world/564676480/persikos-kolpos-pligmata-kai-traymaties-se-dyo-tanker-anoikta-toy-oman/",
+   "title": "Περσικός Κόλπος: Πλήγματα και τραυματίες σε δύο τάνκερ ανοικτά του Ομάν",
+   "home": "",
+   "country": ""
+  },
+  "21n1600": {
+   "id": "n1600",
+   "name": "Kathimerini",
+   "url": "https://www.kathimerini.gr/culture/564666955/pethane-o-psarantonis/",
+   "title": "Πέθανε ο Ψαραντώνης",
+   "home": "",
+   "country": ""
+  }
+ }
+}
