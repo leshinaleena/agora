@@ -113,10 +113,63 @@ def past_topics(days: list[dict]) -> list[str]:
     return out
 
 
+# Страны и премьер есть почти в каждом заголовке: по ним одним сюжеты не считаем одинаковыми
+# (26.12 заявление Дендиаса на Косе отброшено как повтор «Турция и Греция: S-400, Ирак и F-35»).
+COMMON_PREFIXES = ("грец", "греч", "грек", "турц", "турец", "кипр", "росси", "мицот", "афин")
+
+
+def _rare(text: str) -> set[str]:
+    return {w for w in _words(text) if not w.startswith(COMMON_PREFIXES)}
+
+
 def seen_before(title: str, topics: list[str]) -> str:
     """Самый похожий прошлый сюжет, если он тот же; иначе пустая строка."""
-    best = max(topics, key=lambda t: similarity(title, t), default="")
-    return best if best and similarity(title, best) >= REPEAT_SIM else ""
+    mine = _rare(title)
+
+    def same(t: str) -> bool:
+        other = _rare(t)
+        need = min(2, len(mine), len(other))  # хотя бы два своих слова, если они есть
+        return need > 0 and len(mine & other) >= need and similarity(title, t) >= REPEAT_SIM
+
+    return max((t for t in topics if same(t)), key=lambda t: similarity(title, t), default="")
+
+
+OLD_DAYS = 5  # событие старше — точно старое; свежее, о котором мы не писали, решает автор сводки
+
+
+def too_old(event_date: str, today: dt.date) -> bool:
+    try:
+        return (today - dt.date.fromisoformat(event_date)).days > OLD_DAYS
+    except ValueError:  # дата не ясна — это ещё не значит, что событие старое
+        return False
+
+
+def closest(title: str, topics: list[str], n: int = 3) -> list[str]:
+    """Самые похожие прошлые сюжеты: по ним автор сводки решает, писали ли мы уже об этом."""
+    near = [t for t in dict.fromkeys(topics) if similarity(title, t) >= 0.25]
+    return sorted(near, key=lambda t: -similarity(title, t))[:n]
+
+
+def later_update(chosen: list, items: list):
+    """Самая поздняя заметка о том же событии, вышедшая заметно позже выбранных. Бесплатно.
+    26.12 взяли три дневные заметки «спасли 65», а вечерние с уточнением «69» остались в списке."""
+    if not chosen:
+        return None
+    newest = max(it.published for it in chosen)
+    keys = [feeds._title_key(it.title) for it in chosen]
+    later = []
+    for it in items:
+        if it.extra.get("signal") or it.published < newest + 2 * 3600:
+            continue
+        key = feeds._title_key(it.title)
+        if any(len(key & k) >= 3 and len(key & k) >= 0.5 * min(len(key), len(k)) for k in keys):
+            later.append(it)
+    # Страницы Google News не всегда открываются — сначала берём обычные издания
+    return max(later, key=lambda it: (not it.via, it.published), default=None)
+
+
+def stamp_of(it) -> str:
+    return dt.datetime.fromtimestamp(it.published, ATHENS).strftime("%d.%m %H:%M")
 
 
 def repeated_main(digest: dict, days: list[dict]) -> list[str]:
@@ -332,7 +385,12 @@ def build(today: dt.date) -> dict:
             print(f"[daily] без подтверждения изданием, пропущен: {st.working_title}")
             skipped.append(f"{st.working_title}: только Telegram, изданиями не подтверждено")
             continue
-        texts = "\n\n".join(f"=== {it.id} | {it.source} | {it.title}\n{feeds.read_article(it)}" for it in chosen)
+        if fresh := later_update(chosen, items):
+            print(f"[daily] добавлено позднее уточнение: {fresh.source} | {fresh.title}")
+            chosen.append(fresh)
+        texts = "\n\n".join(
+            f"=== {it.id} | {it.source} | вышло {stamp_of(it)} | {it.title}\n{feeds.read_article(it)}" for it in chosen
+        )
         # Словарь имён: только строки для тех, кто упомянут в этих статьях (дёшево и точно)
         name_hints = names.hints(texts)
         notes = llm.ask(
@@ -346,23 +404,27 @@ def build(today: dt.date) -> dict:
             continue
         # Повторы проверяет код, а не только модель: сюжет из прошлых сводок без нового — не берём,
         # с новым — берём как продолжение, но с пониженной важностью, чтобы не попал в «Главное».
-        if notes.old_news:
+        before = seen_before(st.working_title, topics)
+        if notes.old_news and (before or too_old(notes.event_date, today)):
             print(f"[daily] старое событие без нового, пропущен: {st.working_title} ({notes.event_date or 'дата ?'})")
             skipped.append(f"{st.working_title}: событие старое ({notes.event_date or 'дата не ясна'}), нового нет")
             continue
-        before = seen_before(st.working_title, topics)
         if before and not notes.is_new:
             print(f"[daily] повтор без нового, пропущен: {st.working_title} (было: {before})")
             skipped.append(f"{st.working_title}: уже было («{before}»), нового нет")
             continue
-        if not notes.is_new and st.importance < 4:
+        # Модель считает, что нового нет, а в прошлых сводках такого не видно: не выбрасываем молча,
+        # решает автор сводки (26.12 так потеряли утечку в Snappi и россиян в греческих тюрьмах).
+        doubtful = notes.old_news or not notes.is_new
+        if doubtful and st.importance < 3:
             skipped.append(f"{st.working_title}: нового нет, важность {st.importance}")
             continue
         one_source = len(chosen) == 1
-        importance = min(st.importance, 3) if (before or one_source) else st.importance
+        importance = min(st.importance, 3) if (before or one_source or doubtful) else st.importance
         blocks.append({
             "n": n, "title": st.working_title, "rubric": st.rubric,
             "importance": importance, "seen_before": before, "one_source": one_source,
+            "doubtful": doubtful, "similar": closest(st.working_title, topics) if doubtful else [],
             "event_date": notes.event_date,
             "facts": notes.facts, "disagreement": notes.disagreement, "dates_ahead": notes.dates_ahead,
             "names": name_hints,
@@ -373,7 +435,7 @@ def build(today: dt.date) -> dict:
             ],
         })
 
-    if len(blocks) < MIN_STORIES:
+    if sum(not b["doubtful"] for b in blocks) < MIN_STORIES:
         # Лучше не выйти (Лене придёт сообщение о сбое, запасной запуск попробует ещё раз), чем выйти пустой
         raise SystemExit(f"Прочитано только {len(blocks)} сюжетов из {len(stories)}. Пустую сводку не публикую.")
 
@@ -384,6 +446,9 @@ def build(today: dt.date) -> dict:
            "в «Главное» — только если сегодня случилось новое крупное событие (решение, голосование, арест, жертвы).\n"
            if b.get("seen_before") else "")
         + ("ОДИН ИСТОЧНИК: не ставь в «Главное».\n" if b.get("one_source") else "")
+        + (f"ПОД ВОПРОСОМ (дата события: {b['event_date'] or 'не ясна'}): возможно, это уже не новость."
+           + (f" Похожее мы публиковали: {'; '.join(b['similar'])}." if b["similar"] else "") + "\n"
+           if b.get("doubtful") else "")
         + "\n".join(f"- {f}" for f in b["facts"])
         + (f"\nРасхождения: {b['disagreement']}" if b["disagreement"] else "")
         + (f"\nДаты впереди: {'; '.join(b['dates_ahead'])}" if b["dates_ahead"] else "")
@@ -407,6 +472,11 @@ def build(today: dt.date) -> dict:
     if not digest:
         raise SystemExit("Сводка не написана.")
     digest = proofread(digest.model_dump())
+    # Сюжеты «под вопросом», которые автор не взял, убираем: иначе завтра они считались бы опубликованными
+    used = {norm_id(i) for i in _source_ids(digest)}
+    for b in [b for b in blocks if b["doubtful"] and not any(s["id"] in used for s in b["sources"])]:
+        blocks.remove(b)
+        skipped.append(f"{b['title']}: не новость ({b['event_date'] or 'дата не ясна'}), решил автор сводки")
     # Словарь имён: явные ошибки исправляем сами, подозрительные падежи отмечаем в архиве
     names_fixed, names_warn = names.check(digest)
     for line in names_fixed:
@@ -456,6 +526,16 @@ def _strings(obj, path=()):
     elif isinstance(obj, list):
         for i, v in enumerate(obj):
             yield from _strings(v, path + (i,))
+
+
+def _source_ids(obj):
+    """Номера заметок, на которые ссылается готовая сводка."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            yield from v if k == "source_ids" else _source_ids(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from _source_ids(v)
 
 
 def apply_fixes(digest: dict, fixes) -> list[str]:
