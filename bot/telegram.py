@@ -87,13 +87,14 @@ def delete(message_ids: list[int]) -> None:
             print(f"[telegram] не удалось удалить {mid}: {e}")
 
 
-def send_html(text: str) -> list[int]:
+def send_html(text: str, chat: str | None = None) -> list[int]:
+    """В канал, а если указан chat — только туда."""
     ids = []
     for part in split(text):
         res = _call(
             "sendMessage",
             json={
-                "chat_id": chat_id(),
+                "chat_id": chat or chat_id(),
                 "text": part,
                 "parse_mode": "HTML",
                 "link_preview_options": {"is_disabled": True},
@@ -121,10 +122,10 @@ def edit_html(message_ids: list[int], text: str) -> None:
             print(f"[telegram] сообщение {mid} без изменений")
 
 
-def send_pdf(path: Path, caption_html: str) -> None:
+def send_pdf(path: Path, caption_html: str, chat: str | None = None) -> None:
     with path.open("rb") as f:
         _call(
             "sendDocument",
-            data={"chat_id": chat_id(), "caption": caption_html, "parse_mode": "HTML"},
+            data={"chat_id": chat or chat_id(), "caption": caption_html, "parse_mode": "HTML"},
             files={"document": (path.name, f, "application/pdf")},
         )
