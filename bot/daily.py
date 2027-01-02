@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from . import alert, costs, daily_pdf, feeds, llm, names, prompts, telegram
+from . import alert, costs, daily_pdf, feeds, llm, namecheck, names, prompts, telegram
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCHIVE = ROOT / "archive"
@@ -135,11 +135,14 @@ def seen_before(title: str, topics: list[str]) -> str:
 
 
 OLD_DAYS = 5  # событие старше — точно старое; свежее, о котором мы не писали, решает автор сводки
+# Важное, о котором мы не писали, ждём дольше: 30.12 отброшено «гражданство для потомков диаспоры»
+# (закон от 23.12, о нём писали 29.12).
+OLD_DAYS_IMPORTANT = 14
 
 
-def too_old(event_date: str, today: dt.date) -> bool:
+def too_old(event_date: str, today: dt.date, days: int = OLD_DAYS) -> bool:
     try:
-        return (today - dt.date.fromisoformat(event_date)).days > OLD_DAYS
+        return (today - dt.date.fromisoformat(event_date)).days > days
     except ValueError:  # дата не ясна — это ещё не значит, что событие старое
         return False
 
@@ -288,7 +291,7 @@ def listing_of(items: list, summary_chars: int) -> str:
     )
 
 
-def select_stories(items: list, summary_chars: int, yest_txt: str) -> list:
+def select_stories(items: list, summary_chars: int, yest_txt: str, pool: list | None = None) -> list:
     """Отбор сюжетов. Короткий список — одним запросом. Длинный — частями, а потом финальный отбор
     тем же заданием из заметок, которые прошли первый круг (он же соединяет один сюжет из разных частей)."""
     head = f"Сюжеты вчерашней сводки:\n{yest_txt}\n\n"
@@ -299,7 +302,10 @@ def select_stories(items: list, summary_chars: int, yest_txt: str) -> list:
         return sel.stories if sel else []
 
     n = -(-len(listing_of(items, summary_chars)) // PART_MAX_CHARS)
+    pool = [] if pool is None else pool
+    pool.clear()  # что дошло до финального отбора: сохраняем в архив, чтобы было видно, почему новости нет
     if n <= 1:
+        pool.extend(items)
         return ask(items, summary_chars, "Заметки за сутки:")
     by_id = {i.id: i for i in items}
     picked: dict = {}
@@ -320,6 +326,7 @@ def select_stories(items: list, summary_chars: int, yest_txt: str) -> list:
     print(f"[daily] в финальный отбор прошло заметок: {len(picked)}")
     if not picked:
         return []
+    pool.extend(picked.values())
     return ask(list(picked.values()), 150, "Заметки за сутки, прошедшие первый отбор:")
 
 
@@ -331,6 +338,9 @@ def build(today: dt.date) -> dict:
     if len(items) < 15:
         raise SystemExit("Слишком мало свежих заметок — похоже, ленты не открываются. Сводка не собрана.")
     items, dropped = feeds.prefilter(items)
+    # Полный список заметок — в файл запуска на GitHub (хранится 90 дней): по нему видно, видел ли бот новость
+    OUT.mkdir(exist_ok=True)
+    (OUT / "notes.txt").write_text("\n".join(f"{it.source} | {it.title} | {it.link}" for it in items), "utf-8")
     by_id = {i.id: i for i in items}
     print(f"[daily] после отсева: {len(items)} заметок (убрано: "
           + ", ".join(f"{k} {v}" for k, v in dropped.items()) + ")")
@@ -355,10 +365,11 @@ def build(today: dt.date) -> dict:
     # Если отбор дал меньше MIN_STORIES годных сюжетов, повторяем его один раз по одним заголовкам;
     # не вышло и так — останавливаемся (7 и 11.12 пустая сводка ушла в канал).
     first = next((c for c in (80, 40) if len(listing_of(items, c)) <= LISTING_MAX_CHARS), 0)
+    pool: list = []
     for attempt, summary_chars in ((1, first), (2, 0)):
         print(f"[daily] список для отбора: анонс {summary_chars} знаков, "
               f"{len(listing_of(items, summary_chars))} знаков всего")
-        stories = sorted(select_stories(items, summary_chars, yest_txt), key=lambda s: -s.importance)[:25]
+        stories = sorted(select_stories(items, summary_chars, yest_txt, pool), key=lambda s: -s.importance)[:25]
         ok = sum(usable(st) for st in stories)
         print(f"[daily] отбор, попытка {attempt}: сюжетов {len(stories)}, с найденными заметками {ok}")
         if ok >= MIN_STORIES:
@@ -371,6 +382,7 @@ def build(today: dt.date) -> dict:
 
     # 2. Haiku читает статьи по каждому сюжету
     blocks = []
+    originals: dict[str, str] = {}  # тексты статей по номерам заметок: с ними сверяем имена готовой сводки
     for n, st in enumerate(stories, 1):
         chosen, seen = [], set()
         for iid in st.item_ids:
@@ -388,8 +400,10 @@ def build(today: dt.date) -> dict:
         if fresh := later_update(chosen, items):
             print(f"[daily] добавлено позднее уточнение: {fresh.source} | {fresh.title}")
             chosen.append(fresh)
+        articles = {it.id: f"{it.title}\n{feeds.read_article(it)}" for it in chosen}
+        originals.update(articles)
         texts = "\n\n".join(
-            f"=== {it.id} | {it.source} | вышло {stamp_of(it)} | {it.title}\n{feeds.read_article(it)}" for it in chosen
+            f"=== {it.id} | {it.source} | вышло {stamp_of(it)} | {articles[it.id]}" for it in chosen
         )
         # Словарь имён: только строки для тех, кто упомянут в этих статьях (дёшево и точно)
         name_hints = names.hints(texts)
@@ -405,7 +419,8 @@ def build(today: dt.date) -> dict:
         # Повторы проверяет код, а не только модель: сюжет из прошлых сводок без нового — не берём,
         # с новым — берём как продолжение, но с пониженной важностью, чтобы не попал в «Главное».
         before = seen_before(st.working_title, topics)
-        if notes.old_news and (before or too_old(notes.event_date, today)):
+        limit = OLD_DAYS_IMPORTANT if st.importance >= 3 else OLD_DAYS
+        if notes.old_news and (before or too_old(notes.event_date, today, limit)):
             print(f"[daily] старое событие без нового, пропущен: {st.working_title} ({notes.event_date or 'дата ?'})")
             skipped.append(f"{st.working_title}: событие старое ({notes.event_date or 'дата не ясна'}), нового нет")
             continue
@@ -483,6 +498,16 @@ def build(today: dt.date) -> dict:
         print(f"[daily] словарь имён: {line}")
     for w in names_warn:
         print(f"[daily] словарь имён, проверить падеж: {w}")
+    # Имена, которых нет в словаре, сверяем с текстами статей
+    try:
+        orig_fixed, orig_doubt = namecheck.run(digest, blocks, originals, past)
+    except Exception as e:  # сверка не должна ломать выпуск
+        print(f"[daily] сверка имён не удалась: {e}")
+        orig_fixed, orig_doubt = [], []
+    for w in orig_fixed:
+        print(f"[daily] сверка имён, исправлено: {w}")
+    for w in orig_doubt:
+        print(f"[daily] сверка имён, под вопросом: {w}")
     repeats = repeated_main(digest, past)
     for h in repeats:
         print(f"[daily] ВНИМАНИЕ: в «Главном» похоже на прошлую сводку: {h}")
@@ -503,11 +528,13 @@ def build(today: dt.date) -> dict:
         "weather": weather(),
         "digest": digest,
         "stories": blocks,
+        "pool": [f"{it.source} | {it.title}" for it in pool],
         "links": {s["id"]: s for b in blocks for s in b["sources"]},
         "feeds": report,
         "repeat_main": repeats,
         "names_fixed": names_fixed,
         "names_check": names_warn,
+        "names_original": {"fixed": orig_fixed, "doubt": orig_doubt},
         "editor": {"skipped": skipped, "dropped": dropped, "dates": dates_bad, "main_one_source": main_one,
                    "missed": missed, "stamps": stamp_list},
         "cost_usd": round(llm.spent["usd"], 4),
@@ -670,6 +697,11 @@ def editor_note(data: dict) -> str:
         lines.append("\nВозможный повтор в «Главном»: " + "; ".join(data["repeat_main"]))
     if data.get("names_check"):
         lines.append("\nИмена, проверить падеж: " + "; ".join(data["names_check"][:5]))
+    orig = data.get("names_original") or {}
+    if orig.get("doubt"):
+        lines.append("\nИмена, не сошлись с оригиналом: " + "; ".join(orig["doubt"][:10]))
+    if orig.get("fixed"):
+        lines.append("\nИмена, исправлены по оригиналу: " + "; ".join(orig["fixed"][:10]))
     if ed.get("missed"):
         lines.append("\nУ «Русских в Афинах» было, у нас нет:\n" + "\n".join(f"• {s}" for s in ed["missed"][:10]))
     if ed.get("stamps"):
