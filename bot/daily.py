@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from . import alert, costs, daily_pdf, feeds, llm, names, prompts, telegram
+from . import alert, costs, daily_pdf, feeds, llm, namecheck, names, prompts, telegram
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCHIVE = ROOT / "archive"
@@ -371,6 +371,7 @@ def build(today: dt.date) -> dict:
 
     # 2. Haiku читает статьи по каждому сюжету
     blocks = []
+    originals: dict[str, str] = {}  # тексты статей по номерам заметок: с ними сверяем имена готовой сводки
     for n, st in enumerate(stories, 1):
         chosen, seen = [], set()
         for iid in st.item_ids:
@@ -388,8 +389,10 @@ def build(today: dt.date) -> dict:
         if fresh := later_update(chosen, items):
             print(f"[daily] добавлено позднее уточнение: {fresh.source} | {fresh.title}")
             chosen.append(fresh)
+        articles = {it.id: f"{it.title}\n{feeds.read_article(it)}" for it in chosen}
+        originals.update(articles)
         texts = "\n\n".join(
-            f"=== {it.id} | {it.source} | вышло {stamp_of(it)} | {it.title}\n{feeds.read_article(it)}" for it in chosen
+            f"=== {it.id} | {it.source} | вышло {stamp_of(it)} | {articles[it.id]}" for it in chosen
         )
         # Словарь имён: только строки для тех, кто упомянут в этих статьях (дёшево и точно)
         name_hints = names.hints(texts)
@@ -483,6 +486,16 @@ def build(today: dt.date) -> dict:
         print(f"[daily] словарь имён: {line}")
     for w in names_warn:
         print(f"[daily] словарь имён, проверить падеж: {w}")
+    # Имена, которых нет в словаре, сверяем с текстами статей
+    try:
+        orig_fixed, orig_doubt = namecheck.run(digest, blocks, originals, past)
+    except Exception as e:  # сверка не должна ломать выпуск
+        print(f"[daily] сверка имён не удалась: {e}")
+        orig_fixed, orig_doubt = [], []
+    for w in orig_fixed:
+        print(f"[daily] сверка имён, исправлено: {w}")
+    for w in orig_doubt:
+        print(f"[daily] сверка имён, под вопросом: {w}")
     repeats = repeated_main(digest, past)
     for h in repeats:
         print(f"[daily] ВНИМАНИЕ: в «Главном» похоже на прошлую сводку: {h}")
@@ -508,6 +521,7 @@ def build(today: dt.date) -> dict:
         "repeat_main": repeats,
         "names_fixed": names_fixed,
         "names_check": names_warn,
+        "names_original": {"fixed": orig_fixed, "doubt": orig_doubt},
         "editor": {"skipped": skipped, "dropped": dropped, "dates": dates_bad, "main_one_source": main_one,
                    "missed": missed, "stamps": stamp_list},
         "cost_usd": round(llm.spent["usd"], 4),
@@ -670,6 +684,11 @@ def editor_note(data: dict) -> str:
         lines.append("\nВозможный повтор в «Главном»: " + "; ".join(data["repeat_main"]))
     if data.get("names_check"):
         lines.append("\nИмена, проверить падеж: " + "; ".join(data["names_check"][:5]))
+    orig = data.get("names_original") or {}
+    if orig.get("doubt"):
+        lines.append("\nИмена, не сошлись с оригиналом: " + "; ".join(orig["doubt"][:10]))
+    if orig.get("fixed"):
+        lines.append("\nИмена, исправлены по оригиналу: " + "; ".join(orig["fixed"][:10]))
     if ed.get("missed"):
         lines.append("\nУ «Русских в Афинах» было, у нас нет:\n" + "\n".join(f"• {s}" for s in ed["missed"][:10]))
     if ed.get("stamps"):
